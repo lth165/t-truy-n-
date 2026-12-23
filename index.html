@@ -91,7 +91,6 @@ button, input, textarea, select { font-family: inherit; }
   pointer-events: none; z-index: 9990; transition: opacity 0.15s ease;
 }
 
-/* ==================== POCKET BLACKOUT OVERLAY ==================== */
 .pocket-overlay {
   position: fixed; inset: 0; background: #000000; z-index: 10000;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -110,7 +109,6 @@ button, input, textarea, select { font-family: inherit; }
   font-size: 12px; color: #363942; white-space: nowrap; pointer-events: none;
 }
 
-/* ==================== SHELF VIEW ==================== */
 .shelf-view { min-height: 100vh; display: flex; flex-direction: column; }
 .shelf-header {
   position: sticky; top: 0; z-index: 20; background: var(--surface);
@@ -204,7 +202,6 @@ button, input, textarea, select { font-family: inherit; }
 .prog-fill { height: 100%; background: var(--card-accent, var(--accent)); border-radius: 99px; transition: width 0.25s; }
 .empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 14px; }
 
-/* ==================== READER VIEW ==================== */
 .reader-view { display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
 .sidebar {
   width: 300px; min-width: 300px; background: var(--surface); border-right: 1px solid var(--border);
@@ -262,7 +259,6 @@ button, input, textarea, select { font-family: inherit; }
 
 .reader-main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; height: 100dvh; position: relative; }
 
-/* Interactive Top Progress Scrubber */
 .scrubber-wrap {
   position: absolute; top: 0; left: 0; right: 0; height: 18px;
   z-index: 34; cursor: pointer; touch-action: none;
@@ -315,7 +311,6 @@ button, input, textarea, select { font-family: inherit; }
 .pill-tab.active { background: var(--accent); color: #111214; border-color: var(--accent); font-weight: 600; }
 .pill-tab.is-read:not(.active) { color: var(--text); opacity: 0.72; }
 
-/* Fullscreen Reading & TTS Modes */
 .reader-view.is-fullscreen .sidebar,
 .reader-view.is-fullscreen .reader-topbar,
 .reader-view.is-fullscreen .tab-strip,
@@ -323,7 +318,6 @@ button, input, textarea, select { font-family: inherit; }
 .reader-view.is-fullscreen .reader-scroll { padding-top: 26px; padding-bottom: 90px; }
 .reader-view.is-fullscreen.tts-active .floating-dock { display: none !important; }
 
-/* Fullscreen Floating Thumb Dock */
 .fs-thumb-dock {
   position: fixed; bottom: 26px; z-index: 33;
   display: flex; flex-direction: column; gap: 8px;
@@ -387,11 +381,10 @@ button, input, textarea, select { font-family: inherit; }
 }
 .pull-next-hint.ready { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
-/* Floating Mini Bars */
 .floating-dock {
   position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%);
   z-index: 32; display: flex; flex-direction: column; align-items: center; gap: 7px;
-  width: min(96%, 540px); pointer-events: none;
+  width: min(96%, 560px); pointer-events: none;
 }
 .mini-bar {
   pointer-events: auto; width: 100%; background: var(--surface); border: 1px solid var(--accent);
@@ -436,7 +429,21 @@ button, input, textarea, select { font-family: inherit; }
 .modal-row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-/* 8-Font Picker Grid */
+.voice-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
+.voice-card {
+  width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); cursor: pointer; text-align: left;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.voice-card:hover { border-color: var(--accent); }
+.voice-card.active { background: var(--accent-soft); border-color: var(--accent); }
+.voice-card-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.voice-card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.voice-card.active .voice-card-name { color: var(--accent); }
+.voice-card-meta { font-size: 11px; color: var(--text-muted); }
+.voice-badge { font-size: 10.5px; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); color: var(--accent); flex-shrink: 0; }
+
 .font-group-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
 .font-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .font-card {
@@ -517,11 +524,11 @@ button, input, textarea, select { font-family: inherit; }
 <body>
 
 <audio id="keepAliveAudio" loop playsinline preload="auto" src="data:audio/wav;base64,UklGRmQfAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAfAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="></audio>
+<audio id="ttsOnlineAudio" playsinline preload="auto" referrerpolicy="no-referrer"></audio>
 <div class="dimmer-overlay" id="dimmerOverlay"></div>
 <div class="overlay" id="overlay"></div>
 <div class="toast" id="toast"></div>
 
-<!-- Pocket Blackout Mode Overlay -->
 <div class="pocket-overlay hidden" id="pocketOverlay">
   <div class="pocket-info">
     <div class="pocket-moon">🌙</div>
@@ -626,7 +633,6 @@ button, input, textarea, select { font-family: inherit; }
       </article>
     </div>
 
-    <!-- Floating Mini Bars -->
     <div class="floating-dock">
       <div class="mini-bar hidden" id="countdownBar">
         <span class="mini-label" id="countdownText">Sang chương tiếp sau 3s...</span>
@@ -655,7 +661,7 @@ button, input, textarea, select { font-family: inherit; }
           <button class="mini-chip mini-chip-primary" id="ttsPlayPauseBtn">▶ Đọc</button>
           <button class="mini-chip" id="ttsNextParaBtn" title="Đoạn tiếp">⏭</button>
           <button class="mini-chip" id="ttsRateBtn" title="Đổi tốc độ đọc">1.0x</button>
-          <button class="mini-chip" id="ttsVoiceBtn" title="Đổi giọng đọc">🎙</button>
+          <button class="mini-chip" id="ttsVoiceBtn" title="Chọn giọng đọc Tiếng Việt">🎙 Giọng</button>
         </div>
         <div class="mini-bar-group">
           <button class="mini-chip" id="ttsSleepBtn" title="Hẹn giờ tắt ngủ">⏱</button>
@@ -667,7 +673,6 @@ button, input, textarea, select { font-family: inherit; }
       </div>
     </div>
 
-    <!-- Fullscreen Thumb Dock -->
     <div class="fs-thumb-dock hand-right hidden" id="fsThumbDock">
       <button class="fs-thumb-btn primary hidden" id="fsTtsPlayBtn" title="Tạm dừng / Tiếp tục">⏸</button>
       <button class="fs-thumb-btn hidden" id="fsTtsRateBtn" title="Tốc độ nghe">1.0x</button>
@@ -682,9 +687,8 @@ button, input, textarea, select { font-family: inherit; }
   </div>
 </section>
 
-<!-- Appearance & Fonts Modal -->
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v5)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v5.1)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <h4>Nền đọc</h4>
@@ -786,7 +790,6 @@ button, input, textarea, select { font-family: inherit; }
   </div>
 </div>
 
-<!-- Sleep Timer Modal -->
 <div class="modal hidden" id="sleepModal">
   <h3><span>⏱ Hẹn giờ tắt ngủ</span><button class="mini-close" id="closeSleepXBtn">✕</button></h3>
   <p>Tự động dừng chế độ <strong>Nghe</strong> &amp; <strong>Cuộn</strong>, tắt âm thanh chạy nền và nhả khóa màn hình khi hết giờ.</p>
@@ -802,7 +805,31 @@ button, input, textarea, select { font-family: inherit; }
   </div>
 </div>
 
-<!-- Edit Book Info Modal -->
+<div class="modal hidden" id="voiceModal">
+  <h3><span>🎙 Chọn giọng đọc Tiếng Việt</span><button class="mini-close" id="closeVoiceXBtn">✕</button></h3>
+  <p>Tự động khóa chuẩn <strong>Tiếng Việt</strong>, không bao giờ tự rơi sang giọng Tiếng Anh trên laptop.</p>
+  <div class="modal-section">
+    <h4>Giọng Tiếng Việt Online (Khuyên dùng cho Chrome Laptop)</h4>
+    <div class="voice-list" id="onlineVoiceList">
+      <button class="voice-card" id="pickOnlineVoiceBtn">
+        <div class="voice-card-main">
+          <div class="voice-card-name">🌐 Tiếng Việt Online (Google TTS)</div>
+          <div class="voice-card-meta">Chuẩn tiếng Việt · Không cần cài gói ngôn ngữ · Chạy nền ổn định</div>
+        </div>
+        <span class="voice-badge">Online</span>
+      </button>
+    </div>
+  </div>
+  <div class="modal-section">
+    <h4>Giọng Tiếng Việt trên máy / trình duyệt</h4>
+    <div class="voice-list" id="browserVoiceList"></div>
+  </div>
+  <div class="modal-actions">
+    <button class="btn" id="testVoiceBtn">🔊 Nghe thử</button>
+    <button class="btn btn-primary" id="closeVoiceBtn">Xong</button>
+  </div>
+</div>
+
 <div class="modal hidden" id="editBookModal">
   <h3><span>✎ Sửa thông tin sách</span><button class="mini-close" id="closeEditXBtn">✕</button></h3>
   <div class="field-group">
@@ -846,10 +873,8 @@ button, input, textarea, select { font-family: inherit; }
   </div>
 </div>
 
-<!-- Settings & Library Management Modal -->
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v5)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
-
+  <h3><span>Quản lý Tủ Truyện (v5.1)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
   <div class="modal-section">
     <h4>Sao lưu lịch sử, trích dẫn &amp; cài đặt</h4>
     <p>Xuất tiến độ đọc, vị trí nghe, phông chữ và trích dẫn đã lưu ra tệp nhỏ để chuyển máy.</p>
@@ -858,13 +883,11 @@ button, input, textarea, select { font-family: inherit; }
       <button class="btn btn-sm" id="importProgBtn">↑ Khôi phục</button>
     </div>
   </div>
-
   <div class="modal-section">
     <h4>Danh sách trên kệ (hỗ trợ nhập .json / .txt)</h4>
     <p>Bấm <strong>✎</strong> để sửa tên/tag, <strong>↓ Xuất</strong> để tải tệp <code>.json</code> dự phòng.</p>
     <div class="manage-list" id="manageList"></div>
   </div>
-
   <div class="modal-actions">
     <button class="btn" id="closeSettingsBtn">Đóng</button>
   </div>
@@ -907,12 +930,12 @@ button, input, textarea, select { font-family: inherit; }
     hand: 'right',
     autoNext: true,
     ttsRate: 1.0,
+    ttsEngine: 'auto',
     ttsVoiceURI: '',
     asSpeed: 4
   };
 
-  let settings = loadJSON(LS.SETTINGS, defaultSettings);
-  settings = Object.assign({}, defaultSettings, settings);
+  let settings = Object.assign({}, defaultSettings, loadJSON(LS.SETTINGS, defaultSettings));
   let progressMap = loadJSON(LS.PROGRESS, {});
   let bookmarksMap = loadJSON(LS.BOOKMARKS, {});
   let metaOverrides = loadJSON(LS.META_OVERRIDES, {});
@@ -928,7 +951,6 @@ button, input, textarea, select { font-family: inherit; }
   let editColorVal = '#c9a87c';
   let isFullscreen = false;
 
-  // TTS & Background Audio state
   let ttsOpen = false;
   let ttsPlaying = false;
   let ttsParaIdx = 0;
@@ -939,22 +961,18 @@ button, input, textarea, select { font-family: inherit; }
   let ttsWatchdog = null;
   let ttsSessionId = 0;
   let wakeLockSentinel = null;
+  let activeTtsEngine = 'online';
 
-  // Sleep timer state
-  let sleepMode = 'off'; // 'off' | 'chapter' | number(min)
+  let sleepMode = 'off';
   let sleepEndTime = 0;
   let sleepInterval = null;
 
-  // Auto-scroll state
   let asOpen = false;
   let asRunning = false;
   let asRaf = null;
   let asLastTs = 0;
-
-  // Auto-next countdown
   let countdownTimer = null;
 
-  // DOM helpers
   const $ = (id) => document.getElementById(id);
   function loadJSON(key, fallback) {
     try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
@@ -968,10 +986,9 @@ button, input, textarea, select { font-family: inherit; }
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    el._t = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
-  // ==================== INDEXEDDB FOR OFFLINE BOOKS ====================
   const DB_NAME = 'TuTruyenDB_v5';
   const STORE_NAME = 'books';
   function openDB() {
@@ -1019,7 +1036,6 @@ button, input, textarea, select { font-family: inherit; }
     } catch {}
   }
 
-  // ==================== CONTENT FORMATTER ====================
   function escapeHtml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -1077,11 +1093,9 @@ button, input, textarea, select { font-family: inherit; }
     };
   }
   function getBookDisplay(b) {
-    const ov = metaOverrides[b.id] || {};
-    return Object.assign({}, b, ov);
+    return Object.assign({}, b, metaOverrides[b.id] || {});
   }
 
-  // ==================== SYNC WEB + RECOVER V4 PRELOADED ====================
   function setSyncState(syncing, text) {
     $('syncDot').classList.toggle('syncing', !!syncing);
     $('syncText').textContent = text;
@@ -1101,7 +1115,6 @@ button, input, textarea, select { font-family: inherit; }
         const idx = txt.indexOf(marker);
         if (idx === -1) continue;
         const start = txt.indexOf('[', idx);
-        // Find matching closing bracket of the JSON array
         let depth = 0, inStr = false, esc = false, end = -1;
         for (let i = start; i < txt.length; i++) {
           const ch = txt[i];
@@ -1131,16 +1144,12 @@ button, input, textarea, select { font-family: inherit; }
   async function syncBooks(manual = false) {
     setSyncState(true, 'Đang đồng bộ kệ sách...');
     const map = new Map();
-
-    // 1. Local IndexedDB books
     const localBooks = await idbGetAll();
     localBooks.forEach(b => {
       const nb = normalizeBook(b, b.source || 'local');
       if (nb) map.set(nb.id, nb);
     });
 
-    // 2. Fetch auto_books.json from GitHub Pages
-    let webCount = 0;
     try {
       const res = await fetch('./auto_books.json?t=' + Date.now(), { cache: 'no-store' });
       if (res.ok) {
@@ -1151,13 +1160,11 @@ button, input, textarea, select { font-family: inherit; }
           if (nb) {
             map.set(nb.id, nb);
             await idbPut(nb);
-            webCount++;
           }
         }
       }
     } catch {}
 
-    // 3. One-time recover of v4 preloaded books if not yet cached
     if (!localStorage.getItem(LS.PRELOAD_DONE)) {
       const rec = await recoverV4PreloadedIfNeeded();
       rec.forEach(nb => { if (!map.has(nb.id)) map.set(nb.id, nb); });
@@ -1167,10 +1174,7 @@ button, input, textarea, select { font-family: inherit; }
     renderShelf();
     if (currentBook) {
       const updated = books.find(b => b.id === currentBook.id);
-      if (updated) {
-        currentBook = updated;
-        renderReaderHeaderAndLists();
-      }
+      if (updated) { currentBook = updated; renderReaderHeaderAndLists(); }
     }
 
     const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
@@ -1178,7 +1182,6 @@ button, input, textarea, select { font-family: inherit; }
     if (manual) showToast(`Đã đồng bộ xong (${books.length} bộ truyện)`);
   }
 
-  // ==================== APPEARANCE & SETTINGS ====================
   function applySettings() {
     document.documentElement.setAttribute('data-theme', settings.theme);
     $('metaThemeColor').setAttribute('content', THEME_COLORS[settings.theme] || '#0f1013');
@@ -1219,7 +1222,6 @@ button, input, textarea, select { font-family: inherit; }
     saveJSON(LS.SETTINGS, settings);
   }
 
-  // ==================== SHELF RENDERING ====================
   function getBookProgress(book) {
     const p = progressMap[book.id];
     const total = book.chapters.length || 1;
@@ -1238,7 +1240,6 @@ button, input, textarea, select { font-family: inherit; }
   }
 
   function renderShelf() {
-    // Continue Reading Card
     const lastId = localStorage.getItem(LS.LAST_BOOK);
     const lastBook = books.find(b => b.id === lastId);
     const contSlot = $('continueSlot');
@@ -1260,7 +1261,6 @@ button, input, textarea, select { font-family: inherit; }
       contSlot.innerHTML = '';
     }
 
-    // Tags
     const tagCounts = new Map();
     books.forEach(b => getBookDisplay(b).tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
     const allTags = ['Tất cả', ...Array.from(tagCounts.keys())];
@@ -1269,7 +1269,6 @@ button, input, textarea, select { font-family: inherit; }
       btn.onclick = () => { activeTag = btn.dataset.tag; renderShelf(); };
     });
 
-    // Filter & Sort
     const q = $('shelfSearch').value.trim().toLowerCase();
     const filtered = books.filter(b => {
       const d = getBookDisplay(b);
@@ -1345,7 +1344,6 @@ button, input, textarea, select { font-family: inherit; }
     });
   }
 
-  // ==================== READER VIEW ====================
   function openBook(bookId, chapIdx = 0, restoreScrollPct = 0) {
     const b = books.find(x => x.id === bookId);
     if (!b || !b.chapters.length) return;
@@ -1428,7 +1426,6 @@ button, input, textarea, select { font-family: inherit; }
     const chap = currentBook.chapters[currentChapIdx];
     const d = getBookDisplay(currentBook);
 
-    // Mark progress
     const rec = progressMap[currentBook.id] || { chapIdx: 0, scrollPct: 0, ttsParaIdx: 0, read: [] };
     const rset = new Set(rec.read || []);
     rset.add(currentChapIdx);
@@ -1444,7 +1441,6 @@ button, input, textarea, select { font-family: inherit; }
     const mins = Math.max(1, Math.round((chap.words || 500) / 260));
     $('chapterWordInfo').textContent = `${(chap.words || 0).toLocaleString('vi-VN')} chữ · ~${mins} phút`;
 
-    // Render paragraphs with data-para-idx
     const body = $('chapterBody');
     body.innerHTML = chap.html;
     const bms = (bookmarksMap[currentBook.id] || []).filter(x => x.chapIdx === currentChapIdx);
@@ -1458,12 +1454,10 @@ button, input, textarea, select { font-family: inherit; }
       const txt = el.textContent.trim();
       ttsParas.push({ idx: pIdx, el, text: txt });
 
-      // Single tap in TTS mode -> jump TTS to this paragraph
       let lastTap = 0;
-      el.addEventListener('click', (e) => {
+      el.addEventListener('click', () => {
         const now = Date.now();
         if (now - lastTap < 320) {
-          // Double tap -> bookmark quote
           toggleBookmark(currentChapIdx, pIdx, txt, el);
           lastTap = 0;
           return;
@@ -1471,9 +1465,8 @@ button, input, textarea, select { font-family: inherit; }
         lastTap = now;
         if (ttsOpen) {
           ttsParaIdx = pIdx;
-          if (ttsPlaying) {
-            speakFromPara(pIdx);
-          } else {
+          if (ttsPlaying) speakFromPara(pIdx);
+          else {
             highlightPara(pIdx, false);
             $('ttsStatusLabel').textContent = `Đoạn ${pIdx + 1}/${ttsParas.length}`;
           }
@@ -1518,17 +1511,14 @@ button, input, textarea, select { font-family: inherit; }
     const bookPct = Math.round(((currentChapIdx + pct / 100) / currentBook.chapters.length) * 100);
     $('statsPctText').textContent = `Chương ${pct}% · Truyện ${bookPct}%`;
 
-    // Save throttled scroll position
     const rec = progressMap[currentBook.id] || { chapIdx: currentChapIdx, scrollPct: 0, read: [currentChapIdx] };
     rec.scrollPct = pct;
     progressMap[currentBook.id] = rec;
     clearTimeout(updateScrollStats._t);
     updateScrollStats._t = setTimeout(() => saveJSON(LS.PROGRESS, progressMap), 400);
   }
-
   $('readerScroll').addEventListener('scroll', updateScrollStats, { passive: true });
 
-  // Top Scrubber Drag
   (() => {
     const wrap = $('scrubberWrap');
     const tip = $('scrubTooltip');
@@ -1555,7 +1545,6 @@ button, input, textarea, select { font-family: inherit; }
     wrap.addEventListener('pointercancel', end);
   })();
 
-  // ==================== BOOKMARKS & FULL-BOOK SEARCH ====================
   function toggleBookmark(chapIdx, paraIdx, text, el) {
     if (!currentBook) return;
     const list = bookmarksMap[currentBook.id] || [];
@@ -1662,18 +1651,42 @@ button, input, textarea, select { font-family: inherit; }
     });
   }
 
-  // ==================== BACKGROUND & LOCK-SCREEN TTS ENGINE ====================
+  // ==================== DUAL-ENGINE VIETNAMESE TTS (NEVER FALLS BACK TO ENGLISH) ====================
   const synth = window.speechSynthesis;
   const keepAliveAudio = $('keepAliveAudio');
+  const ttsOnlineAudio = $('ttsOnlineAudio');
+  let ttsPreloadAudio = new Audio();
+  ttsPreloadAudio.referrerPolicy = 'no-referrer';
+
+  function isVietnameseVoice(v) {
+    if (!v) return false;
+    const lang = String(v.lang || '').toLowerCase();
+    const name = String(v.name || '').toLowerCase();
+    return lang.startsWith('vi') || /vietnam|việt|hoaimy|namminh|tiếng việt/.test(name);
+  }
+
+  function scoreViVoice(v) {
+    const name = String(v.name || '').toLowerCase();
+    let sc = 0;
+    if (/natural|neural|online/.test(name)) sc += 50;
+    if (/hoaimy|namminh/.test(name)) sc += 30;
+    if (/google/.test(name)) sc += 25;
+    if (/microsoft/.test(name)) sc += 15;
+    if (String(v.lang || '').toLowerCase() === 'vi-vn') sc += 10;
+    return sc;
+  }
 
   function loadVoices() {
-    if (!synth) return;
+    if (!synth) { ttsVoices = []; return; }
     const all = synth.getVoices() || [];
-    const vi = all.filter(v => /^vi/i.test(v.lang));
-    ttsVoices = vi.length ? vi : all;
+    ttsVoices = all.filter(isVietnameseVoice).sort((a, b) => scoreViVoice(b) - scoreViVoice(a));
     if (settings.ttsVoiceURI && !ttsVoices.some(v => v.voiceURI === settings.ttsVoiceURI)) {
       settings.ttsVoiceURI = ttsVoices[0] ? ttsVoices[0].voiceURI : '';
     }
+    if (!settings.ttsVoiceURI && ttsVoices.length) {
+      settings.ttsVoiceURI = ttsVoices[0].voiceURI;
+    }
+    if (!$('voiceModal').classList.contains('hidden')) renderVoiceModal();
   }
   if (synth) {
     loadVoices();
@@ -1685,19 +1698,43 @@ button, input, textarea, select { font-family: inherit; }
     return ttsVoices.find(v => v.voiceURI === settings.ttsVoiceURI) || ttsVoices[0] || null;
   }
 
-  function splitIntoChunks(text, maxLen = 210) {
+  function resolveTtsEngine() {
+    loadVoices();
+    if (settings.ttsEngine === 'online') return 'online';
+    if (settings.ttsEngine === 'browser') return ttsVoices.length ? 'browser' : 'online';
+    return ttsVoices.length ? 'browser' : 'online';
+  }
+
+  function buildOnlineTtsUrl(text, useAlt = false) {
+    const q = encodeURIComponent(text);
+    if (useAlt) return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&q=${q}`;
+    return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
+  }
+
+  function splitIntoChunks(text, maxLen = 155) {
     const clean = text.replace(/\s+/g, ' ').trim();
     if (!clean) return [];
     if (clean.length <= maxLen) return [clean];
-    const parts = clean.match(/[^.!?…;:,]+[.!?…;:,]?/g) || [clean];
+    const parts = clean.match(/[^.!?…;:,\n]+[.!?…;:,]?/g) || [clean];
     const out = [];
     let cur = '';
     for (const p of parts) {
-      if ((cur + ' ' + p).trim().length <= maxLen) {
-        cur = (cur + ' ' + p).trim();
+      const piece = p.trim();
+      if (!piece) continue;
+      if ((cur + ' ' + piece).trim().length <= maxLen) {
+        cur = (cur + ' ' + piece).trim();
       } else {
         if (cur) out.push(cur);
-        cur = p.trim();
+        if (piece.length <= maxLen) {
+          cur = piece;
+        } else {
+          const words = piece.split(' ');
+          cur = '';
+          for (const w of words) {
+            if ((cur + ' ' + w).trim().length <= maxLen) cur = (cur + ' ' + w).trim();
+            else { if (cur) out.push(cur); cur = w; }
+          }
+        }
       }
     }
     if (cur) out.push(cur);
@@ -1706,20 +1743,22 @@ button, input, textarea, select { font-family: inherit; }
 
   async function acquireWakeLock() {
     if (!('wakeLock' in navigator)) return;
-    try {
-      if (!wakeLockSentinel) wakeLockSentinel = await navigator.wakeLock.request('screen');
-    } catch {}
+    try { if (!wakeLockSentinel) wakeLockSentinel = await navigator.wakeLock.request('screen'); } catch {}
   }
   function releaseWakeLock() {
     try { if (wakeLockSentinel) { wakeLockSentinel.release(); wakeLockSentinel = null; } } catch {}
   }
 
   function startKeepAlive() {
-    try {
-      keepAliveAudio.volume = 0.01;
-      const p = keepAliveAudio.play();
-      if (p && p.catch) p.catch(() => {});
-    } catch {}
+    if (activeTtsEngine === 'browser') {
+      try {
+        keepAliveAudio.volume = 0.01;
+        const p = keepAliveAudio.play();
+        if (p && p.catch) p.catch(() => {});
+      } catch {}
+    } else {
+      try { keepAliveAudio.pause(); } catch {}
+    }
     updateMediaSession();
   }
   function stopKeepAlive() {
@@ -1766,7 +1805,8 @@ button, input, textarea, select { font-family: inherit; }
         item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
-    $('ttsStatusLabel').textContent = `Đoạn ${pIdx + 1}/${ttsParas.length}`;
+    const tag = activeTtsEngine === 'online' ? '🌐' : '🎙';
+    $('ttsStatusLabel').textContent = `${tag} ${pIdx + 1}/${ttsParas.length}`;
     $('pocketParaInfo').textContent = `${currentBook ? currentBook.chapters[currentChapIdx].tab : ''} · Đoạn ${pIdx + 1} / ${ttsParas.length}`;
     if (currentBook) {
       const rec = progressMap[currentBook.id] || { chapIdx: currentChapIdx, scrollPct: 0, read: [currentChapIdx] };
@@ -1785,30 +1825,68 @@ button, input, textarea, select { font-family: inherit; }
     syncFsDock();
   }
 
-  function speakCurrentChunk(sessionId) {
-    if (!synth || sessionId !== ttsSessionId || !ttsPlaying) return;
-    if (ttsChunkIdx >= ttsChunks.length) {
-      // Next paragraph
-      ttsParaIdx++;
-      if (ttsParaIdx < ttsParas.length) {
-        speakFromPara(ttsParaIdx);
-      } else {
-        // End of chapter
-        if (sleepMode === 'chapter') {
-          showToast('⏱ Hết chương — đã tự dừng nghe');
-          clearSleepTimer();
-          stopTTS(false);
-          return;
-        }
-        if (settings.autoNext && currentBook && currentChapIdx < currentBook.chapters.length - 1) {
-          loadChapter(currentChapIdx + 1, 0, true);
-        } else {
-          showToast('Đã đọc hết truyện');
-          stopTTS(false);
-        }
+  function advanceAfterPara() {
+    ttsParaIdx++;
+    if (ttsParaIdx < ttsParas.length) {
+      speakFromPara(ttsParaIdx);
+    } else {
+      if (sleepMode === 'chapter') {
+        showToast('⏱ Hết chương — đã tự dừng nghe');
+        clearSleepTimer();
+        stopTTS(false);
+        return;
       }
-      return;
+      if (settings.autoNext && currentBook && currentChapIdx < currentBook.chapters.length - 1) {
+        loadChapter(currentChapIdx + 1, 0, true);
+      } else {
+        showToast('Đã đọc hết truyện');
+        stopTTS(false);
+      }
     }
+  }
+
+  function speakOnlineChunk(sessionId, useAlt = false) {
+    if (sessionId !== ttsSessionId || !ttsPlaying) return;
+    if (ttsChunkIdx >= ttsChunks.length) { advanceAfterPara(); return; }
+
+    const chunkText = ttsChunks[ttsChunkIdx];
+    ttsOnlineAudio.onended = null;
+    ttsOnlineAudio.onerror = null;
+    ttsOnlineAudio.src = buildOnlineTtsUrl(chunkText, useAlt);
+    ttsOnlineAudio.playbackRate = settings.ttsRate;
+
+    if (ttsChunkIdx + 1 < ttsChunks.length) {
+      try { ttsPreloadAudio.src = buildOnlineTtsUrl(ttsChunks[ttsChunkIdx + 1], useAlt); } catch {}
+    }
+
+    ttsOnlineAudio.onended = () => {
+      if (sessionId !== ttsSessionId || !ttsPlaying) return;
+      ttsChunkIdx++;
+      speakOnlineChunk(sessionId, false);
+    };
+    ttsOnlineAudio.onerror = () => {
+      if (sessionId !== ttsSessionId || !ttsPlaying) return;
+      if (!useAlt) {
+        speakOnlineChunk(sessionId, true);
+      } else {
+        showToast('Không tải được giọng Online — hãy kiểm tra mạng hoặc dùng Microsoft Edge');
+        pauseTTS();
+      }
+    };
+
+    const playPromise = ttsOnlineAudio.play();
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(() => {
+        if (sessionId !== ttsSessionId || !ttsPlaying) return;
+        if (!useAlt) speakOnlineChunk(sessionId, true);
+      });
+    }
+    updateMediaSession();
+  }
+
+  function speakBrowserChunk(sessionId) {
+    if (!synth || sessionId !== ttsSessionId || !ttsPlaying) return;
+    if (ttsChunkIdx >= ttsChunks.length) { advanceAfterPara(); return; }
 
     const chunkText = ttsChunks[ttsChunkIdx];
     const utt = new SpeechSynthesisUtterance(chunkText);
@@ -1820,31 +1898,32 @@ button, input, textarea, select { font-family: inherit; }
     utt.onend = () => {
       if (sessionId !== ttsSessionId || !ttsPlaying) return;
       ttsChunkIdx++;
-      speakCurrentChunk(sessionId);
+      speakBrowserChunk(sessionId);
     };
     utt.onerror = (ev) => {
       if (sessionId !== ttsSessionId || !ttsPlaying) return;
       if (ev.error === 'interrupted' || ev.error === 'canceled') return;
       ttsChunkIdx++;
-      setTimeout(() => speakCurrentChunk(sessionId), 200);
+      setTimeout(() => speakBrowserChunk(sessionId), 200);
     };
 
     try { synth.speak(utt); } catch {}
   }
 
   function speakFromPara(pIdx) {
-    if (!synth) { showToast('Trình duyệt không hỗ trợ đọc giọng nói'); return; }
     if (!ttsParas.length) return;
     ttsParaIdx = Math.max(0, Math.min(pIdx, ttsParas.length - 1));
-    // Skip empty paragraphs
     while (ttsParaIdx < ttsParas.length && !ttsParas[ttsParaIdx].text) ttsParaIdx++;
     if (ttsParaIdx >= ttsParas.length) { stopTTS(false); return; }
 
+    activeTtsEngine = resolveTtsEngine();
     ttsSessionId++;
     const sid = ttsSessionId;
-    try { synth.cancel(); } catch {}
+    try { if (synth) synth.cancel(); } catch {}
+    try { ttsOnlineAudio.pause(); } catch {}
+
     ttsPlaying = true;
-    ttsChunks = splitIntoChunks(ttsParas[ttsParaIdx].text);
+    ttsChunks = splitIntoChunks(ttsParas[ttsParaIdx].text, activeTtsEngine === 'online' ? 155 : 210);
     ttsChunkIdx = 0;
 
     highlightPara(ttsParaIdx, true);
@@ -1852,17 +1931,19 @@ button, input, textarea, select { font-family: inherit; }
     startKeepAlive();
     if (!$('pocketOverlay').classList.contains('hidden')) acquireWakeLock();
 
-    // Watchdog to prevent Chrome/Android TTS silent stall
     clearInterval(ttsWatchdog);
-    ttsWatchdog = setInterval(() => {
-      if (!ttsPlaying || !synth) return;
-      try {
-        if (synth.paused) synth.resume();
-        else if (!synth.speaking) speakCurrentChunk(ttsSessionId);
-      } catch {}
-    }, 7000);
-
-    setTimeout(() => speakCurrentChunk(sid), 40);
+    if (activeTtsEngine === 'browser') {
+      ttsWatchdog = setInterval(() => {
+        if (!ttsPlaying || !synth || activeTtsEngine !== 'browser') return;
+        try {
+          if (synth.paused) synth.resume();
+          else if (!synth.speaking) speakBrowserChunk(ttsSessionId);
+        } catch {}
+      }, 7000);
+      setTimeout(() => speakBrowserChunk(sid), 40);
+    } else {
+      speakOnlineChunk(sid, false);
+    }
   }
 
   function pauseTTS() {
@@ -1870,6 +1951,7 @@ button, input, textarea, select { font-family: inherit; }
     ttsPlaying = false;
     clearInterval(ttsWatchdog);
     try { if (synth) synth.cancel(); } catch {}
+    try { ttsOnlineAudio.pause(); } catch {}
     stopKeepAlive();
     updateTtsButtons();
   }
@@ -1885,10 +1967,67 @@ button, input, textarea, select { font-family: inherit; }
     updateTtsButtons();
   }
 
+  function renderVoiceModal() {
+    loadVoices();
+    const curEng = resolveTtsEngine();
+    $('pickOnlineVoiceBtn').classList.toggle('active', curEng === 'online');
+
+    const box = $('browserVoiceList');
+    if (!ttsVoices.length) {
+      box.innerHTML = `<div class="bm-empty" style="padding:12px 8px;">Trình duyệt này chưa có sẵn giọng Tiếng Việt cục bộ.<br>Bạn cứ dùng <strong>🌐 Tiếng Việt Online</strong> ở trên (hoặc mở web bằng <strong>Microsoft Edge</strong> để có giọng AI Hoài My / Nam Minh).</div>`;
+      return;
+    }
+    box.innerHTML = ttsVoices.map(v => {
+      const isAct = curEng === 'browser' && v.voiceURI === settings.ttsVoiceURI;
+      const isNatural = /natural|neural|online|google/i.test(v.name);
+      return `
+        <button class="voice-card ${isAct ? 'active' : ''}" data-voice-uri="${escapeHtml(v.voiceURI)}">
+          <div class="voice-card-main">
+            <div class="voice-card-name">${escapeHtml(v.name)}</div>
+            <div class="voice-card-meta">${escapeHtml(v.lang)}</div>
+          </div>
+          ${isNatural ? '<span class="voice-badge">AI Tự nhiên</span>' : '<span class="voice-badge">Cục bộ</span>'}
+        </button>`;
+    }).join('');
+
+    box.querySelectorAll('[data-voice-uri]').forEach(btn => {
+      btn.onclick = () => {
+        settings.ttsEngine = 'browser';
+        settings.ttsVoiceURI = btn.dataset.voiceUri;
+        applySettings();
+        renderVoiceModal();
+        showToast('Đã chọn giọng: ' + (getSelectedVoice()?.name || 'Tiếng Việt'));
+        if (ttsPlaying) speakFromPara(ttsParaIdx);
+      };
+    });
+  }
+
+  function testCurrentVoice() {
+    const sample = 'Xin chào, đây là giọng đọc Tiếng Việt của Tủ Truyện Cá Nhân.';
+    const eng = resolveTtsEngine();
+    try { if (synth) synth.cancel(); } catch {}
+    try { ttsOnlineAudio.pause(); } catch {}
+    if (eng === 'online') {
+      ttsOnlineAudio.onended = null;
+      ttsOnlineAudio.onerror = () => showToast('Không kết nối được giọng Online');
+      ttsOnlineAudio.src = buildOnlineTtsUrl(sample, false);
+      ttsOnlineAudio.playbackRate = settings.ttsRate;
+      ttsOnlineAudio.play().catch(() => {});
+    } else if (synth) {
+      const utt = new SpeechSynthesisUtterance(sample);
+      const v = getSelectedVoice();
+      if (v) { utt.voice = v; utt.lang = v.lang || 'vi-VN'; } else utt.lang = 'vi-VN';
+      utt.rate = settings.ttsRate;
+      synth.speak(utt);
+    }
+  }
+
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && ttsPlaying) {
       if (!$('pocketOverlay').classList.contains('hidden')) acquireWakeLock();
-      try { if (synth && synth.paused) synth.resume(); } catch {}
+      if (activeTtsEngine === 'browser') {
+        try { if (synth && synth.paused) synth.resume(); } catch {}
+      }
     }
   });
 
@@ -1951,7 +2090,6 @@ button, input, textarea, select { font-family: inherit; }
     });
   }
 
-  // ==================== POCKET BLACKOUT MODE ====================
   function enterPocketMode() {
     if (!currentBook) return;
     $('pocketBookTitle').textContent = getBookDisplay(currentBook).title;
@@ -1973,7 +2111,6 @@ button, input, textarea, select { font-family: inherit; }
     });
   })();
 
-  // ==================== AUTO-SCROLL & COUNTDOWN ====================
   function startAutoScroll() {
     asRunning = true;
     $('asPlayPauseBtn').textContent = '⏸ Dừng';
@@ -1987,9 +2124,7 @@ button, input, textarea, select { font-family: inherit; }
       sc.scrollTop += pxPerSec * dt;
       if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) {
         stopAutoScroll();
-        if (settings.autoNext && currentBook && currentChapIdx < currentBook.chapters.length - 1) {
-          startNextCountdown();
-        }
+        if (settings.autoNext && currentBook && currentChapIdx < currentBook.chapters.length - 1) startNextCountdown();
         return;
       }
       asRaf = requestAnimationFrame(step);
@@ -2023,7 +2158,6 @@ button, input, textarea, select { font-family: inherit; }
     $('countdownBar').classList.add('hidden');
   }
 
-  // ==================== FULLSCREEN & SIDEBAR & MODALS ====================
   function syncFsDock() {
     const dock = $('fsThumbDock');
     dock.classList.toggle('hidden', !isFullscreen);
@@ -2040,23 +2174,21 @@ button, input, textarea, select { font-family: inherit; }
     syncFsDock();
   }
 
+  const MODAL_IDS = ['appearanceModal', 'sleepModal', 'voiceModal', 'editBookModal', 'settingsModal'];
   function openSidebar() { $('sidebar').classList.add('open'); $('overlay').classList.add('show'); }
   function closeSidebar() { $('sidebar').classList.remove('open'); if (!anyModalOpen()) $('overlay').classList.remove('show'); }
-  function anyModalOpen() {
-    return ['appearanceModal', 'sleepModal', 'editBookModal', 'settingsModal'].some(id => !$(id).classList.contains('hidden'));
-  }
+  function anyModalOpen() { return MODAL_IDS.some(id => !$(id).classList.contains('hidden')); }
   function openModal(id) {
-    ['appearanceModal', 'sleepModal', 'editBookModal', 'settingsModal'].forEach(m => $(m).classList.add('hidden'));
+    MODAL_IDS.forEach(m => $(m).classList.add('hidden'));
     $(id).classList.remove('hidden');
     $('overlay').classList.add('show');
   }
   function closeAllModals() {
-    ['appearanceModal', 'sleepModal', 'editBookModal', 'settingsModal'].forEach(m => $(m).classList.add('hidden'));
+    MODAL_IDS.forEach(m => $(m).classList.add('hidden'));
     $('sidebar').classList.remove('open');
     $('overlay').classList.remove('show');
   }
 
-  // ==================== EDIT BOOK & LIBRARY MANAGEMENT ====================
   function openEditModal(bookId) {
     const b = books.find(x => x.id === bookId);
     if (!b) return;
@@ -2098,8 +2230,7 @@ button, input, textarea, select { font-family: inherit; }
     box.querySelectorAll('[data-m-edit]').forEach(btn => btn.onclick = () => openEditModal(btn.dataset.mEdit));
     box.querySelectorAll('[data-m-exp]').forEach(btn => btn.onclick = () => {
       const b = books.find(x => x.id === btn.dataset.mExp);
-      if (!b) return;
-      downloadJSON(b, `${b.id}.json`);
+      if (b) downloadJSON(b, `${b.id}.json`);
     });
     box.querySelectorAll('[data-m-del]').forEach(btn => btn.onclick = async () => {
       const id = btn.dataset.mDel;
@@ -2119,7 +2250,6 @@ button, input, textarea, select { font-family: inherit; }
     URL.revokeObjectURL(url);
   }
 
-  // ==================== EVENT BINDINGS ====================
   $('syncWebBtn').onclick = () => syncBooks(true);
   $('importBtn').onclick = () => $('fileInput').click();
   $('settingsBtn').onclick = () => { renderManageList(); openModal('settingsModal'); };
@@ -2132,7 +2262,6 @@ button, input, textarea, select { font-family: inherit; }
     };
   });
 
-  // File Import (.json / .txt)
   $('fileInput').onchange = async (e) => {
     const files = Array.from(e.target.files || []);
     let added = 0;
@@ -2159,11 +2288,8 @@ button, input, textarea, select { font-family: inherit; }
     if (added) { await syncBooks(false); showToast(`Đã nhập ${added} bộ truyện`); }
   };
 
-  // Backup Export / Import
   $('exportProgBtn').onclick = () => {
-    downloadJSON({
-      settings, progressMap, bookmarksMap, metaOverrides, pinned: Array.from(pinnedSet)
-    }, 'tu-truyen-backup.json');
+    downloadJSON({ settings, progressMap, bookmarksMap, metaOverrides, pinned: Array.from(pinnedSet) }, 'tu-truyen-backup.json');
     showToast('Đã tải tệp sao lưu');
   };
   $('importProgBtn').onclick = () => $('backupInput').click();
@@ -2183,7 +2309,6 @@ button, input, textarea, select { font-family: inherit; }
     e.target.value = '';
   };
 
-  // Edit Book Modal bindings
   $('editStatusDoneBtn').onclick = () => { editStatusVal = 'Hoàn thành'; updateEditModalButtons(); };
   $('editStatusOngoingBtn').onclick = () => { editStatusVal = 'Đang ra'; updateEditModalButtons(); };
   document.querySelectorAll('#editColorRow .color-dot').forEach(d => d.onclick = () => { editColorVal = d.dataset.color; updateEditModalButtons(); });
@@ -2211,9 +2336,10 @@ button, input, textarea, select { font-family: inherit; }
   $('closeAppXBtn').onclick = closeAllModals;
   $('closeAppearanceBtn').onclick = closeAllModals;
   $('closeSleepXBtn').onclick = closeAllModals;
+  $('closeVoiceBtn').onclick = closeAllModals;
+  $('closeVoiceXBtn').onclick = closeAllModals;
   $('overlay').onclick = closeAllModals;
 
-  // Reader Navigation & Sidebar
   $('backShelfBtn').onclick = closeReader;
   $('menuBtn').onclick = openSidebar;
   $('prevBtn').onclick = () => { if (currentChapIdx > 0) loadChapter(currentChapIdx - 1, 0, ttsPlaying); };
@@ -2235,7 +2361,6 @@ button, input, textarea, select { font-family: inherit; }
   $('chapterSearch').oninput = renderToc;
   $('bookTextSearch').oninput = runBookSearch;
 
-  // Appearance Controls
   $('appearanceBtn').onclick = () => openModal('appearanceModal');
   document.querySelectorAll('#themeSegGroup .seg-btn').forEach(b => b.onclick = () => { settings.theme = b.dataset.themeVal; applySettings(); });
   document.querySelectorAll('.font-card').forEach(b => b.onclick = () => { settings.font = b.dataset.font; applySettings(); });
@@ -2255,7 +2380,6 @@ button, input, textarea, select { font-family: inherit; }
   $('autoNextToggleBtn').onclick = toggleAutoNext;
   $('appAutoNextBtn').onclick = toggleAutoNext;
 
-  // TTS Bar Controls
   $('ttsToggleBtn').onclick = () => {
     ttsOpen = !ttsOpen;
     $('ttsBar').classList.toggle('hidden', !ttsOpen);
@@ -2281,20 +2405,22 @@ button, input, textarea, select { font-family: inherit; }
     const i = TTS_RATES.indexOf(settings.ttsRate);
     settings.ttsRate = TTS_RATES[(i + 1) % TTS_RATES.length];
     applySettings();
-    if (ttsPlaying) speakFromPara(ttsParaIdx);
+    if (ttsPlaying) {
+      if (activeTtsEngine === 'online') ttsOnlineAudio.playbackRate = settings.ttsRate;
+      else speakFromPara(ttsParaIdx);
+    }
   };
   $('ttsRateBtn').onclick = cycleRate;
   $('fsTtsRateBtn').onclick = cycleRate;
-  $('ttsVoiceBtn').onclick = () => {
-    loadVoices();
-    if (!ttsVoices.length) { showToast('Thiết bị chưa có giọng đọc tiếng Việt'); return; }
-    const i = ttsVoices.findIndex(v => v.voiceURI === settings.ttsVoiceURI);
-    const next = ttsVoices[(i + 1) % ttsVoices.length];
-    settings.ttsVoiceURI = next.voiceURI;
+  $('ttsVoiceBtn').onclick = () => { renderVoiceModal(); openModal('voiceModal'); };
+  $('pickOnlineVoiceBtn').onclick = () => {
+    settings.ttsEngine = 'online';
     applySettings();
-    showToast('Giọng: ' + next.name);
+    renderVoiceModal();
+    showToast('Đã chọn giọng Tiếng Việt Online');
     if (ttsPlaying) speakFromPara(ttsParaIdx);
   };
+  $('testVoiceBtn').onclick = testCurrentVoice;
   $('ttsSleepBtn').onclick = () => { updateSleepModalUI(); openModal('sleepModal'); };
   $('asSleepBtn').onclick = () => { updateSleepModalUI(); openModal('sleepModal'); };
   document.querySelectorAll('#sleepOptGroup .seg-btn').forEach(b => b.onclick = () => { setSleepTimer(b.dataset.sleep); closeAllModals(); });
@@ -2302,7 +2428,6 @@ button, input, textarea, select { font-family: inherit; }
   $('fsPocketBtn').onclick = enterPocketMode;
   $('ttsFsBtn').onclick = () => setFullscreen(!isFullscreen);
 
-  // Auto-Scroll Bar Controls
   $('autoScrollToggleBtn').onclick = () => {
     asOpen = !asOpen;
     $('autoScrollBar').classList.toggle('hidden', !asOpen);
@@ -2316,7 +2441,6 @@ button, input, textarea, select { font-family: inherit; }
   $('countdownNowBtn').onclick = () => { cancelCountdown(); loadChapter(currentChapIdx + 1, 0, false); };
   $('countdownCancelBtn').onclick = cancelCountdown;
 
-  // Desktop Keyboard Shortcuts
   document.addEventListener('keydown', (e) => {
     if ($('readerView').classList.contains('hidden')) return;
     const tag = (e.target && e.target.tagName) || '';
@@ -2338,12 +2462,10 @@ button, input, textarea, select { font-family: inherit; }
     }
   });
 
-  // Register Service Worker for PWA
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  // Init
   applySettings();
   syncBooks(false);
 })();
