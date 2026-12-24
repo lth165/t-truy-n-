@@ -1353,15 +1353,6 @@ button, input, textarea, select { font-family: inherit; }
     <div class="manage-list" id="offlineManageList"></div>
   </div>
   <div class="modal-section">
-    <h4>Cầu nối Kho truyện Online (Apps Script)</h4>
-    <p>Đã gắn sẵn cầu nối của bạn. Có thể bấm kiểm tra kết nối hoặc đổi link nếu triển khai mới.</p>
-    <input type="url" class="field-input" id="apiBridgeInput" placeholder="https://script.google.com/macros/s/.../exec">
-    <div class="modal-row">
-      <button class="btn btn-sm btn-primary" id="saveApiBtn">Lưu link</button>
-      <button class="btn btn-sm" id="testApiBtn">Kiểm tra kết nối</button>
-    </div>
-  </div>
-  <div class="modal-section">
     <h4>Sao lưu lịch sử, trích dẫn &amp; cài đặt</h4>
     <p>Xuất tiến độ đọc (tới từng đoạn), vị trí nghe, phông chữ, truyện Online đã lưu, lịch sử đọc và trích dẫn (cục bộ &amp; Online) ra tệp nhỏ.</p>
     <div class="modal-row">
@@ -1593,7 +1584,7 @@ button, input, textarea, select { font-family: inherit; }
   }
 
   async function callNovelApi(params) {
-    const base = (settings.apiUrl || DEFAULT_API_URL).trim();
+    const base = DEFAULT_API_URL.trim();
     if (!base) throw new Error('Chưa cấu hình URL cầu nối Apps Script');
     const qs = new URLSearchParams(params).toString();
     const res = await fetch(base + (base.includes('?') ? '&' : '?') + qs, { redirect: 'follow' });
@@ -2170,7 +2161,6 @@ button, input, textarea, select { font-family: inherit; }
     $('ttsRateBtn').textContent = settings.ttsRate + 'x';
     $('fsTtsRateBtn').textContent = settings.ttsRate + 'x';
     $('asSpeedLabel').textContent = settings.asSpeed;
-    $('apiBridgeInput').value = settings.apiUrl || DEFAULT_API_URL;
 
     saveJSON(LS.SETTINGS, settings);
   }
@@ -4545,19 +4535,6 @@ button, input, textarea, select { font-family: inherit; }
     showToast('Đã dọn sạch toàn bộ bộ nhớ offline');
   };
   $('openStorageMgrBtn').onclick = () => { renderManageModalContent(); openModal('settingsModal'); };
-
-  $('saveApiBtn').onclick = () => {
-    settings.apiUrl = $('apiBridgeInput').value.trim() || DEFAULT_API_URL;
-    applySettings();
-    showToast('Đã lưu link cầu nối Kho truyện');
-  };
-  $('testApiBtn').onclick = async () => {
-    showToast('Đang kiểm tra kết nối...');
-    try {
-      const d = await callNovelApi({ action: 'ping' });
-      showToast('✅ Kết nối tốt! Nguồn: ' + (d.mirror || 'OK'));
-    } catch (e) { showToast('❌ Lỗi: ' + e.message); }
-  };
 
   $('syncWebBtn').onclick = () => syncBooks(true);
   $('importBtn').onclick = () => $('fileInput').click();
