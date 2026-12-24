@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0f1013" id="metaThemeColor">
+<meta name="theme-color" content="#0c0d10" id="metaThemeColor">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tủ Truyện">
@@ -17,20 +17,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0f1013;
-  --surface: #17181c;
-  --surface-2: #212329;
-  --border: #2a2d35;
-  --text: #e6e3dd;
-  --text-muted: #9296a3;
-  --accent: #c9a87c;
-  --accent-soft: rgba(201, 168, 124, 0.14);
-  --msg-bg: #1e2027;
-  --success: #7ab88f;
-  --danger: #d97c7c;
-  --tts-bg: rgba(201, 168, 124, 0.22);
-  --bm-bg: rgba(201, 168, 124, 0.08);
-  --mark-bg: rgba(201, 168, 124, 0.32);
+  --bg: #0c0d10;
+  --surface: #14151a;
+  --surface-2: #1c1e25;
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(18, 19, 24, 0.78);
+  --glass-strong: rgba(22, 24, 30, 0.88);
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #ebe8e1;
+  --text-muted: #9095a4;
+  --text-subtle: rgba(235, 232, 225, 0.46);
+  --accent: #cfa97a;
+  --accent-soft: rgba(207, 169, 122, 0.14);
+  --msg-bg: rgba(255, 255, 255, 0.04);
+  --success: #79bc90;
+  --danger: #e07b7b;
+  --tts-bg: rgba(207, 169, 122, 0.22);
+  --bm-bg: rgba(207, 169, 122, 0.085);
+  --mark-bg: rgba(207, 169, 122, 0.32);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.54);
+  --radius-card: 15px;
+  --radius-modal: 20px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-reading: "Lora", Georgia, "Noto Serif", serif;
   --font-ui: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-size: 18px;
@@ -42,67 +53,93 @@
 [data-theme="nightwarm"] {
   --bg: #110f0d;
   --surface: #191613;
-  --surface-2: #231f1a;
-  --border: #302a23;
-  --text: #cabba8;
-  --text-muted: #8b7e6f;
-  --accent: #b88c5a;
-  --accent-soft: rgba(184, 140, 90, 0.16);
-  --msg-bg: #1e1a16;
-  --tts-bg: rgba(184, 140, 90, 0.2);
-  --bm-bg: rgba(184, 140, 90, 0.09);
+  --surface-2: #221e19;
+  --surface-hover: rgba(255, 232, 200, 0.06);
+  --glass-bg: rgba(24, 21, 18, 0.8);
+  --glass-strong: rgba(30, 26, 22, 0.9);
+  --border: rgba(255, 232, 200, 0.08);
+  --border-strong: rgba(255, 232, 200, 0.14);
+  --text: #cebfa9;
+  --text-muted: #8c7f70;
+  --text-subtle: rgba(206, 191, 169, 0.45);
+  --accent: #be915e;
+  --accent-soft: rgba(190, 145, 94, 0.16);
+  --msg-bg: rgba(255, 232, 200, 0.045);
+  --tts-bg: rgba(190, 145, 94, 0.2);
+  --bm-bg: rgba(190, 145, 94, 0.09);
 }
 
 [data-theme="amoled"] {
   --bg: #000000;
-  --surface: #0a0b0d;
-  --surface-2: #14161a;
-  --border: #1e2128;
-  --text: #d6d3cc;
-  --text-muted: #7f8491;
-  --accent: #c4a276;
-  --accent-soft: rgba(196, 162, 118, 0.15);
-  --msg-bg: #111317;
-  --tts-bg: rgba(196, 162, 118, 0.22);
-  --bm-bg: rgba(196, 162, 118, 0.09);
+  --surface: #0b0c0f;
+  --surface-2: #14161b;
+  --surface-hover: rgba(255, 255, 255, 0.065);
+  --glass-bg: rgba(7, 8, 10, 0.82);
+  --glass-strong: rgba(15, 17, 22, 0.92);
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #dad7cf;
+  --text-muted: #7f8594;
+  --text-subtle: rgba(218, 215, 207, 0.44);
+  --accent: #c8a679;
+  --accent-soft: rgba(200, 166, 121, 0.15);
+  --msg-bg: rgba(255, 255, 255, 0.04);
+  --tts-bg: rgba(200, 166, 121, 0.22);
+  --bm-bg: rgba(200, 166, 121, 0.09);
 }
 
 [data-theme="sepia"] {
-  --bg: #f4eedf;
-  --surface: #ece3cf;
-  --surface-2: #e2d6bc;
-  --border: #d5c6a7;
-  --text: #342c22;
-  --text-muted: #766753;
+  --bg: #f5efe2;
+  --surface: #ede5d4;
+  --surface-2: #e3d8c1;
+  --surface-hover: rgba(60, 44, 24, 0.06);
+  --glass-bg: rgba(245, 239, 226, 0.82);
+  --glass-strong: rgba(237, 229, 212, 0.92);
+  --border: rgba(60, 44, 24, 0.09);
+  --border-strong: rgba(60, 44, 24, 0.16);
+  --text: #332a20;
+  --text-muted: #756550;
+  --text-subtle: rgba(51, 42, 32, 0.48);
   --accent: #8c5a2b;
   --accent-soft: rgba(140, 90, 43, 0.12);
-  --msg-bg: #e7dcc5;
+  --msg-bg: rgba(60, 44, 24, 0.045);
   --tts-bg: rgba(140, 90, 43, 0.18);
   --bm-bg: rgba(140, 90, 43, 0.08);
+  --shadow-sm: 0 2px 10px rgba(60, 44, 24, 0.07);
+  --shadow-md: 0 10px 26px rgba(60, 44, 24, 0.12);
+  --shadow-lg: 0 20px 46px rgba(60, 44, 24, 0.18);
 }
 
 [data-theme="light"] {
-  --bg: #f7f8fa;
+  --bg: #f6f7f9;
   --surface: #ffffff;
-  --surface-2: #eff1f5;
-  --border: #e3e6ec;
-  --text: #1f2329;
-  --text-muted: #646a73;
-  --accent: #8a6437;
-  --accent-soft: rgba(138, 100, 55, 0.1);
-  --msg-bg: #f0f2f6;
-  --tts-bg: rgba(138, 100, 55, 0.16);
-  --bm-bg: rgba(138, 100, 55, 0.07);
+  --surface-2: #eef0f4;
+  --surface-hover: rgba(15, 23, 42, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-strong: rgba(255, 255, 255, 0.92);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --text: #1c2026;
+  --text-muted: #656c78;
+  --text-subtle: rgba(28, 32, 38, 0.46);
+  --accent: #8c6234;
+  --accent-soft: rgba(140, 98, 52, 0.11);
+  --msg-bg: rgba(15, 23, 42, 0.035);
+  --tts-bg: rgba(140, 98, 52, 0.16);
+  --bm-bg: rgba(140, 98, 52, 0.07);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 20px 46px rgba(15, 23, 42, 0.14);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; overscroll-behavior-y: contain; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; overscroll-behavior-y: contain; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
 button, input, textarea, select { font-family: inherit; }
 .hidden { display: none !important; }
 
 .dimmer-overlay {
   position: fixed; inset: 0; background: #000000; opacity: 0;
-  pointer-events: none; z-index: 9990; transition: opacity 0.15s ease;
+  pointer-events: none; z-index: 9990; transition: opacity 0.18s ease;
 }
 
 .pocket-overlay {
@@ -123,199 +160,311 @@ button, input, textarea, select { font-family: inherit; }
   font-size: 12px; color: #363942; white-space: nowrap; pointer-events: none;
 }
 
+/* ==================== SHELF VIEW ==================== */
 .shelf-view { min-height: 100vh; display: flex; flex-direction: column; }
 .shelf-header {
-  position: sticky; top: 0; z-index: 20; background: var(--surface);
-  border-bottom: 1px solid var(--border); padding: 12px 16px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  position: sticky; top: 0; z-index: 20;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
 }
-.shelf-brand h1 { font-family: var(--font-reading); font-size: 19px; color: var(--accent); letter-spacing: 0.2px; }
-.sync-status { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; flex-shrink: 0; }
+.shelf-header-inner {
+  max-width: 1040px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.shelf-brand { display: flex; flex-direction: column; min-width: 0; }
+.shelf-brand h1 { font-family: var(--font-reading); font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -0.1px; line-height: 1.2; }
+.sync-status { font-size: 11px; color: var(--text-subtle); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); display: inline-block; flex-shrink: 0; }
 .sync-dot.syncing { background: var(--accent); animation: syncPulse 0.9s infinite; }
 @keyframes syncPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-.shelf-actions { display: flex; align-items: center; gap: 6px; }
 
-.mode-tabs-wrap {
-  background: var(--surface); border-bottom: 1px solid var(--border);
-  padding: 8px 14px; display: flex; justify-content: center;
-}
 .mode-tabs {
-  display: flex; gap: 6px; background: var(--bg); padding: 4px;
-  border-radius: 11px; border: 1px solid var(--border); width: min(100%, 440px);
+  display: flex; gap: 4px; background: var(--surface-2); padding: 3px;
+  border-radius: 12px; border: 1px solid var(--border);
 }
 .mode-tab {
-  flex: 1; border: none; background: transparent; color: var(--text-muted);
-  padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 600;
-  cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; background: transparent; color: var(--text-muted);
+  padding: 6px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: background 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease), transform 0.12s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
 }
-.mode-tab.active { background: var(--accent); color: #111214; }
+.mode-tab:hover { color: var(--text); }
+.mode-tab:active { transform: scale(0.97); }
+.mode-tab.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+
+.shelf-actions { display: flex; align-items: center; gap: 6px; }
 
 .btn {
   border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-  padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 500;
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-  white-space: nowrap; transition: border-color 0.15s, opacity 0.15s, background 0.15s;
+  white-space: nowrap; transition: background 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease), opacity 0.16s, transform 0.12s;
 }
-.btn:hover { border-color: var(--accent); }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.btn-primary { background: var(--accent); color: #111214; border-color: var(--accent); font-weight: 600; }
-.btn-primary:hover { opacity: 0.92; }
-.btn-danger { color: var(--danger); border-color: rgba(217, 124, 124, 0.35); }
-.btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+.btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.38; cursor: not-allowed; transform: none; }
+.btn-ghost { border-color: transparent; background: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background: var(--surface-hover); border-color: transparent; color: var(--text); }
+.btn-primary { background: var(--accent); color: #111214; border-color: transparent; font-weight: 600; }
+.btn-primary:hover { background: var(--accent); opacity: 0.9; border-color: transparent; }
+.btn-danger { color: var(--danger); border-color: rgba(224, 123, 123, 0.25); background: rgba(224, 123, 123, 0.08); }
+.btn-danger:hover { background: rgba(224, 123, 123, 0.16); border-color: rgba(224, 123, 123, 0.4); }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
 
-.shelf-container { max-width: 1020px; width: 100%; margin: 0 auto; padding: 16px 14px 64px; flex: 1; }
+.shelf-container {
+  max-width: 1040px; width: 100%; margin: 0 auto; padding: 16px 16px 72px; flex: 1;
+  animation: fadeSlideIn 0.2s var(--ease);
+}
+@keyframes fadeSlideIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
 .storage-strip {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 8px 12px; margin-bottom: 14px; font-size: 12px; color: var(--text-muted);
+  padding: 2px 2px 12px; font-size: 11.5px; color: var(--text-subtle);
 }
-.storage-strip strong { color: var(--text); font-weight: 600; }
+.storage-strip strong { color: var(--text-muted); font-weight: 600; }
 .storage-link {
-  border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600;
-  cursor: pointer; padding: 2px 6px; border-radius: 6px;
+  border: none; background: transparent; color: var(--accent); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; padding: 3px 8px; border-radius: 7px; transition: background 0.15s;
 }
 .storage-link:hover { background: var(--accent-soft); }
 
 .continue-card {
   background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-  border: 1px solid var(--border); border-left: 4px solid var(--accent);
-  border-radius: 13px; padding: 14px 16px; margin-bottom: 14px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
-  transition: border-color 0.2s, transform 0.15s;
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer;
+  box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+  transition: border-color 0.18s var(--ease), transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
-.continue-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-.continue-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--accent); font-weight: 600; margin-bottom: 3px; }
-.continue-title { font-family: var(--font-reading); font-size: 17px; font-weight: 700; margin-bottom: 2px; }
-.continue-sub { font-size: 12.5px; color: var(--text-muted); }
+.continue-card::before {
+  content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3.5px;
+  border-radius: 0 99px 99px 0; background: var(--accent);
+}
+.continue-card:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.continue-card:active { transform: scale(0.99); }
+.continue-body { min-width: 0; padding-left: 6px; }
+.continue-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.continue-title { font-family: var(--font-reading); font-size: 17.5px; font-weight: 700; margin-bottom: 3px; color: var(--text); line-height: 1.3; }
+.continue-sub { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.filter-bar { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
-.search-row { display: flex; gap: 7px; }
+.filter-bar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.search-row { display: flex; gap: 8px; }
 .search-box {
-  width: 100%; padding: 10px 13px; border-radius: 10px;
+  width: 100%; padding: 10px 14px; border-radius: 12px;
   border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
 }
-.search-box:focus { border-color: var(--accent); }
-.prog-filter-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.search-box::placeholder { color: var(--text-subtle); }
+.search-box:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.prog-filter-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
 .prog-filter-row::-webkit-scrollbar { display: none; }
 .pf-pill {
-  flex-shrink: 0; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
-  padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer;
+  flex-shrink: 0; border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
+  transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.12s;
 }
-.pf-pill.active { background: var(--accent); color: #111214; border-color: var(--accent); font-weight: 600; }
+.pf-pill:hover { background: var(--surface-hover); color: var(--text); }
+.pf-pill:active { transform: scale(0.96); }
+.pf-pill.active { background: var(--accent); color: #111214; border-color: transparent; font-weight: 600; }
 
-.tag-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+.tag-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
 .tag-strip::-webkit-scrollbar { display: none; }
 .tag-pill {
-  flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
-  padding: 5px 11px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+  flex-shrink: 0; border: none; background: var(--surface); color: var(--text-muted);
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
 }
-.tag-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.tag-pill:hover { background: var(--surface-2); color: var(--text); }
+.tag-pill.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
-.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-.book-card {
-  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--card-accent, var(--accent));
-  border-radius: 13px; padding: 15px 16px; display: flex; flex-direction: column; gap: 9px; cursor: pointer;
-  transition: border-color 0.2s, transform 0.15s; position: relative;
+/* Online Recent History Strip */
+.history-section { margin-bottom: 18px; }
+.history-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 9px; padding: 0 2px;
 }
-.book-card:hover { border-color: var(--card-accent, var(--accent)); transform: translateY(-2px); }
-.book-card.is-pinned { box-shadow: 0 0 0 1px rgba(201, 168, 124, 0.25); }
-.book-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.book-title { font-family: var(--font-reading); font-size: 17.5px; font-weight: 700; line-height: 1.3; }
-.book-head-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-.status-badge { font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
-.status-badge.local { background: rgba(146, 150, 163, 0.15); color: var(--text-muted); }
-.status-badge.online { background: rgba(122, 184, 143, 0.15); color: var(--success); }
-.status-badge.offline-pill { background: rgba(107, 143, 163, 0.2); color: #8ab4cc; }
-.card-badges-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.card-icon-btn {
-  border: 1px solid transparent; background: transparent; color: var(--text-muted);
-  width: 26px; height: 26px; border-radius: 7px; font-size: 13px; cursor: pointer;
+.history-title { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.2px; }
+.history-strip {
+  display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none;
+}
+.history-strip::-webkit-scrollbar { display: none; }
+.history-card {
+  flex-shrink: 0; width: 224px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+  padding: 9px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  box-shadow: var(--shadow-sm); position: relative;
+  transition: border-color 0.18s, transform 0.16s, box-shadow 0.18s;
+}
+.history-card:hover { border-color: var(--border-strong); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.history-thumb {
+  width: 34px; aspect-ratio: 2 / 3; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.history-thumb-fb {
+  width: 34px; aspect-ratio: 2 / 3; border-radius: 6px; flex-shrink: 0;
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-reading); font-size: 14px; font-weight: 700; color: var(--accent);
+}
+.history-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.history-book-name {
+  font-family: var(--font-reading); font-size: 13px; font-weight: 700; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.history-chap-name { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-rm {
+  border: none; background: transparent; color: var(--text-subtle);
+  width: 22px; height: 22px; border-radius: 6px; font-size: 11px; cursor: pointer; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s;
 }
-.card-icon-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.history-rm:hover { background: var(--surface-hover); color: var(--danger); }
+
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(292px, 1fr)); gap: 14px; }
+.book-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-card); padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 10px; cursor: pointer;
+  box-shadow: var(--shadow-sm); position: relative;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.book-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.book-card:active { transform: scale(0.99); }
+.book-card.is-pinned { border-color: rgba(207, 169, 122, 0.28); }
+.book-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.book-title-wrap { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.book-title { font-family: var(--font-reading); font-size: 17.5px; font-weight: 700; line-height: 1.32; color: var(--text); letter-spacing: -0.1px; }
+.book-head-right { display: flex; align-items: center; gap: 2px; flex-shrink: 0; margin-top: -2px; }
+
+.card-meta-line { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); min-width: 0; margin-top: -4px; }
+.card-meta-line > span:not(.book-couple) { flex-shrink: 0; }
+.card-meta-line .book-couple { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.accent-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--card-accent, var(--accent)); flex-shrink: 0; display: inline-block; }
+.status-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.status-badge.local { background: var(--surface-2); color: var(--text-muted); font-weight: 500; }
+.status-badge.online { background: rgba(121, 188, 144, 0.14); color: var(--success); }
+.status-badge.offline-pill { background: rgba(114, 159, 186, 0.16); color: #8ab8d4; }
+
+.card-icon-btn {
+  border: none; background: transparent; color: var(--text-subtle);
+  width: 28px; height: 28px; border-radius: 8px; font-size: 13px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
+}
+.card-icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+.card-icon-btn:active { transform: scale(0.92); }
 .card-icon-btn.pinned { color: var(--accent); background: var(--accent-soft); }
-.book-couple { font-size: 13px; color: var(--accent); font-weight: 500; }
+
+.book-couple { font-size: 12.5px; color: var(--accent); font-weight: 500; opacity: 0.92; }
 .book-synopsis {
-  font-size: 13.5px; line-height: 1.55; color: var(--text-muted);
+  font-size: 13px; line-height: 1.58; color: var(--text-muted);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .book-tags { display: flex; flex-wrap: wrap; gap: 5px; }
-.mini-tag { font-size: 11px; color: var(--text-muted); background: var(--surface-2); padding: 3px 7px; border-radius: 6px; }
-.book-footer { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
-.book-stats { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); gap: 8px; }
-.prog-track { width: 100%; height: 4px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
-.prog-fill { height: 100%; background: var(--card-accent, var(--accent)); border-radius: 99px; transition: width 0.25s; }
-.empty-state { text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+.mini-tag { font-size: 11px; color: var(--text-muted); background: var(--surface-2); padding: 2px 8px; border-radius: 999px; }
+.book-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+.book-stats { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted); gap: 8px; }
+.prog-track { width: 100%; height: 3px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--card-accent, var(--accent)); border-radius: 99px; transition: width 0.25s var(--ease); }
+.empty-state { text-align: center; padding: 48px 18px; color: var(--text-muted); font-size: 14px; line-height: 1.65; grid-column: 1 / -1; }
 
 .online-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
-  padding: 12px; display: flex; gap: 12px; cursor: pointer;
-  transition: border-color 0.2s, transform 0.15s;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  padding: 13px; display: flex; gap: 13px; cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
-.online-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.online-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.online-card:active { transform: scale(0.99); }
 .online-cover {
-  width: 66px; height: 92px; border-radius: 8px; object-fit: cover; flex-shrink: 0;
-  background: var(--surface-2); border: 1px solid var(--border);
+  width: 68px; aspect-ratio: 2 / 3; height: auto; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+  background: var(--surface-2); border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 .online-cover-fallback {
-  width: 66px; height: 92px; border-radius: 8px; flex-shrink: 0;
+  width: 68px; aspect-ratio: 2 / 3; height: auto; border-radius: 10px; flex-shrink: 0;
   background: var(--surface-2); border: 1px solid var(--border);
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-reading); font-size: 22px; color: var(--accent); font-weight: 700;
 }
 .online-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.online-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+.online-card-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.online-quick-btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+  height: 26px; padding: 0 8px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+}
+.online-quick-btn:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+.online-quick-btn:active { transform: scale(0.95); }
+.online-quick-btn.saved { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.online-quick-btn.dl-done { background: rgba(121, 188, 144, 0.14); color: var(--success); border-color: transparent; }
 .online-title {
-  font-family: var(--font-reading); font-size: 15.5px; font-weight: 700; line-height: 1.3;
+  font-family: var(--font-reading); font-size: 15.5px; font-weight: 700; line-height: 1.32; color: var(--text);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .online-meta { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.online-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.online-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 4px; }
 .online-latest { font-size: 11.5px; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.pager-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; }
+.global-dl-bar {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  width: min(94vw, 440px); z-index: 60;
+  background: var(--glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong); border-radius: 15px; padding: 10px 13px;
+  box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 7px;
+  animation: barRise 0.2s var(--ease);
+}
+
+.pager-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; }
 .pager-info { font-size: 13px; color: var(--text-muted); }
 
-.detail-top { display: flex; gap: 12px; align-items: flex-start; }
-.detail-cover { width: 78px; height: 108px; border-radius: 9px; object-fit: cover; flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--border); }
-.detail-synopsis { font-size: 12.5px; line-height: 1.55; color: var(--text-muted); max-height: 110px; overflow-y: auto; }
-.online-toc-list { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; }
+.detail-top { display: flex; gap: 14px; align-items: flex-start; }
+.detail-cover { width: 80px; aspect-ratio: 2 / 3; height: auto; border-radius: 11px; object-fit: cover; flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.detail-synopsis { font-size: 12.5px; line-height: 1.6; color: var(--text-muted); max-height: 116px; overflow-y: auto; }
+.online-toc-list { display: flex; flex-direction: column; gap: 5px; max-height: 220px; overflow-y: auto; }
 .online-toc-btn {
-  width: 100%; text-align: left; border: 1px solid var(--border); background: var(--bg); color: var(--text);
-  padding: 8px 10px; border-radius: 8px; font-size: 13px; cursor: pointer;
+  width: 100%; text-align: left; border: 1px solid transparent; background: var(--surface); color: var(--text);
+  padding: 9px 11px; border-radius: 10px; font-size: 13px; cursor: pointer;
   display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  transition: background 0.15s, color 0.15s;
 }
 .online-toc-btn span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.online-toc-btn:hover { border-color: var(--accent); color: var(--accent); }
+.online-toc-btn:hover { background: var(--surface-hover); color: var(--accent); }
 .dl-box {
-  background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-  padding: 9px 10px; display: flex; flex-direction: column; gap: 7px;
+  background: var(--surface-2); border-radius: 14px;
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 8px;
 }
-.dl-bar-track { width: 100%; height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
-.dl-bar-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.2s; }
+.dl-bar-track { width: 100%; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.dl-bar-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.2s var(--ease); }
 
+/* ==================== READER VIEW ==================== */
 .reader-view { display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
 .sidebar {
-  width: 300px; min-width: 300px; background: var(--surface); border-right: 1px solid var(--border);
+  width: 304px; min-width: 304px; background: var(--surface); border-right: 1px solid var(--border);
   display: flex; flex-direction: column; z-index: 40;
+  transition: transform 0.22s var(--ease);
 }
-.sidebar-head { padding: 14px 15px 10px; border-bottom: 1px solid var(--border); }
-.sidebar-head h2 { font-family: var(--font-reading); font-size: 17px; color: var(--accent); line-height: 1.3; }
+.sidebar-head { padding: 16px 16px 12px; border-bottom: 1px solid var(--border); }
+.sidebar-head h2 { font-family: var(--font-reading); font-size: 17px; color: var(--text); line-height: 1.32; }
 .sidebar-head p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
 
-.sidebar-switch { display: flex; gap: 5px; padding: 8px 10px 6px; border-bottom: 1px solid var(--border); }
+.sidebar-switch { display: flex; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .side-switch-btn {
-  flex: 1; padding: 7px 5px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--bg); color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer;
-  white-space: nowrap;
+  flex: 1; padding: 7px 6px; border-radius: 9px; border: none;
+  background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer;
+  white-space: nowrap; transition: background 0.15s, color 0.15s;
 }
-.side-switch-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.side-switch-btn:hover { background: var(--surface-hover); color: var(--text); }
+.side-switch-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
 .sidebar-search { padding: 8px 10px; border-bottom: 1px solid var(--border); }
 .sidebar-search input {
-  width: 100%; padding: 8px 10px; border-radius: 8px;
+  width: 100%; padding: 8px 11px; border-radius: 10px;
   border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+  transition: border-color 0.16s;
 }
 .sidebar-search input:focus { border-color: var(--accent); }
 .sidebar-pager {
@@ -323,36 +472,40 @@ button, input, textarea, select { font-family: inherit; }
   padding: 7px 10px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-muted);
 }
 .sidebar-offline-bar {
-  padding: 8px 10px; border-bottom: 1px solid var(--border); background: var(--bg);
-  display: flex; flex-direction: column; gap: 6px; font-size: 12px;
+  padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+  display: flex; flex-direction: column; gap: 7px; font-size: 12px;
 }
-.sidebar-tabs { flex: 1; overflow-y: auto; padding: 7px; }
+.sidebar-tabs { flex: 1; overflow-y: auto; padding: 8px; }
 .side-tab {
   width: 100%; text-align: left; border: none; background: transparent; color: var(--text);
-  padding: 9px 10px; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; margin-bottom: 3px;
+  padding: 9px 11px; border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; margin-bottom: 3px;
+  transition: background 0.15s;
 }
-.side-tab:hover { background: var(--surface-2); }
-.side-tab.active { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.side-tab:hover { background: var(--surface-hover); }
+.side-tab.active { background: var(--accent-soft); }
+.side-tab.active .tab-name { color: var(--accent); font-weight: 600; }
 .side-tab-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.tab-num { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; }
+.tab-num { font-size: 10.5px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.4px; }
 .read-check { font-size: 11px; color: var(--success); flex-shrink: 0; }
 .tab-name { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .bm-item, .search-hit {
-  background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-  border-radius: 9px; padding: 10px; margin-bottom: 8px; cursor: pointer;
-  display: flex; flex-direction: column; gap: 5px;
+  background: var(--surface-2); border-radius: 11px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 5px; position: relative;
+  transition: background 0.15s, transform 0.12s;
 }
-.bm-item:hover, .search-hit:hover { border-color: var(--accent); }
+.bm-item:hover, .search-hit:hover { background: var(--surface-hover); }
+.bm-item:active, .search-hit:active { transform: scale(0.99); }
 .bm-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-.bm-chap { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; }
+.bm-chap { font-size: 11px; font-weight: 600; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bm-del {
-  border: none; background: transparent; color: var(--text-muted); font-size: 13px;
-  padding: 2px 6px; border-radius: 6px; cursor: pointer;
+  border: none; background: transparent; color: var(--text-subtle); font-size: 12px;
+  padding: 3px 6px; border-radius: 6px; cursor: pointer; flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
 }
-.bm-del:hover { color: var(--danger); background: var(--surface-2); }
+.bm-del:hover { color: var(--danger); background: var(--surface); }
 .bm-text {
-  font-family: var(--font-reading); font-size: 13px; line-height: 1.5; color: var(--text);
+  font-family: var(--font-reading); font-size: 13px; line-height: 1.55; color: var(--text);
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .bm-text mark { background: var(--mark-bg); color: var(--text); border-radius: 3px; padding: 0 2px; }
@@ -361,49 +514,55 @@ button, input, textarea, select { font-family: inherit; }
 .reader-main { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; height: 100dvh; position: relative; }
 
 .scrubber-wrap {
-  position: absolute; top: 0; left: 0; right: 0; height: 18px;
+  position: absolute; top: 0; left: 0; right: 0; height: 16px;
   z-index: 34; cursor: pointer; touch-action: none;
 }
 .scrubber-track {
-  position: absolute; top: 0; left: 0; right: 0; height: 3.5px;
-  background: rgba(146, 150, 163, 0.16); transition: height 0.12s;
+  position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+  background: var(--border); transition: height 0.14s var(--ease);
 }
-.scrubber-wrap.dragging .scrubber-track { height: 6px; background: rgba(146, 150, 163, 0.3); }
+.scrubber-wrap.dragging .scrubber-track { height: 5px; background: var(--border-strong); }
 .scroll-prog-bar { position: relative; height: 100%; background: var(--accent); width: 0%; }
 .scroll-prog-bar::after {
   content: ""; position: absolute; right: -5px; top: 50%; transform: translateY(-50%) scale(0);
-  width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft); transition: transform 0.12s;
+  width: 11px; height: 11px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft); transition: transform 0.14s var(--ease);
 }
 .scrubber-wrap.dragging .scroll-prog-bar::after { transform: translateY(-50%) scale(1); }
 .scrub-tooltip {
   position: absolute; top: 18px; transform: translateX(-50%);
-  background: var(--surface); border: 1px solid var(--accent); color: var(--accent);
-  padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-  pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong); color: var(--accent);
+  padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  pointer-events: none; white-space: nowrap; box-shadow: var(--shadow-sm);
   z-index: 36;
 }
 
 .reader-topbar {
-  display: flex; align-items: center; justify-content: space-between; gap: 5px;
-  padding: 12px 10px 8px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
-  transition: transform 0.18s ease, opacity 0.18s ease;
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  padding: 8px 10px 7px; background: var(--glass-bg);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
 }
-.topbar-left { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.topbar-left { display: flex; align-items: center; gap: 3px; min-width: 0; }
 .ctrl-btn {
-  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-  padding: 6px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 500;
-  cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px;
+  border: none; background: transparent; color: var(--text-muted);
+  padding: 7px 9px; border-radius: 10px; font-size: 13px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), transform 0.12s;
 }
-.ctrl-btn:hover { border-color: var(--accent); }
-.ctrl-btn.active { background: var(--accent); color: #111214; border-color: var(--accent); font-weight: 600; }
+.ctrl-btn:hover { background: var(--surface-hover); color: var(--text); }
+.ctrl-btn:active { transform: scale(0.95); }
+.ctrl-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .menu-btn { display: none; }
 .progress-badge {
-  font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  max-width: 180px; cursor: pointer; padding: 3px 7px; border-radius: 7px;
+  font-size: 12px; color: var(--text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 180px; cursor: pointer; padding: 5px 8px; border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
 }
-.progress-badge:hover { background: var(--surface-2); color: var(--accent); }
-.controls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.progress-badge:hover { background: var(--surface-hover); color: var(--accent); }
+.controls { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 
 .tab-strip {
   display: flex; gap: 6px; padding: 7px 12px; background: var(--bg);
@@ -411,10 +570,12 @@ button, input, textarea, select { font-family: inherit; }
 }
 .tab-strip::-webkit-scrollbar { display: none; }
 .pill-tab {
-  flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
-  padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  flex-shrink: 0; border: none; background: var(--surface); color: var(--text-muted);
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
+  transition: background 0.15s, color 0.15s;
 }
-.pill-tab.active { background: var(--accent); color: #111214; border-color: var(--accent); font-weight: 600; }
+.pill-tab:hover { background: var(--surface-2); color: var(--text); }
+.pill-tab.active { background: var(--accent); color: #111214; font-weight: 600; }
 .pill-tab.is-read:not(.active) { color: var(--text); opacity: 0.72; }
 
 .reader-view.is-fullscreen .sidebar,
@@ -425,49 +586,49 @@ button, input, textarea, select { font-family: inherit; }
 .reader-view.ui-hidden .tab-strip,
 .reader-view.ui-hidden .reader-footer { display: none !important; }
 .reader-view.is-fullscreen .reader-scroll,
-.reader-view.ui-hidden .reader-scroll { padding-top: 26px; padding-bottom: 90px; }
+.reader-view.ui-hidden .reader-scroll { padding-top: 28px; padding-bottom: 94px; }
 .reader-view.is-fullscreen.tts-active .floating-dock { display: none !important; }
 
 .fs-thumb-dock {
   position: fixed; bottom: 26px; z-index: 33;
   display: flex; flex-direction: column; gap: 8px;
-  transition: left 0.2s, right 0.2s;
+  transition: left 0.2s var(--ease), right 0.2s var(--ease);
 }
 .fs-thumb-dock.hand-right { right: 14px; left: auto; }
 .fs-thumb-dock.hand-left { left: 14px; right: auto; }
 .fs-thumb-btn {
-  min-width: 44px; height: 44px; padding: 0 10px;
-  border-radius: 14px; border: 1px solid var(--border);
-  background: rgba(23, 24, 28, 0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  min-width: 44px; height: 44px; padding: 0 11px;
+  border-radius: 14px; border: 1px solid var(--border-strong);
+  background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.38);
+  box-shadow: var(--shadow-md); transition: transform 0.14s, opacity 0.15s;
 }
-[data-theme="light"] .fs-thumb-btn, [data-theme="sepia"] .fs-thumb-btn { background: rgba(255, 255, 255, 0.88); }
-.fs-thumb-btn.primary { background: var(--accent); color: #111214; border-color: var(--accent); }
-.fs-thumb-btn.subtle { opacity: 0.6; }
+.fs-thumb-btn:active { transform: scale(0.94); }
+.fs-thumb-btn.primary { background: var(--accent); color: #111214; border-color: transparent; }
+.fs-thumb-btn.subtle { opacity: 0.58; }
 .fs-thumb-btn.subtle:hover { opacity: 1; }
 
-.reader-scroll { flex: 1; overflow-y: auto; padding: 24px 20px 124px; -webkit-overflow-scrolling: touch; }
-.reader-article { max-width: var(--article-width); margin: 0 auto; transition: max-width 0.2s ease; }
-.chapter-eyebrow { font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent); margin-bottom: 7px; font-weight: 600; }
-.chapter-title { font-family: var(--font-reading); font-size: 24px; line-height: 1.35; font-weight: 700; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.reader-scroll { flex: 1; overflow-y: auto; padding: 28px 22px 128px; -webkit-overflow-scrolling: touch; }
+.reader-article { max-width: var(--article-width); margin: 0 auto; transition: max-width 0.2s var(--ease); }
+.chapter-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; color: var(--accent); margin-bottom: 8px; font-weight: 600; opacity: 0.88; }
+.chapter-title { font-family: var(--font-reading); font-size: 25px; line-height: 1.35; font-weight: 700; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); letter-spacing: -0.2px; }
 .bm-hint {
-  font-size: 12px; color: var(--text-muted); margin-bottom: 18px; opacity: 0.8;
+  font-size: 11.5px; color: var(--text-subtle); margin-bottom: 22px; opacity: 0.78; font-weight: 400;
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
 }
 .chapter-body { font-family: var(--font-reading); font-size: var(--font-size); line-height: var(--line-height); text-align: var(--text-align); }
 .chapter-body p {
-  margin-bottom: 1.15em; position: relative; border-radius: 6px; padding: 2px 4px;
+  margin-bottom: 1.15em; position: relative; border-radius: 8px; padding: 2px 5px;
   transition: background 0.2s, box-shadow 0.2s;
 }
 .chapter-body.tts-pick-mode [data-para-idx] { cursor: pointer; }
 .chapter-body.tts-pick-mode [data-para-idx]:hover { background: var(--bm-bg); }
-.chapter-body p.is-bookmarked {
-  background: var(--bm-bg); border-left: 3px solid var(--accent); padding: 6px 10px 6px 12px;
+.chapter-body p.is-bookmarked, .chapter-body .msg-bubble.is-bookmarked {
+  background: var(--bm-bg); border-left: 3px solid var(--accent); padding: 6px 22px 6px 12px;
 }
-.chapter-body p.is-bookmarked::after {
-  content: "★"; position: absolute; top: 4px; right: 7px; font-size: 11px; color: var(--accent); opacity: 0.85;
+.chapter-body p.is-bookmarked::after, .chapter-body .msg-bubble.is-bookmarked::after {
+  content: "★"; position: absolute; top: 5px; right: 8px; font-size: 11px; color: var(--accent); opacity: 0.85;
 }
 .chapter-body [data-para-idx].tts-speaking {
   background: var(--tts-bg) !important; box-shadow: 0 0 0 4px var(--tts-bg);
@@ -478,129 +639,165 @@ button, input, textarea, select { font-family: inherit; }
 .chapter-body strong { font-weight: 700; }
 .chapter-body .end-mark { text-align: center !important; color: var(--accent); margin-top: 26px; font-size: 0.95em; }
 .msg-group { margin: 16px 0; display: flex; flex-direction: column; gap: 7px; }
-.msg-bubble { background: var(--msg-bg); border-left: 3px solid var(--accent); padding: 11px 14px; border-radius: 0 9px 9px 0; font-family: var(--font-ui); font-size: 0.9em; line-height: 1.6; text-align: left; }
-.chapter-nav { margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; }
-.nav-btn { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; }
-.nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.msg-bubble { background: var(--msg-bg); border-left: 3px solid var(--accent); padding: 11px 14px; border-radius: 0 11px 11px 0; font-family: var(--font-ui); font-size: 0.9em; line-height: 1.6; text-align: left; position: relative; }
+.chapter-nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; }
+.nav-btn {
+  flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.12s;
+}
+.nav-btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-2); color: var(--accent); }
+.nav-btn:active:not(:disabled) { transform: scale(0.98); }
+.nav-btn:disabled { opacity: 0.34; cursor: not-allowed; }
 
 .pull-next-hint {
-  margin-top: 16px; padding: 11px 14px; border-radius: 10px;
-  border: 1px dashed var(--border); text-align: center;
-  font-size: 12.5px; color: var(--text-muted); transition: all 0.15s;
+  margin-top: 16px; padding: 12px 16px; border-radius: 13px;
+  border: 1px dashed var(--border-strong); text-align: center;
+  font-size: 12.5px; color: var(--text-subtle); position: relative; overflow: hidden;
+  transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background 0.18s var(--ease), transform 0.14s var(--ease);
+  user-select: none;
 }
-.pull-next-hint.ready { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pull-next-hint::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--pull-pct, 0%);
+  background: var(--accent-soft); transition: width 0.06s linear; pointer-events: none;
+}
+.pull-next-hint span { position: relative; z-index: 1; }
+.pull-next-hint.pulling { border-color: var(--accent); color: var(--text); }
+.pull-next-hint.ready { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
+/* Floating Glass Mini-bars */
 .floating-dock {
-  position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%);
-  z-index: 32; display: flex; flex-direction: column; align-items: center; gap: 7px;
-  width: min(96%, 560px); pointer-events: none;
+  position: absolute; left: 50%; bottom: 42px; transform: translateX(-50%);
+  z-index: 32; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: min(94%, 560px); pointer-events: none;
 }
 .mini-bar {
-  pointer-events: auto; width: 100%; background: var(--surface); border: 1px solid var(--accent);
-  border-radius: 14px; padding: 8px 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.42);
+  pointer-events: auto; width: 100%;
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px; padding: 8px 11px; box-shadow: var(--shadow-md);
   display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  animation: barRise 0.2s var(--ease);
 }
-.mini-bar.col { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
-.mini-bar-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+@keyframes barRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.mini-bar.col { flex-direction: column; align-items: stretch; gap: 9px; padding: 12px 14px; }
+.mini-bar-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .mini-label { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
 .mini-val { font-size: 12.5px; font-weight: 700; color: var(--accent); min-width: 24px; text-align: center; }
 .mini-chip {
-  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-  padding: 5px 8px; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  border: none; background: var(--surface-hover); color: var(--text);
+  padding: 6px 9px; border-radius: 10px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
 }
-.mini-chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-.mini-chip-primary { background: var(--accent); color: #111214; border-color: var(--accent); font-weight: 600; }
-.mini-close { border: none; background: transparent; color: var(--text-muted); font-size: 15px; padding: 4px 6px; cursor: pointer; line-height: 1; }
-.mini-close:hover { color: var(--danger); }
+.mini-chip:hover { background: var(--border-strong); }
+.mini-chip:active { transform: scale(0.95); }
+.mini-chip.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.mini-chip-primary { background: var(--accent); color: #111214; font-weight: 600; padding: 6px 12px; }
+.mini-chip-primary:hover { background: var(--accent); opacity: 0.9; }
+.mini-close { border: none; background: transparent; color: var(--text-subtle); font-size: 15px; padding: 5px 7px; border-radius: 8px; cursor: pointer; line-height: 1; transition: background 0.15s, color 0.15s; }
+.mini-close:hover { background: var(--surface-hover); color: var(--danger); }
 
 .qc-title { font-size: 12.5px; font-weight: 600; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
 .qc-range { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
 .reader-footer {
-  flex-shrink: 0; height: 30px; background: var(--surface); border-top: 1px solid var(--border);
-  padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 11.5px; color: var(--text-muted); user-select: none;
+  flex-shrink: 0; height: 34px; background: var(--glass-bg);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--text-subtle); user-select: none;
 }
 .reader-footer strong { color: var(--accent); font-weight: 600; }
 .footer-chap-btn {
-  border: none; background: transparent; color: var(--accent); font-size: 11.5px; font-weight: 600;
-  cursor: pointer; padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+  border: none; background: transparent; color: var(--text-muted); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; padding: 4px 10px; border-radius: 8px; white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
 }
-.footer-chap-btn:hover { background: var(--accent-soft); }
+.footer-chap-btn:hover { background: var(--surface-hover); color: var(--accent); }
 
-.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 35; }
-.overlay.show { display: block; }
+/* ==================== OVERLAY & MODALS ==================== */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.52); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: 35; transition: opacity 0.2s; }
+.overlay.show { display: block; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
 .modal {
   position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  width: min(93vw, 500px); max-height: 88vh; overflow-y: auto;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-  padding: 18px; z-index: 50; display: flex; flex-direction: column; gap: 12px;
+  width: min(92vw, 490px); max-height: 86vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-modal);
+  padding: 20px; z-index: 50; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.2s var(--ease);
 }
-.modal h3 { font-size: 16.5px; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
-.modal h4 { font-size: 13px; color: var(--text); margin-bottom: 2px; }
-.modal p { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+@keyframes modalIn { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.modal h3 { font-size: 16.5px; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.modal h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.modal p { font-size: 12.5px; line-height: 1.55; color: var(--text-muted); }
 .modal-section {
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px;
-  padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface-2); border: none; border-radius: 14px;
+  padding: 13px 14px; display: flex; flex-direction: column; gap: 10px;
 }
 .modal-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-.modal-row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.modal-row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 2px; }
 
 .voice-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
 .voice-card {
-  width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--bg); color: var(--text); cursor: pointer; text-align: left;
+  width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid transparent;
+  background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   transition: border-color 0.15s, background 0.15s;
 }
-.voice-card:hover { border-color: var(--accent); }
-.voice-card.active { background: var(--accent-soft); border-color: var(--accent); }
+.voice-card:hover { background: var(--surface-hover); }
+.voice-card.active { background: var(--accent-soft); border-color: rgba(207, 169, 122, 0.35); }
 .voice-card-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .voice-card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .voice-card.active .voice-card-name { color: var(--accent); }
 .voice-card-meta { font-size: 11px; color: var(--text-muted); }
-.voice-badge { font-size: 10.5px; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); color: var(--accent); flex-shrink: 0; }
+.voice-badge { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: var(--surface-2); color: var(--accent); flex-shrink: 0; }
 
-.font-group-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
-.font-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.font-group-label { font-size: 10.5px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.7px; margin-top: 2px; font-weight: 600; }
+.font-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 .font-card {
-  padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
-  background: var(--bg); color: var(--text); cursor: pointer; text-align: left;
-  display: flex; flex-direction: column; gap: 2px; transition: border-color 0.15s, background 0.15s;
+  padding: 9px 11px; border-radius: 11px; border: 1px solid transparent;
+  background: var(--surface); color: var(--text); cursor: pointer; text-align: left;
+  display: flex; flex-direction: column; gap: 2px; transition: border-color 0.15s, background 0.15s, transform 0.12s;
 }
-.font-card:hover { border-color: var(--accent); }
-.font-card.active { background: var(--accent-soft); border-color: var(--accent); }
+.font-card:hover { background: var(--surface-hover); }
+.font-card:active { transform: scale(0.98); }
+.font-card.active { background: var(--accent-soft); border-color: rgba(207, 169, 122, 0.35); }
 .font-card-name { font-size: 13.5px; font-weight: 600; }
 .font-card-sample { font-size: 11.5px; color: var(--text-muted); }
 .font-card.active .font-card-name { color: var(--accent); }
 
-.kbd-grid { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--text-muted); }
+.kbd-grid { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: var(--text-muted); }
 .kbd {
-  display: inline-block; padding: 1px 6px; border-radius: 5px;
-  background: var(--bg); border: 1px solid var(--border); color: var(--accent);
+  display: inline-block; padding: 2px 6px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--accent);
   font-family: monospace; font-size: 11px; font-weight: 600;
 }
 
-.field-group { display: flex; flex-direction: column; gap: 4px; }
+.field-group { display: flex; flex-direction: column; gap: 5px; }
 .field-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 .field-input, .field-textarea {
-  width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--bg); color: var(--text); font-size: 13.5px; outline: none;
+  transition: border-color 0.16s, box-shadow 0.16s;
 }
-.field-input:focus, .field-textarea:focus { border-color: var(--accent); }
-.field-textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+.field-input:focus, .field-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field-textarea { resize: vertical; min-height: 68px; line-height: 1.5; }
 .color-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
-.color-dot.active { border-color: var(--text); transform: scale(1.12); }
+.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 0.15s; }
+.color-dot.active { border-color: var(--text); transform: scale(1.14); }
 
-.seg-group { display: flex; gap: 6px; width: 100%; flex-wrap: wrap; }
+.seg-group { display: flex; gap: 5px; width: 100%; flex-wrap: wrap; }
 .seg-btn {
-  flex: 1; min-width: 62px; padding: 7px 6px; border-radius: 8px; border: 1px solid var(--border);
-  background: var(--bg); color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer; text-align: center;
+  flex: 1; min-width: 58px; padding: 7px 7px; border-radius: 10px; border: 1px solid transparent;
+  background: var(--surface); color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer; text-align: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
-.seg-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.seg-btn:hover { color: var(--text); }
+.seg-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(207, 169, 122, 0.35); font-weight: 600; }
 
 .range-row { display: flex; align-items: center; gap: 10px; }
 .range-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
@@ -609,7 +806,7 @@ button, input, textarea, select { font-family: inherit; }
 .manage-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
 .manage-item {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  font-size: 13px; padding: 8px 10px; background: var(--bg); border-radius: 9px; border: 1px solid var(--border);
+  font-size: 13px; padding: 9px 11px; background: var(--surface); border-radius: 11px;
 }
 .manage-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .manage-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -617,25 +814,47 @@ button, input, textarea, select { font-family: inherit; }
 .manage-btns { display: flex; gap: 5px; flex-shrink: 0; }
 
 .toast {
-  position: fixed; bottom: 44px; left: 50%; transform: translateX(-50%) translateY(10px);
-  background: var(--surface-2); border: 1px solid var(--accent); color: var(--text);
-  padding: 8px 15px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; z-index: 10010;
-  max-width: 90vw; text-align: center; transition: opacity 0.2s, transform 0.2s;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%) translateY(10px);
+  background: var(--glass-strong); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong); color: var(--text);
+  padding: 9px 16px; border-radius: 999px; font-size: 12.5px; opacity: 0; pointer-events: none; z-index: 10010;
+  max-width: 90vw; text-align: center; transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  box-shadow: var(--shadow-md);
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @media (max-width: 860px) {
-  .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); width: 85%; max-width: 320px; transition: transform 0.22s ease; }
+  .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); width: 85%; max-width: 320px; box-shadow: var(--shadow-lg); }
   .sidebar.open { transform: translateX(0); }
   .menu-btn { display: inline-flex; align-items: center; gap: 3px; }
   .progress-badge { display: none; }
-  .reader-scroll { padding: 20px 15px 124px; }
-  .chapter-title { font-size: 21px; }
+  .reader-scroll { padding: 22px 16px 128px; }
+  .chapter-title { font-size: 21.5px; }
   .desktop-only { display: none !important; }
 }
+@media (max-width: 680px) {
+  .shelf-header { padding: 9px 12px 10px; }
+  .shelf-header-inner { gap: 8px; }
+  .mode-tabs { order: 3; width: 100%; }
+  .mode-tab { flex: 1; padding: 6px 10px; }
+  .shelf-container { padding: 12px 12px 68px; }
+}
+@media (max-width: 600px) {
+  .modal {
+    top: auto; left: 0; right: 0; bottom: 0; transform: none;
+    width: 100%; max-width: 100%; max-height: 86dvh;
+    border-radius: 22px 22px 0 0; border-left: none; border-right: none; border-bottom: none;
+    padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    animation: sheetUp 0.22s var(--ease);
+  }
+  .modal::before {
+    content: ""; display: block; width: 38px; height: 4px; border-radius: 99px;
+    background: var(--border-strong); margin: 2px auto 6px; flex-shrink: 0;
+  }
+  @keyframes sheetUp { from { opacity: 0.6; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+}
 @media (max-width: 410px) {
-  .ctrl-btn { padding: 6px 7px; font-size: 12px; }
+  .ctrl-btn { padding: 6px 7px; font-size: 12.5px; }
   .hide-xs { display: none; }
 }
 </style>
@@ -647,6 +866,13 @@ button, input, textarea, select { font-family: inherit; }
 <div class="dimmer-overlay" id="dimmerOverlay"></div>
 <div class="overlay" id="overlay"></div>
 <div class="toast" id="toast"></div>
+<div class="global-dl-bar hidden" id="globalDlBar">
+  <div class="modal-row-between">
+    <span id="globalDlText" style="font-size:12px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Đang tải trọn bộ...</span>
+    <button class="btn btn-sm btn-danger" id="globalCancelDlBtn">Hủy</button>
+  </div>
+  <div class="dl-bar-track"><div class="dl-bar-fill" id="globalDlFill"></div></div>
+</div>
 
 <div class="pocket-overlay hidden" id="pocketOverlay">
   <div class="pocket-info">
@@ -663,31 +889,30 @@ button, input, textarea, select { font-family: inherit; }
 
 <section class="shelf-view" id="shelfView">
   <header class="shelf-header">
-    <div class="shelf-brand">
-      <h1>Tủ Truyện</h1>
-      <div class="sync-status"><span class="sync-dot" id="syncDot"></span><span id="syncText">Đang đồng bộ...</span></div>
-    </div>
-    <div class="shelf-actions">
-      <button class="btn" id="syncWebBtn" title="Cập nhật chương mới từ web">↻</button>
-      <button class="btn btn-primary" id="importBtn" title="Thêm tệp .json, .txt">+ Thêm</button>
-      <button class="btn" id="settingsBtn" title="Quản lý & Bộ nhớ">⚙</button>
+    <div class="shelf-header-inner">
+      <div class="shelf-brand">
+        <h1>Tủ Truyện</h1>
+        <div class="sync-status"><span class="sync-dot" id="syncDot"></span><span id="syncText">Đang đồng bộ...</span></div>
+      </div>
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="modeShelfBtn">📚 Kệ của tôi</button>
+        <button class="mode-tab" id="modeOnlineBtn">🌐 Kho truyện Online</button>
+      </div>
+      <div class="shelf-actions">
+        <button class="btn btn-ghost" id="syncWebBtn" title="Cập nhật chương mới từ web">↻</button>
+        <button class="btn btn-primary btn-sm" id="importBtn" title="Thêm tệp .json, .txt">+ Thêm</button>
+        <button class="btn btn-ghost" id="settingsBtn" title="Quản lý & Bộ nhớ">⚙</button>
+      </div>
     </div>
   </header>
 
-  <div class="mode-tabs-wrap">
-    <div class="mode-tabs">
-      <button class="mode-tab active" id="modeShelfBtn">📚 Kệ của tôi</button>
-      <button class="mode-tab" id="modeOnlineBtn">🌐 Kho truyện Online</button>
-    </div>
-  </div>
-
   <!-- TAB 1: PERSONAL SHELF -->
   <main class="shelf-container" id="myShelfPanel">
-    <div id="continueSlot"></div>
     <div class="storage-strip" id="shelfStorageStrip">
-      <span id="shelfStorageText">📁 Cục bộ: 0 · 🌐 Online đã lưu: 0 · 📥 Bộ nhớ offline: 0 KB</span>
-      <button class="storage-link" id="openStorageMgrBtn">Quản lý bộ nhớ ⚙</button>
+      <span id="shelfStorageText">Cục bộ: 0 · Online đã lưu: 0 · Offline: 0 KB</span>
+      <button class="storage-link" id="openStorageMgrBtn">Bộ nhớ ⚙</button>
     </div>
+    <div id="continueSlot"></div>
     <div class="filter-bar">
       <input type="search" class="search-box" id="shelfSearch" placeholder="Tìm tên truyện, nhân vật, thể loại trên kệ...">
       <div class="prog-filter-row" id="progFilterRow">
@@ -705,6 +930,14 @@ button, input, textarea, select { font-family: inherit; }
 
   <!-- TAB 2: ONLINE DISCOVER & SEARCH -->
   <main class="shelf-container hidden" id="onlinePanel">
+    <div id="onlineContinueSlot"></div>
+    <div class="history-section hidden" id="onlineHistorySection">
+      <div class="history-head">
+        <span class="history-title">🕒 Đọc gần đây</span>
+        <button class="storage-link" id="clearOnlineHistoryBtn">Xóa lịch sử</button>
+      </div>
+      <div class="history-strip" id="onlineHistoryStrip"></div>
+    </div>
     <div class="filter-bar">
       <div class="search-row">
         <input type="search" class="search-box" id="onlineSearchInput" placeholder="Gõ tên truyện hoặc tác giả để tìm trong kho...">
@@ -750,8 +983,7 @@ button, input, textarea, select { font-family: inherit; }
         <button class="btn btn-sm btn-danger hidden" id="sideClearOfflineBtn">🗑 Xóa</button>
       </div>
       <div class="modal-row" id="sideOfflineBtns">
-        <button class="btn btn-sm btn-primary" id="sideDl20Btn">↓ Tải 20 chương</button>
-        <button class="btn btn-sm" id="sideDl50Btn">↓ 50 chương</button>
+        <button class="btn btn-sm btn-primary" id="sideDlFullBtn" style="width:100%">↓ Tải cả bộ truyện</button>
       </div>
       <div class="hidden" id="sideDlProgWrap">
         <div class="modal-row-between" style="margin-bottom:4px;">
@@ -790,8 +1022,8 @@ button, input, textarea, select { font-family: inherit; }
       </div>
       <div class="controls">
         <button class="ctrl-btn hidden" id="readerSaveOnlineBtn" title="Lưu truyện Online này vào kệ của tôi">☆<span class="hide-xs"> Lưu</span></button>
-        <button class="ctrl-btn" id="autoScrollToggleBtn" title="Tự động cuộn">⏬<span class="hide-xs"> Cuộn</span></button>
-        <button class="ctrl-btn" id="autoNextToggleBtn" title="Tự sang chương tiếp">⏭</button>
+        <button class="ctrl-btn" id="autoScrollToggleBtn" title="Tự động cuộn trang">⇣<span class="hide-xs"> Cuộn</span></button>
+        <button class="ctrl-btn" id="autoNextToggleBtn" title="Bật/tắt tự động sang chương tiếp">↪<span class="hide-xs"> Tự sang</span></button>
         <button class="ctrl-btn" id="ttsToggleBtn" title="Nghe truyện (chạy nền & tắt màn hình)">🔊<span class="hide-xs"> Nghe</span></button>
         <button class="ctrl-btn" id="appearanceBtn" title="Phông chữ, Ban đêm & Hiển thị">Aa</button>
       </div>
@@ -803,7 +1035,7 @@ button, input, textarea, select { font-family: inherit; }
         <div class="chapter-eyebrow" id="chapterEyebrow"></div>
         <h1 class="chapter-title" id="chapterTitle"></h1>
         <div class="bm-hint">
-          <span id="readerHintText">★ Chạm đúp lưu trích dẫn · Chạm đoạn để nghe khi bật Loa</span>
+          <span id="readerHintText">Chạm giữa trang: Toàn màn hình · Chạm đúp: lưu trích dẫn ★</span>
           <span id="chapterWordInfo"></span>
         </div>
         <div class="chapter-body" id="chapterBody"></div>
@@ -811,7 +1043,7 @@ button, input, textarea, select { font-family: inherit; }
           <button class="nav-btn" id="prevBtn">← Chương trước</button>
           <button class="nav-btn" id="nextBtn">Chương tiếp →</button>
         </nav>
-        <div class="pull-next-hint hidden" id="pullNextHint">↑ Kéo lên thêm một nhịp để sang chương tiếp</div>
+        <div class="pull-next-hint hidden" id="pullNextHint"><span id="pullNextHintText">↑ Kéo lên thêm một nhịp để sang chương tiếp</span></div>
       </article>
     </div>
 
@@ -861,9 +1093,9 @@ button, input, textarea, select { font-family: inherit; }
 
       <div class="mini-bar hidden" id="ttsBar">
         <div class="mini-bar-group">
-          <button class="mini-chip" id="ttsPrevParaBtn" title="Đoạn trước">⏮</button>
+          <button class="mini-chip" id="ttsPrevParaBtn" title="Đoạn trước">‹ Đoạn</button>
           <button class="mini-chip mini-chip-primary" id="ttsPlayPauseBtn">▶ Đọc</button>
-          <button class="mini-chip" id="ttsNextParaBtn" title="Đoạn tiếp">⏭</button>
+          <button class="mini-chip" id="ttsNextParaBtn" title="Đoạn tiếp">Đoạn ›</button>
           <button class="mini-chip" id="ttsRateBtn" title="Đổi tốc độ đọc">1.0x</button>
           <button class="mini-chip" id="ttsVoiceBtn" title="Chọn giọng đọc & Lọc rác khi nghe">🎙 Giọng</button>
         </div>
@@ -900,7 +1132,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v7)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v8)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <div class="modal-row-between">
@@ -971,10 +1203,10 @@ button, input, textarea, select { font-family: inherit; }
   <div class="modal-section">
     <div class="modal-row-between">
       <div>
-        <h4>Chỉ hiện điều khiển khi chạm</h4>
-        <p style="font-size:11.5px;">Ẩn thanh trên/dưới cho màn hình sạch, chạm vào văn bản để hiện lại.</p>
+        <h4>Chạm giữa màn hình để Toàn màn hình</h4>
+        <p style="font-size:11.5px;">Chạm 1 lần vào giữa trang để bật/tắt Toàn màn hình (chạm đúp vẫn lưu trích dẫn ★).</p>
       </div>
-      <button class="btn btn-sm" id="appTapUiBtn">Đang tắt</button>
+      <button class="btn btn-sm" id="appTapUiBtn">Đang bật</button>
     </div>
     <div class="modal-row-between">
       <h4>Tự dọn rác / làm sạch chữ</h4>
@@ -1111,7 +1343,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v7)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <h3><span>Quản lý Tủ Truyện (v8)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
   <div class="modal-section">
     <div class="modal-row-between">
       <h4>📥 Bộ nhớ Offline &amp; Tạm</h4>
@@ -1131,7 +1363,7 @@ button, input, textarea, select { font-family: inherit; }
   </div>
   <div class="modal-section">
     <h4>Sao lưu lịch sử, trích dẫn &amp; cài đặt</h4>
-    <p>Xuất tiến độ đọc (tới từng đoạn), vị trí nghe, phông chữ, truyện Online đã lưu và trích dẫn ra tệp nhỏ.</p>
+    <p>Xuất tiến độ đọc (tới từng đoạn), vị trí nghe, phông chữ, truyện Online đã lưu, lịch sử đọc và trích dẫn (cục bộ &amp; Online) ra tệp nhỏ.</p>
     <div class="modal-row">
       <button class="btn btn-primary btn-sm" id="exportProgBtn">↓ Tải sao lưu</button>
       <button class="btn btn-sm" id="importProgBtn">↑ Khôi phục</button>
@@ -1160,7 +1392,7 @@ button, input, textarea, select { font-family: inherit; }
     inter: '"Inter", -apple-system, sans-serif',
     nunito: '"Nunito", -apple-system, sans-serif'
   };
-  const THEME_COLORS = { dark: '#0f1013', nightwarm: '#110f0d', amoled: '#000000', sepia: '#f4eedf', light: '#f7f8fa' };
+  const THEME_COLORS = { dark: '#0c0d10', nightwarm: '#110f0d', amoled: '#000000', sepia: '#f5efe2', light: '#f6f7f9' };
   const TTS_RATES = [0.75, 0.9, 1.0, 1.15, 1.3, 1.5, 1.75, 2.0];
 
   const LS = {
@@ -1173,7 +1405,10 @@ button, input, textarea, select { font-family: inherit; }
     PRELOAD_DONE: 'tt_v5_preloaded_recovered',
     ONLINE_SAVED: 'tt_v6_online_saved',
     ONLINE_LAST: 'tt_v6_online_last',
-    ONLINE_PROGRESS: 'tt_v7_online_progress'
+    ONLINE_PROGRESS: 'tt_v7_online_progress',
+    ONLINE_BOOKMARKS: 'tt_v8_online_bookmarks',
+    ONLINE_HISTORY: 'tt_v8_online_history',
+    ONLINE_BROWSE: 'tt_v8_online_browse'
   };
 
   const defaultSettings = {
@@ -1186,7 +1421,7 @@ button, input, textarea, select { font-family: inherit; }
     dimmer: 0,
     hand: 'right',
     autoNext: true,
-    tapToToggleUi: false,
+    tapToFullscreen: true,
     autoCleanText: true,
     ttsFilterNoise: true,
     ttsRate: 1.0,
@@ -1201,6 +1436,9 @@ button, input, textarea, select { font-family: inherit; }
   let progressMap = loadJSON(LS.PROGRESS, {});
   let onlineProgressMap = loadJSON(LS.ONLINE_PROGRESS, {});
   let bookmarksMap = loadJSON(LS.BOOKMARKS, {});
+  let onlineBookmarksMap = loadJSON(LS.ONLINE_BOOKMARKS, {});
+  let onlineHistory = loadJSON(LS.ONLINE_HISTORY, []);
+  if (!Array.isArray(onlineHistory)) onlineHistory = [];
   let metaOverrides = loadJSON(LS.META_OVERRIDES, {});
   let pinnedSet = new Set(loadJSON(LS.PINNED, []));
   let onlineSavedMap = loadJSON(LS.ONLINE_SAVED, {});
@@ -1214,14 +1452,15 @@ button, input, textarea, select { font-family: inherit; }
   let onlineChapState = null;
   let onlineChapCache = new Map();
   let onlineDiscoverLoaded = false;
-  let onlineMode = 'list';
-  let onlineCat = 'hot';
-  let onlineQuery = '';
-  let onlinePage = 1;
+  const savedOnlineBrowse = loadJSON(LS.ONLINE_BROWSE, {});
+  let onlineMode = savedOnlineBrowse.mode === 'search' ? 'search' : 'list';
+  let onlineCat = savedOnlineBrowse.cat || 'hot';
+  let onlineQuery = savedOnlineBrowse.query || '';
+  let onlinePage = Math.max(1, Number(savedOnlineBrowse.page) || 1);
   let lastMirrorHost = '';
   let prefetchedForChap = '';
   let offlineStatsCache = { totalCount: 0, totalBytes: 0, byBook: {} };
-  let dlState = { active: false, abort: false, bookUrl: '', done: 0, total: 0 };
+  let dlState = { active: false, abort: false, bookUrl: '', bookTitle: '', phase: '', done: 0, total: 0 };
 
   let activeTag = 'Tất cả';
   let activeProgFilter = 'all';
@@ -1229,6 +1468,7 @@ button, input, textarea, select { font-family: inherit; }
   let editStatusVal = 'Hoàn thành';
   let editColorVal = '#c9a87c';
   let isFullscreen = false;
+  let tapFsTimer = null;
   let uiHiddenByTap = false;
   let quickChapOpen = false;
   let qcPendingIdx = 0;
@@ -1513,68 +1753,171 @@ button, input, textarea, select { font-family: inherit; }
     const onlineCount = Object.keys(onlineSavedMap).length;
     const offCh = offlineStatsCache.totalCount;
     const offSize = formatBytes(offlineStatsCache.totalBytes);
-    $('shelfStorageText').innerHTML = `📁 Cục bộ: <strong>${localCount}</strong> · 🌐 Online đã lưu: <strong>${onlineCount}</strong> · 📥 Offline: <strong>${offCh} chương (${offSize})</strong>`;
+    $('shelfStorageText').innerHTML = `Cục bộ: <strong>${localCount}</strong> · Online: <strong>${onlineCount}</strong> · Offline: <strong>${offCh}C (${offSize})</strong>`;
   }
 
-  // ==================== BATCH OFFLINE DOWNLOADER ====================
-  async function startBatchOfflineDownload(bookMeta, startChapUrl, count) {
+  // ==================== FULL BOOK OFFLINE DOWNLOADER ====================
+  async function fetchChapterWithRetry(url) {
+    try {
+      return await callNovelApi({ action: 'chapter', url });
+    } catch (err) {
+      await new Promise(r => setTimeout(r, 550));
+      return await callNovelApi({ action: 'chapter', url });
+    }
+  }
+
+  async function startFullBookDownload(bookMeta) {
     if (!bookMeta || !bookMeta.url) return;
     if (dlState.active) { showToast('Đang tải một bộ khác, hãy đợi hoặc bấm Hủy'); return; }
-    if (!startChapUrl) { showToast('Chưa xác định được chương bắt đầu tải'); return; }
 
-    if (!onlineSavedMap[bookMeta.url]) {
-      toggleSaveOnlineBook(bookMeta, true);
-    }
-
-    dlState = { active: true, abort: false, bookUrl: bookMeta.url, done: 0, total: count };
+    dlState = {
+      active: true,
+      abort: false,
+      bookUrl: bookMeta.url,
+      bookTitle: bookMeta.title || 'Truyện Online',
+      phase: 'Đang lấy mục lục toàn bộ...',
+      done: 0,
+      total: 0
+    };
     updateDownloadUI();
-    showToast(`Bắt đầu tải ${count} chương offline...`);
+    showToast(`Bắt đầu tải trọn bộ "${dlState.bookTitle}"...`);
 
-    let curUrl = startChapUrl;
-    let walked = 0;
-    const baseOrder = Date.now();
+    let meta = Object.assign({}, bookMeta);
+    const seenUrls = new Set();
+    const allChapters = [];
 
     try {
-      while (curUrl && walked < count && !dlState.abort) {
-        let chapData = await idbOfflineGet(curUrl);
-        if (!chapData) {
-          const fetched = await callNovelApi({ action: 'chapter', url: curUrl });
-          chapData = {
-            url: curUrl,
-            canonicalUrl: fetched.url,
-            bookUrl: bookMeta.url,
-            bookTitle: fetched.bookTitle || bookMeta.title,
-            title: fetched.title,
-            content: cleanNovelText(fetched.content),
-            prevUrl: fetched.prevUrl || '',
-            nextUrl: fetched.nextUrl || '',
-            order: baseOrder + walked
-          };
-          await idbOfflinePut(chapData);
-          onlineChapCache.set(curUrl, Object.assign({}, chapData, { fromOffline: true }));
+      // Phase 1: Collect complete chapter list across all TOC pages
+      let firstPageData = (meta.chapters && meta.chapters.length && meta.page === 1 && meta.totalPages)
+        ? meta
+        : await callNovelApi({ action: 'book', url: meta.url, page: 1 });
+
+      meta = Object.assign({}, meta, {
+        url: firstPageData.url || meta.url,
+        title: firstPageData.title || meta.title,
+        author: firstPageData.author || meta.author || '',
+        status: firstPageData.status || meta.status || 'Online',
+        genres: firstPageData.genres || meta.genres || [],
+        cover: firstPageData.cover || meta.cover || '',
+        synopsis: firstPageData.synopsis || meta.synopsis || '',
+        totalPages: firstPageData.totalPages || 1
+      });
+      dlState.bookUrl = meta.url;
+      dlState.bookTitle = meta.title;
+
+      (firstPageData.chapters || []).forEach(c => {
+        if (c && c.url && !seenUrls.has(c.url)) {
+          seenUrls.add(c.url);
+          allChapters.push({ title: c.title, url: c.url });
         }
-        walked++;
-        dlState.done = walked;
+      });
+
+      const totalPages = Math.max(1, Number(firstPageData.totalPages) || 1);
+      for (let p = 2; p <= totalPages && !dlState.abort; p++) {
+        dlState.phase = `Đang lấy mục lục (trang ${p}/${totalPages})...`;
         updateDownloadUI();
-        curUrl = chapData.nextUrl || '';
-        if (curUrl && !dlState.abort) {
-          await new Promise(r => setTimeout(r, 180));
+        const pData = await callNovelApi({ action: 'book', url: meta.url, page: p });
+        (pData.chapters || []).forEach(c => {
+          if (c && c.url && !seenUrls.has(c.url)) {
+            seenUrls.add(c.url);
+            allChapters.push({ title: c.title, url: c.url });
+          }
+        });
+        await new Promise(r => setTimeout(r, 90));
+      }
+
+      if (!allChapters.length) {
+        throw new Error('Không lấy được danh sách chương để tải');
+      }
+
+      // Immediately save/update book on Personal Shelf ("Kệ của tôi")
+      const existingSaved = onlineSavedMap[meta.url] || {};
+      const resumeInfo = getOnlineResumeInfo(meta.url);
+      onlineSavedMap[meta.url] = {
+        url: meta.url,
+        title: meta.title,
+        author: meta.author || existingSaved.author || '',
+        status: meta.status || existingSaved.status || 'Online',
+        genres: (meta.genres && meta.genres.length) ? meta.genres : (existingSaved.genres || []),
+        cover: meta.cover || existingSaved.cover || '',
+        synopsis: meta.synopsis || existingSaved.synopsis || '',
+        lastChapUrl: (resumeInfo && resumeInfo.chapUrl) || existingSaved.lastChapUrl || allChapters[0].url,
+        lastChapTitle: (resumeInfo && resumeInfo.chapTitle) || existingSaved.lastChapTitle || allChapters[0].title,
+        lastTocPage: existingSaved.lastTocPage || 1,
+        totalChapters: allChapters.length,
+        fullDownloaded: existingSaved.fullDownloaded || false,
+        updatedAt: Date.now()
+      };
+      saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+      updateReaderOnlineSaveBtn();
+      renderShelf();
+
+      // Phase 2: Download all missing chapters in gentle concurrent batches of 2
+      dlState.total = allChapters.length;
+      dlState.done = 0;
+      dlState.phase = '';
+      updateDownloadUI();
+
+      const BATCH = 2;
+      for (let i = 0; i < allChapters.length && !dlState.abort; i += BATCH) {
+        const slice = allChapters.slice(i, i + BATCH);
+        await Promise.all(slice.map(async (ch, offset) => {
+          if (dlState.abort) return;
+          const ord = i + offset + 1;
+          let chapData = await idbOfflineGet(ch.url);
+          if (!chapData) {
+            const fetched = await fetchChapterWithRetry(ch.url);
+            chapData = {
+              url: ch.url,
+              canonicalUrl: fetched.url,
+              bookUrl: meta.url,
+              bookTitle: fetched.bookTitle || meta.title,
+              title: fetched.title || ch.title,
+              content: cleanNovelText(fetched.content),
+              prevUrl: fetched.prevUrl || (allChapters[i + offset - 1] ? allChapters[i + offset - 1].url : ''),
+              nextUrl: fetched.nextUrl || (allChapters[i + offset + 1] ? allChapters[i + offset + 1].url : ''),
+              order: ord
+            };
+            await idbOfflinePut(chapData);
+            onlineChapCache.set(ch.url, Object.assign({}, chapData, { fromOffline: true }));
+          }
+          dlState.done++;
+          updateDownloadUI();
+        }));
+        if (i + BATCH < allChapters.length && !dlState.abort) {
+          await new Promise(r => setTimeout(r, 120));
         }
+      }
+
+      if (!dlState.abort && onlineSavedMap[meta.url]) {
+        onlineSavedMap[meta.url].fullDownloaded = true;
+        onlineSavedMap[meta.url].totalChapters = allChapters.length;
+        onlineSavedMap[meta.url].updatedAt = Date.now();
+        saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
       }
     } catch (err) {
       showToast('Tải gián đoạn: ' + err.message);
     }
 
     const wasAborted = dlState.abort;
+    const finalDone = dlState.done;
+    const finalTotal = dlState.total;
+    const finalTitle = dlState.bookTitle;
     dlState.active = false;
     dlState.abort = false;
+    dlState.phase = '';
     await refreshOfflineStats();
     updateDownloadUI();
     renderShelf();
-    if (isOnlineReader) renderOnlineSidebarToc();
+    if (isOnlineReader) {
+      renderOnlineSidebarToc();
+      renderOnlineTabStrip();
+    }
+    if (onlineDiscoverLoaded) syncOnlineCardsBadges();
 
-    if (wasAborted) showToast(`Đã hủy tải (đã lưu ${walked} chương)`);
-    else showToast(`✅ Hoàn tất tải offline (${walked} chương sẵn sàng đọc không mạng)`);
+    if (wasAborted) showToast(`Đã dừng tải (đã lưu ${finalDone}/${finalTotal || '?'} chương vào Kệ của tôi)`);
+    else if (finalTotal > 0 && finalDone >= finalTotal) showToast(`✅ Đã tải trọn bộ "${finalTitle}" (${finalDone} chương) về Kệ của tôi`);
+    else if (finalDone > 0) showToast(`Đã lưu ${finalDone}/${finalTotal} chương vào Kệ của tôi — bấm Tải lại để tiếp tục`);
   }
 
   function cancelBatchDownload() {
@@ -1589,34 +1932,54 @@ button, input, textarea, select { font-family: inherit; }
     if (!isOnlineReader || !onlineBookState) { bar.classList.add('hidden'); return; }
     bar.classList.remove('hidden');
     const st = offlineStatsCache.byBook[onlineBookState.url];
+    const saved = onlineSavedMap[onlineBookState.url];
     const hasOff = st && st.count > 0;
+    const totalHint = (saved && saved.totalChapters) ? `/${saved.totalChapters}` : '';
     $('sideOfflineInfo').textContent = hasOff
-      ? `📥 Đã tải ${st.count} chương (${formatBytes(st.bytes)})`
+      ? `📥 Đã tải ${st.count}${totalHint} chương (${formatBytes(st.bytes)})`
       : '📥 Chưa tải offline';
     $('sideClearOfflineBtn').classList.toggle('hidden', !hasOff);
+
+    const dlBtn = $('sideDlFullBtn');
+    if (dlBtn) {
+      dlBtn.textContent = (saved && saved.fullDownloaded && hasOff)
+        ? '↻ Kiểm tra / Tải chương mới'
+        : (hasOff ? '↓ Tải tiếp cả bộ' : '↓ Tải cả bộ truyện');
+    }
 
     const isThisDl = dlState.active && dlState.bookUrl === onlineBookState.url;
     $('sideOfflineBtns').classList.toggle('hidden', isThisDl);
     $('sideDlProgWrap').classList.toggle('hidden', !isThisDl);
     if (isThisDl) {
-      const pct = Math.round((dlState.done / Math.max(1, dlState.total)) * 100);
-      $('sideDlProgText').textContent = `Đang tải ${dlState.done} / ${dlState.total} chương...`;
+      const pct = dlState.total ? Math.round((dlState.done / dlState.total) * 100) : 8;
+      $('sideDlProgText').textContent = dlState.phase || `Đang tải ${dlState.done} / ${dlState.total} chương (${pct}%)`;
       $('sideDlProgFill').style.width = pct + '%';
     }
   }
 
   function updateDownloadUI() {
     updateSidebarOfflineBar();
+    const gBar = $('globalDlBar');
+    if (gBar) {
+      gBar.classList.toggle('hidden', !dlState.active);
+      if (dlState.active) {
+        const pct = dlState.total ? Math.round((dlState.done / dlState.total) * 100) : 8;
+        $('globalDlText').textContent = dlState.phase
+          ? `${dlState.bookTitle}: ${dlState.phase}`
+          : `Đang tải "${dlState.bookTitle}" · ${dlState.done}/${dlState.total}C (${pct}%)`;
+        $('globalDlFill').style.width = pct + '%';
+      }
+    }
     const dWrap = $('detailDlProgWrap');
     const dBtns = $('detailDlBtns');
     if (dWrap && dBtns && dWrap.dataset.bookUrl === dlState.bookUrl) {
       dWrap.classList.toggle('hidden', !dlState.active);
       dBtns.classList.toggle('hidden', dlState.active);
       if (dlState.active) {
-        const pct = Math.round((dlState.done / Math.max(1, dlState.total)) * 100);
+        const pct = dlState.total ? Math.round((dlState.done / dlState.total) * 100) : 8;
         const txt = $('detailDlProgText');
         const fill = $('detailDlProgFill');
-        if (txt) txt.textContent = `Đang tải ${dlState.done} / ${dlState.total} chương...`;
+        if (txt) txt.textContent = dlState.phase || `Đang tải ${dlState.done} / ${dlState.total} chương (${pct}%)`;
         if (fill) fill.style.width = pct + '%';
       }
     }
@@ -1754,7 +2117,7 @@ button, input, textarea, select { font-family: inherit; }
 
     const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     const onlineCnt = Object.keys(onlineSavedMap).length;
-    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v7 · ${nowStr}`);
+    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v8 · ${nowStr}`);
     if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
   }
 
@@ -1791,12 +2154,10 @@ button, input, textarea, select { font-family: inherit; }
     $('appAutoNextBtn').textContent = settings.autoNext ? 'Đang bật' : 'Đang tắt';
     $('appAutoNextBtn').classList.toggle('btn-primary', settings.autoNext);
 
-    $('appTapUiBtn').textContent = settings.tapToToggleUi ? 'Đang bật' : 'Đang tắt';
-    $('appTapUiBtn').classList.toggle('btn-primary', settings.tapToToggleUi);
-    if (!settings.tapToToggleUi) {
-      uiHiddenByTap = false;
-      $('readerView').classList.remove('ui-hidden');
-    }
+    $('appTapUiBtn').textContent = settings.tapToFullscreen ? 'Đang bật' : 'Đang tắt';
+    $('appTapUiBtn').classList.toggle('btn-primary', settings.tapToFullscreen);
+    uiHiddenByTap = false;
+    $('readerView').classList.remove('ui-hidden');
 
     $('appCleanTextBtn').textContent = settings.autoCleanText ? 'Đang bật' : 'Đang tắt';
     $('appCleanTextBtn').classList.toggle('btn-primary', settings.autoCleanText);
@@ -1814,21 +2175,182 @@ button, input, textarea, select { font-family: inherit; }
     saveJSON(LS.SETTINGS, settings);
   }
 
-  // ==================== SHELF MODE SWITCH ====================
+  // ==================== SHELF MODE SWITCH & ONLINE HISTORY ====================
+  function recordOnlineHistory(bookMeta, chapMeta) {
+    if (!bookMeta || !bookMeta.url || !chapMeta || !chapMeta.url) return;
+    const prev = onlineHistory.find(h => h.bookUrl === bookMeta.url) || {};
+    const saved = onlineSavedMap[bookMeta.url] || {};
+    const entry = {
+      bookUrl: bookMeta.url,
+      bookTitle: bookMeta.title || saved.title || prev.bookTitle || chapMeta.bookTitle || 'Truyện Online',
+      author: bookMeta.author || saved.author || prev.author || '',
+      cover: bookMeta.cover || saved.cover || prev.cover || '',
+      status: bookMeta.status || saved.status || prev.status || 'Online',
+      chapUrl: chapMeta.url,
+      chapTitle: chapMeta.title || prev.chapTitle || 'Đọc tiếp',
+      updatedAt: Date.now()
+    };
+    onlineHistory = [entry, ...onlineHistory.filter(h => h.bookUrl !== bookMeta.url)].slice(0, 20);
+    saveJSON(LS.ONLINE_HISTORY, onlineHistory);
+    renderOnlineHistory();
+  }
+
+  function renderOnlineHistory() {
+    const sec = $('onlineHistorySection');
+    const strip = $('onlineHistoryStrip');
+    if (!sec || !strip) return;
+    if (!onlineHistory.length) {
+      sec.classList.add('hidden');
+      strip.innerHTML = '';
+      return;
+    }
+    sec.classList.remove('hidden');
+    strip.innerHTML = onlineHistory.map((h, idx) => {
+      const thumb = h.cover
+        ? `<img class="history-thumb" src="${escapeHtml(h.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
+        : `<div class="history-thumb-fb">${escapeHtml((h.bookTitle || '?').charAt(0).toUpperCase())}</div>`;
+      return `
+        <div class="history-card" data-hidx="${idx}" title="${escapeHtml(h.bookTitle)}">
+          ${thumb}
+          <div class="history-info">
+            <div class="history-book-name">${escapeHtml(h.bookTitle)}</div>
+            <div class="history-chap-name">${escapeHtml(h.chapTitle || 'Mở đọc tiếp')}</div>
+          </div>
+          <button class="history-rm" data-rm-hist="${idx}" title="Xóa khỏi lịch sử">✕</button>
+        </div>`;
+    }).join('');
+    strip.querySelectorAll('.history-card').forEach(card => {
+      card.onclick = (e) => {
+        if (e.target.closest('[data-rm-hist]')) return;
+        const h = onlineHistory[Number(card.dataset.hidx)];
+        if (h) resumeSavedOnlineBook(h.bookUrl, h.chapUrl, h.bookTitle);
+      };
+    });
+    strip.querySelectorAll('[data-rm-hist]').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        onlineHistory.splice(Number(btn.dataset.rmHist), 1);
+        saveJSON(LS.ONLINE_HISTORY, onlineHistory);
+        renderOnlineHistory();
+      };
+    });
+  }
+
+  function saveOnlineBrowseState() {
+    saveJSON(LS.ONLINE_BROWSE, { mode: onlineMode, cat: onlineCat, query: onlineQuery, page: onlinePage });
+  }
+
+  function syncOnlineBrowseControls() {
+    $('onlineSearchInput').value = onlineMode === 'search' ? onlineQuery : '';
+    $('onlineCatRow').querySelectorAll('.pf-pill').forEach(p => {
+      p.classList.toggle('active', onlineMode === 'list' && p.dataset.cat === onlineCat);
+    });
+  }
+
+  function getOnlineResumeInfo(bookUrl) {
+    if (!bookUrl) return null;
+    const candidates = [];
+    const op = onlineProgressMap[bookUrl];
+    if (op && op.chapUrl) {
+      candidates.push({ chapUrl: op.chapUrl, chapTitle: op.chapTitle || '', paraIdx: op.paraIdx || 0, scrollPct: op.scrollPct || 0, ts: op.updatedAt || 0 });
+    }
+    const sv = onlineSavedMap[bookUrl];
+    if (sv && sv.lastChapUrl) {
+      candidates.push({ chapUrl: sv.lastChapUrl, chapTitle: sv.lastChapTitle || '', paraIdx: 0, scrollPct: 0, ts: sv.updatedAt || 0 });
+    }
+    const hist = onlineHistory.find(h => h.bookUrl === bookUrl);
+    if (hist && hist.chapUrl) {
+      candidates.push({ chapUrl: hist.chapUrl, chapTitle: hist.chapTitle || '', paraIdx: 0, scrollPct: 0, ts: hist.updatedAt || 0 });
+    }
+    if (!candidates.length) return null;
+    candidates.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    const best = candidates[0];
+    if (op && op.perChap && op.perChap[best.chapUrl]) {
+      best.paraIdx = op.perChap[best.chapUrl].paraIdx || best.paraIdx || 0;
+      best.scrollPct = op.perChap[best.chapUrl].scrollPct || best.scrollPct || 0;
+    }
+    return best;
+  }
+
+  function renderOnlineContinue() {
+    const slot = $('onlineContinueSlot');
+    if (!slot) return;
+    const last = loadJSON(LS.ONLINE_LAST, null) || (onlineHistory[0] ? {
+      bookUrl: onlineHistory[0].bookUrl,
+      bookTitle: onlineHistory[0].bookTitle,
+      chapUrl: onlineHistory[0].chapUrl,
+      chapTitle: onlineHistory[0].chapTitle,
+      updatedAt: onlineHistory[0].updatedAt
+    } : null);
+    if (!last || !last.bookUrl || !last.chapUrl) {
+      slot.innerHTML = '';
+      return;
+    }
+    const op = onlineProgressMap[last.bookUrl];
+    const per = op && op.perChap && op.perChap[last.chapUrl];
+    const paraIdx = (per && per.paraIdx) || (op && op.chapUrl === last.chapUrl ? op.paraIdx : 0) || 0;
+    const scrollPct = (per && per.scrollPct) || (op && op.chapUrl === last.chapUrl ? op.scrollPct : 0) || 0;
+    const paraNote = paraIdx > 0 ? ` · Đoạn ${paraIdx + 1}` : (scrollPct > 0 ? ` · ${scrollPct}%` : '');
+    slot.innerHTML = `
+      <div class="continue-card" id="onlineContinueBtn">
+        <div class="continue-body">
+          <div class="continue-label">Đọc tiếp gần nhất · Kho Online</div>
+          <div class="continue-title">${escapeHtml(last.bookTitle || 'Truyện Online')}</div>
+          <div class="continue-sub">${escapeHtml(last.chapTitle || 'Mở chương đang đọc dở')}${paraNote}</div>
+        </div>
+        <button class="btn btn-primary btn-sm">Tiếp →</button>
+      </div>`;
+    $('onlineContinueBtn').onclick = () => resumeSavedOnlineBook(last.bookUrl, last.chapUrl, last.bookTitle);
+  }
+
   function switchShelfMode(mode) {
     const isOnline = mode === 'online';
     $('modeShelfBtn').classList.toggle('active', !isOnline);
     $('modeOnlineBtn').classList.toggle('active', isOnline);
     $('myShelfPanel').classList.toggle('hidden', isOnline);
     $('onlinePanel').classList.toggle('hidden', !isOnline);
-    if (isOnline && !onlineDiscoverLoaded) {
-      onlineDiscoverLoaded = true;
-      loadOnlineDiscover();
+    if (isOnline) {
+      renderOnlineContinue();
+      renderOnlineHistory();
+      syncOnlineBrowseControls();
+      if (!onlineDiscoverLoaded) {
+        onlineDiscoverLoaded = true;
+        loadOnlineDiscover();
+      } else {
+        syncOnlineCardsBadges();
+      }
     }
   }
 
   // ==================== ONLINE DISCOVER & DETAIL ====================
+  let lastOnlineDiscoverItems = [];
+
+  function syncOnlineCardsBadges() {
+    const grid = $('onlineGrid');
+    if (!grid || !lastOnlineDiscoverItems.length) return;
+    grid.querySelectorAll('[data-quick-save]').forEach(btn => {
+      const it = lastOnlineDiscoverItems[Number(btn.dataset.quickSave)];
+      if (!it) return;
+      const saved = !!onlineSavedMap[it.url];
+      btn.classList.toggle('saved', saved);
+      btn.textContent = saved ? '★' : '☆';
+      btn.title = saved ? 'Đã nằm trên Kệ của tôi (bấm để bỏ)' : 'Thêm nhanh vào Kệ của tôi';
+    });
+    grid.querySelectorAll('[data-quick-dl]').forEach(btn => {
+      const it = lastOnlineDiscoverItems[Number(btn.dataset.quickDl)];
+      if (!it) return;
+      const off = offlineStatsCache.byBook[it.url];
+      const saved = onlineSavedMap[it.url];
+      const isFull = saved && saved.fullDownloaded && off && off.count > 0;
+      btn.classList.toggle('dl-done', !!(off && off.count > 0));
+      btn.textContent = isFull ? `📥 ${off.count}C` : (off && off.count ? `↓ ${off.count}C` : '↓ Tải');
+      btn.title = isFull ? `Đã tải trọn bộ (${off.count} chương) về Kệ` : 'Tải cả bộ truyện về Kệ của tôi';
+    });
+  }
+
   async function loadOnlineDiscover() {
+    saveOnlineBrowseState();
+    syncOnlineBrowseControls();
     const grid = $('onlineGrid');
     grid.innerHTML = '<div class="empty-state">Đang tải danh sách truyện từ kho...</div>';
     $('onlinePagerBar').classList.add('hidden');
@@ -1838,6 +2360,7 @@ button, input, textarea, select { font-family: inherit; }
         : await callNovelApi({ action: 'list', cat: onlineCat, page: onlinePage });
 
       const items = data.items || [];
+      lastOnlineDiscoverItems = items;
       if (!items.length) {
         grid.innerHTML = '<div class="empty-state">Không tìm thấy truyện nào khớp yêu cầu.</div>';
         return;
@@ -1845,6 +2368,7 @@ button, input, textarea, select { font-family: inherit; }
       grid.innerHTML = items.map((it, idx) => {
         const saved = !!onlineSavedMap[it.url];
         const off = offlineStatsCache.byBook[it.url];
+        const isFull = saved && onlineSavedMap[it.url].fullDownloaded && off && off.count > 0;
         const coverHtml = it.cover
           ? `<img class="online-cover" src="${escapeHtml(it.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
           : `<div class="online-cover-fallback">${escapeHtml((it.title || '?').charAt(0).toUpperCase())}</div>`;
@@ -1852,20 +2376,57 @@ button, input, textarea, select { font-family: inherit; }
           <article class="online-card" data-oidx="${idx}">
             ${coverHtml}
             <div class="online-info">
-              <div class="online-title">${escapeHtml(it.title)}</div>
+              <div class="online-card-head">
+                <div class="online-title">${escapeHtml(it.title)}</div>
+                <div class="online-card-actions">
+                  <button class="online-quick-btn ${saved ? 'saved' : ''}" data-quick-save="${idx}" title="${saved ? 'Đã nằm trên Kệ của tôi (bấm để bỏ)' : 'Thêm nhanh vào Kệ của tôi'}">${saved ? '★' : '☆'}</button>
+                </div>
+              </div>
               ${it.author ? `<div class="online-meta">✍ ${escapeHtml(it.author)}</div>` : ''}
               <div class="online-bottom">
-                <span class="online-latest">${escapeHtml(it.latest || 'Xem mục lục')}</span>
-                <span class="status-badge ${saved ? 'online' : ''}">${off && off.count ? `📥 ${off.count}C` : (saved ? '★ Đã lưu' : (it.full ? 'Full' : 'Online'))}</span>
+                <span class="online-latest">${escapeHtml(it.latest || (it.full ? 'Trọn bộ' : 'Xem mục lục'))}</span>
+                <button class="online-quick-btn ${off && off.count ? 'dl-done' : ''}" data-quick-dl="${idx}" title="${isFull ? 'Đã tải trọn bộ về Kệ' : 'Tải cả bộ truyện về Kệ của tôi'}">${isFull ? `📥 ${off.count}C` : (off && off.count ? `↓ ${off.count}C` : '↓ Tải')}</button>
               </div>
             </div>
           </article>`;
       }).join('');
 
       grid.querySelectorAll('.online-card').forEach(card => {
-        card.onclick = () => {
+        card.onclick = (e) => {
+          if (e.target.closest('[data-quick-save]') || e.target.closest('[data-quick-dl]')) return;
           const it = items[Number(card.dataset.oidx)];
           if (it) openOnlineBookDetail(it.url, 1);
+        };
+      });
+      grid.querySelectorAll('[data-quick-save]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const it = items[Number(btn.dataset.quickSave)];
+          if (!it) return;
+          toggleSaveOnlineBook({
+            url: it.url,
+            title: it.title,
+            author: it.author || '',
+            status: it.full ? 'Hoàn thành' : 'Đang ra',
+            cover: it.cover || '',
+            genres: [],
+            synopsis: ''
+          });
+          syncOnlineCardsBadges();
+        };
+      });
+      grid.querySelectorAll('[data-quick-dl]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const it = items[Number(btn.dataset.quickDl)];
+          if (!it) return;
+          startFullBookDownload({
+            url: it.url,
+            title: it.title,
+            author: it.author || '',
+            status: it.full ? 'Hoàn thành' : 'Đang ra',
+            cover: it.cover || ''
+          });
         };
       });
 
@@ -1895,10 +2456,15 @@ button, input, textarea, select { font-family: inherit; }
         ? `<img class="detail-cover" src="${escapeHtml(data.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
         : '';
       const genresHtml = (data.genres || []).slice(0, 6).map(g => `<span class="mini-tag">${escapeHtml(g)}</span>`).join('');
-      const hasResume = savedRec && savedRec.lastChapUrl;
+      const resumeInfo = getOnlineResumeInfo(data.url);
+      const hasResume = !!(resumeInfo && resumeInfo.chapUrl);
+      const resumeSub = hasResume
+        ? `${resumeInfo.chapTitle || 'Chương dở'}${resumeInfo.paraIdx > 0 ? ` · Đoạn ${resumeInfo.paraIdx + 1}` : ''}`
+        : '';
       const firstChap = data.chapters && data.chapters[0];
-      const dlStartUrl = hasResume ? savedRec.lastChapUrl : (firstChap ? firstChap.url : '');
       const isThisDl = dlState.active && dlState.bookUrl === data.url;
+      const isFull = savedRec && savedRec.fullDownloaded && offStat && offStat.count > 0;
+      const totalHint = (savedRec && savedRec.totalChapters) ? `/${savedRec.totalChapters}` : '';
 
       $('detailModalBody').innerHTML = `
         <div class="detail-top">
@@ -1912,19 +2478,18 @@ button, input, textarea, select { font-family: inherit; }
         ${data.synopsis ? `<div class="detail-synopsis">${escapeHtml(cleanNovelText(data.synopsis))}</div>` : ''}
         <div class="modal-row">
           ${hasResume
-            ? `<button class="btn btn-primary btn-sm" id="detailResumeBtn">📖 Đọc tiếp (${escapeHtml(savedRec.lastChapTitle || 'Chương dở')})</button>`
+            ? `<button class="btn btn-primary btn-sm" id="detailResumeBtn">📖 Đọc tiếp (${escapeHtml(resumeSub)})</button>`
             : (firstChap ? `<button class="btn btn-primary btn-sm" id="detailReadFirstBtn">📖 Đọc từ đầu</button>` : '')
           }
-          <button class="btn btn-sm" id="detailToggleSaveBtn">${savedRec ? '★ Đã lưu trên kệ' : '☆ Lưu vào kệ'}</button>
+          <button class="btn btn-sm" id="detailToggleSaveBtn">${savedRec ? '★ Đã lưu trên kệ' : '☆ Thêm vào kệ'}</button>
         </div>
         <div class="dl-box">
           <div class="modal-row-between">
-            <span style="font-size:12px; color:var(--text-muted)">${offStat && offStat.count ? `📥 Đã tải offline: <strong style="color:var(--success)">${offStat.count} chương</strong> (${formatBytes(offStat.bytes)})` : '📥 Tải sẵn cụm chương để đọc khi mất mạng'}</span>
+            <span style="font-size:12px; color:var(--text-muted)">${offStat && offStat.count ? `📥 Đã tải offline: <strong style="color:var(--success)">${offStat.count}${totalHint} chương</strong> (${formatBytes(offStat.bytes)})` : '📥 Tải trọn bộ về Kệ của tôi để đọc không cần mạng'}</span>
             ${offStat && offStat.count ? '<button class="btn btn-sm btn-danger" id="detailClearOffBtn">🗑 Xóa tải</button>' : ''}
           </div>
           <div class="modal-row ${isThisDl ? 'hidden' : ''}" id="detailDlBtns">
-            <button class="btn btn-sm" id="detailDl20Btn" ${!dlStartUrl ? 'disabled' : ''}>↓ Tải 20 chương</button>
-            <button class="btn btn-sm" id="detailDl50Btn" ${!dlStartUrl ? 'disabled' : ''}>↓ Tải 50 chương</button>
+            <button class="btn btn-sm btn-primary" id="detailDlFullBtn" style="width:100%" ${!firstChap ? 'disabled' : ''}>${isFull ? '↻ Kiểm tra & Tải chương mới' : (offStat && offStat.count ? '↓ Tải tiếp cả bộ về Kệ' : '↓ Tải cả bộ truyện về Kệ')}</button>
           </div>
           <div class="${isThisDl ? '' : 'hidden'}" id="detailDlProgWrap" data-book-url="${escapeHtml(data.url)}">
             <div class="modal-row-between" style="margin-bottom:4px;">
@@ -1949,20 +2514,25 @@ button, input, textarea, select { font-family: inherit; }
       `;
 
       const startReading = (chapUrl) => { closeAllModals(); openOnlineReader(data, chapUrl); };
-      if ($('detailResumeBtn')) $('detailResumeBtn').onclick = () => startReading(savedRec.lastChapUrl);
+      if ($('detailResumeBtn')) $('detailResumeBtn').onclick = () => startReading(resumeInfo.chapUrl);
       if ($('detailReadFirstBtn')) $('detailReadFirstBtn').onclick = () => startReading(firstChap.url);
       $('detailToggleSaveBtn').onclick = () => {
         toggleSaveOnlineBook(data);
         const nowSaved = !!onlineSavedMap[data.url];
-        $('detailToggleSaveBtn').textContent = nowSaved ? '★ Đã lưu trên kệ' : '☆ Lưu vào kệ';
+        $('detailToggleSaveBtn').textContent = nowSaved ? '★ Đã lưu trên kệ' : '☆ Thêm vào kệ';
+        syncOnlineCardsBadges();
       };
-      if ($('detailDl20Btn')) $('detailDl20Btn').onclick = () => startBatchOfflineDownload(data, dlStartUrl, 20);
-      if ($('detailDl50Btn')) $('detailDl50Btn').onclick = () => startBatchOfflineDownload(data, dlStartUrl, 50);
+      if ($('detailDlFullBtn')) $('detailDlFullBtn').onclick = () => startFullBookDownload(data);
       if ($('detailCancelDlBtn')) $('detailCancelDlBtn').onclick = cancelBatchDownload;
       if ($('detailClearOffBtn')) $('detailClearOffBtn').onclick = async () => {
         await idbOfflineDeleteByBook(data.url);
+        if (onlineSavedMap[data.url]) {
+          onlineSavedMap[data.url].fullDownloaded = false;
+          saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+        }
         await refreshOfflineStats();
         renderShelf();
+        syncOnlineCardsBadges();
         showToast('Đã xóa bộ nhớ offline của truyện này');
         openOnlineBookDetail(data.url, tocPage);
       };
@@ -2050,12 +2620,12 @@ button, input, textarea, select { font-family: inherit; }
       const paraNote = (op && op.paraIdx > 0) ? ` · Đoạn ${op.paraIdx + 1}` : '';
       contSlot.innerHTML = `
         <div class="continue-card" id="continueCardBtn">
-          <div>
-            <div class="continue-label">🌐 Đọc tiếp truyện Online</div>
+          <div class="continue-body">
+            <div class="continue-label">Đọc tiếp · Online</div>
             <div class="continue-title">${escapeHtml(lastOnline.bookTitle)}</div>
             <div class="continue-sub">${escapeHtml(lastOnline.chapTitle || 'Mở chương đang đọc dở')}${paraNote}</div>
           </div>
-          <button class="btn btn-primary btn-sm">Mở →</button>
+          <button class="btn btn-primary btn-sm">Tiếp →</button>
         </div>`;
       $('continueCardBtn').onclick = () => resumeSavedOnlineBook(lastOnline.bookUrl, lastOnline.chapUrl, lastOnline.bookTitle);
     } else if (lastLocalBook) {
@@ -2065,12 +2635,12 @@ button, input, textarea, select { font-family: inherit; }
       const paraNote = pr.paraIdx > 0 ? ` · Đoạn ${pr.paraIdx + 1}` : '';
       contSlot.innerHTML = `
         <div class="continue-card" id="continueCardBtn">
-          <div>
-            <div class="continue-label">📁 Đọc tiếp ngay</div>
+          <div class="continue-body">
+            <div class="continue-label">Đọc tiếp ngay</div>
             <div class="continue-title">${escapeHtml(d.title)}</div>
-            <div class="continue-sub">${ch ? escapeHtml(ch.title) : ''}${paraNote} · ${pr.pct}% truyện</div>
+            <div class="continue-sub">${ch ? escapeHtml(ch.title) : ''}${paraNote} · ${pr.pct}%</div>
           </div>
-          <button class="btn btn-primary btn-sm">Mở →</button>
+          <button class="btn btn-primary btn-sm">Tiếp →</button>
         </div>`;
       $('continueCardBtn').onclick = () => openBook(lastLocalBook.id, pr.chapIdx, pr.scrollPct);
     } else {
@@ -2137,17 +2707,17 @@ button, input, textarea, select { font-family: inherit; }
               <button class="card-icon-btn" data-edit="${escapeHtml(b.id)}" title="Sửa thông tin">✎</button>
             </div>
           </div>
-          <div class="card-badges-row">
-            <span class="status-badge local">📁 Cục bộ</span>
-            <span class="status-badge">${escapeHtml(d.status)}</span>
+          <div class="card-meta-line">
+            <span class="accent-dot"></span>
+            <span>${escapeHtml(d.status)}</span>
+            ${d.couple ? `<span>·</span><span class="book-couple">${escapeHtml(d.couple)}</span>` : ''}
           </div>
-          ${d.couple ? `<div class="book-couple">${escapeHtml(d.couple)}</div>` : ''}
           ${d.synopsis ? `<div class="book-synopsis">${escapeHtml(d.synopsis)}</div>` : ''}
-          ${d.tags.length ? `<div class="book-tags">${d.tags.slice(0, 5).map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          ${d.tags.length ? `<div class="book-tags">${d.tags.slice(0, 4).map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
           <div class="book-footer">
             <div class="book-stats">
               <span>${b.chapters.length} chương</span>
-              <span>${pr.started ? `C.${pr.chapIdx + 1} (${pr.pct}%)` : 'Chưa đọc'}</span>
+              <span>${pr.started ? `C.${pr.chapIdx + 1} · ${pr.pct}%` : 'Chưa đọc'}</span>
             </div>
             <div class="prog-track"><div class="prog-fill" style="width:${pr.pct}%"></div></div>
           </div>
@@ -2156,24 +2726,28 @@ button, input, textarea, select { font-family: inherit; }
 
     const onlineCards = filteredOnline.map(o => {
       const off = offlineStatsCache.byBook[o.url];
+      const offBadge = (off && off.count)
+        ? `<span class="status-badge offline-pill">📥 ${o.fullDownloaded ? 'Trọn bộ · ' : ''}${off.count}C</span>`
+        : '';
       return `
-      <article class="book-card" style="--card-accent:#7ab88f" data-online-url="${escapeHtml(o.url)}">
+      <article class="book-card" style="--card-accent:#79bc90" data-online-url="${escapeHtml(o.url)}">
         <div class="book-head">
           <div class="book-title">${escapeHtml(o.title)}</div>
           <div class="book-head-right">
             <button class="card-icon-btn" data-unsave-online="${escapeHtml(o.url)}" title="Bỏ lưu khỏi kệ">✕</button>
           </div>
         </div>
-        <div class="card-badges-row">
-          <span class="status-badge online">🌐 Online đã lưu</span>
-          ${off && off.count ? `<span class="status-badge offline-pill">📥 ${off.count} chương (${formatBytes(off.bytes)})</span>` : ''}
+        <div class="card-meta-line">
+          <span class="accent-dot"></span>
+          <span>${o.fullDownloaded && off && off.count ? 'Đã tải' : 'Online'}</span>
+          ${offBadge}
+          ${o.author ? `<span>·</span><span class="book-couple">${escapeHtml(o.author)}</span>` : ''}
         </div>
-        ${o.author ? `<div class="book-couple">✍ ${escapeHtml(o.author)}</div>` : ''}
         ${o.synopsis ? `<div class="book-synopsis">${escapeHtml(o.synopsis)}</div>` : ''}
         ${(o.genres || []).length ? `<div class="book-tags">${o.genres.slice(0, 4).map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
         <div class="book-footer">
           <div class="book-stats">
-            <span>${escapeHtml(o.status || 'Online')}</span>
+            <span>${o.totalChapters ? `${o.totalChapters} chương` : escapeHtml(o.status || 'Online')}</span>
             <span>${escapeHtml(o.lastChapTitle || 'Mở đọc ngay')}</span>
           </div>
         </div>
@@ -2290,13 +2864,112 @@ button, input, textarea, select { font-family: inherit; }
   }
 
   // ==================== ONLINE READER ENGINE + SMART PREFETCH ====================
+  let onlineTocSyncSeq = 0;
+  let onlineTocLoadingKey = '';
+
+  function normalizeChapPath(u) {
+    if (!u) return '';
+    try { return new URL(u).pathname.replace(/\/+$/, '').toLowerCase(); }
+    catch { return String(u).trim().replace(/\/+$/, '').toLowerCase(); }
+  }
+  function sameChapUrl(a, b) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    return normalizeChapPath(a) === normalizeChapPath(b);
+  }
+  function extractChapNumber(title, url) {
+    const t = String(title || '');
+    let m = t.match(/(?:chương|hồi|phần|tập|quyển|tiết|chap(?:ter)?)\s*(\d+)/i);
+    if (m) return Number(m[1]);
+    const p = normalizeChapPath(url);
+    m = p.match(/(?:chuong|chap|chapter|hoi|phan|tap)[-_]?(\d+)/i);
+    if (m) return Number(m[1]);
+    m = t.match(/^\s*(\d+)\b/);
+    if (m) return Number(m[1]);
+    return 0;
+  }
+
+  async function ensureOnlineTocPageForChapter(chapUrl, chapTitle) {
+    if (!isOnlineReader || !onlineBookState || !chapUrl) return;
+    const bookUrl = onlineBookState.url;
+    const list = onlineBookState.chapters || [];
+    if (list.some(c => sameChapUrl(c.url, chapUrl))) {
+      if (onlineProgressMap[bookUrl]) {
+        onlineProgressMap[bookUrl].lastTocPage = onlineBookState.page;
+        saveJSON(LS.ONLINE_PROGRESS, onlineProgressMap);
+      }
+      if (onlineSavedMap[bookUrl]) {
+        onlineSavedMap[bookUrl].lastTocPage = onlineBookState.page;
+        saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+      }
+      return;
+    }
+
+    const seq = ++onlineTocSyncSeq;
+    const targetNum = extractChapNumber(chapTitle, chapUrl);
+    const pageSize = list.length >= 20 ? list.length : 50;
+    const maxPages = Math.max(1, Number(onlineBookState.totalPages) || 999);
+    const visited = new Set();
+    if (list.length) visited.add(onlineBookState.page);
+
+    let nextPage = targetNum > 0
+      ? Math.max(1, Math.min(maxPages, Math.ceil(targetNum / pageSize)))
+      : 1;
+    if (!list.length && onlineTocLoadingKey === `${bookUrl}|${nextPage}`) return;
+
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (seq !== onlineTocSyncSeq || !isOnlineReader || !onlineBookState || onlineBookState.url !== bookUrl) return;
+      if (visited.has(nextPage)) break;
+      visited.add(nextPage);
+
+      await loadOnlineSidebarToc(bookUrl, nextPage);
+      if (seq !== onlineTocSyncSeq || !isOnlineReader || !onlineBookState || onlineBookState.url !== bookUrl) return;
+
+      const curList = onlineBookState.chapters || [];
+      if (curList.some(c => sameChapUrl(c.url, chapUrl))) {
+        if (onlineProgressMap[bookUrl]) {
+          onlineProgressMap[bookUrl].lastTocPage = onlineBookState.page;
+          saveJSON(LS.ONLINE_PROGRESS, onlineProgressMap);
+        }
+        if (onlineSavedMap[bookUrl]) {
+          onlineSavedMap[bookUrl].lastTocPage = onlineBookState.page;
+          saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+        }
+        return;
+      }
+
+      if (!targetNum || !curList.length || (onlineBookState.totalPages || 1) <= 1) break;
+      const nums = curList.map(c => extractChapNumber(c.title, c.url)).filter(n => n > 0);
+      if (!nums.length) break;
+      const minN = Math.min(...nums);
+      const maxN = Math.max(...nums);
+      const totalP = Math.max(1, Number(onlineBookState.totalPages) || 1);
+      if (targetNum > maxN && onlineBookState.page < totalP) {
+        const jump = Math.max(1, Math.round((targetNum - maxN) / Math.max(10, curList.length)));
+        nextPage = Math.min(totalP, onlineBookState.page + jump);
+      } else if (targetNum < minN && onlineBookState.page > 1) {
+        const jump = Math.max(1, Math.round((minN - targetNum) / Math.max(10, curList.length)));
+        nextPage = Math.max(1, onlineBookState.page - jump);
+      } else {
+        break;
+      }
+    }
+  }
+
   async function resumeSavedOnlineBook(bookUrl, chapUrl, fallbackTitle) {
     const saved = onlineSavedMap[bookUrl];
+    const hist = onlineHistory.find(h => h.bookUrl === bookUrl);
+    const op = onlineProgressMap[bookUrl];
+    const chapNum = extractChapNumber((op && op.chapTitle) || (hist && hist.chapTitle) || '', chapUrl);
+    const initPage = (op && op.lastTocPage) || (saved && saved.lastTocPage) || (chapNum > 0 ? Math.ceil(chapNum / 50) : 1);
     const seed = saved
-      ? { url: saved.url, title: saved.title, author: saved.author, status: saved.status, genres: saved.genres, cover: saved.cover, synopsis: saved.synopsis, page: saved.lastTocPage || 1, totalPages: 1, chapters: [] }
-      : { url: bookUrl, title: fallbackTitle || 'Truyện Online', author: '', status: 'Online', genres: [], cover: '', synopsis: '', page: 1, totalPages: 1, chapters: [] };
+      ? { url: saved.url, title: saved.title, author: saved.author, status: saved.status, genres: saved.genres, cover: saved.cover, synopsis: saved.synopsis, page: initPage, totalPages: 1, chapters: [] }
+      : { url: bookUrl, title: (hist && hist.bookTitle) || fallbackTitle || 'Truyện Online', author: (hist && hist.author) || '', status: (hist && hist.status) || 'Online', genres: [], cover: (hist && hist.cover) || '', synopsis: '', page: initPage, totalPages: 1, chapters: [] };
     openOnlineReader(seed, chapUrl);
-    loadOnlineSidebarToc(bookUrl, seed.page || 1);
+    await loadOnlineSidebarToc(bookUrl, initPage);
+    if (onlineChapState && onlineChapState.url) {
+      ensureOnlineTocPageForChapter(onlineChapState.url, onlineChapState.title);
+    }
   }
 
   function openOnlineReader(bookMeta, chapUrl) {
@@ -2320,24 +2993,80 @@ button, input, textarea, select { font-family: inherit; }
 
     $('shelfView').classList.add('hidden');
     $('readerView').classList.remove('hidden');
-    $('tabStrip').classList.add('hidden');
+    $('tabStrip').classList.remove('hidden');
     $('onlineTocPager').classList.remove('hidden');
-    $('tabBmBtn').classList.add('hidden');
-    $('tabSearchBtn').classList.add('hidden');
-    uiHiddenByTap = settings.tapToToggleUi;
-    $('readerView').classList.toggle('ui-hidden', uiHiddenByTap);
+    $('tabBmBtn').classList.remove('hidden');
+    $('tabSearchBtn').classList.remove('hidden');
+    uiHiddenByTap = false;
+    $('readerView').classList.remove('ui-hidden');
     switchSideTab('toc');
     updateReaderOnlineSaveBtn();
     updateSidebarOfflineBar();
     renderOnlineSidebarToc();
+    renderOnlineTabStrip();
+    renderBookmarksList();
     loadOnlineChapter(chapUrl, false);
+  }
+
+  function shortChapterLabel(title, idx) {
+    const s = String(title || '').trim();
+    const m = s.match(/^(?:chương|hồi|phần|tập|quyển|tiết|chap(?:ter)?)\s*[\d]+/i);
+    if (m) return m[0];
+    if (s.length > 18) return s.slice(0, 17).trim() + '…';
+    return s || ('Chương ' + (idx + 1));
+  }
+
+  function getOnlineReadSet(bookUrl) {
+    const op = onlineProgressMap[bookUrl];
+    return new Set((op && Array.isArray(op.readUrls)) ? op.readUrls : []);
+  }
+
+  function renderOnlineTabStrip() {
+    if (!isOnlineReader || !onlineBookState) return;
+    const list = onlineBookState.chapters || [];
+    if (!list.length) {
+      $('tabStrip').innerHTML = '<span class="mini-label" style="padding:4px 6px;">Đang tải danh sách chương...</span>';
+      return;
+    }
+    const curUrl = onlineChapState ? onlineChapState.url : '';
+    const readSet = getOnlineReadSet(onlineBookState.url);
+    const offStat = offlineStatsCache.byBook[onlineBookState.url];
+    const offUrls = offStat ? offStat.urls : new Set();
+
+    let html = '';
+    if (onlineBookState.totalPages > 1 && onlineBookState.page > 1) {
+      html += `<button class="pill-tab" data-otoc-page="${onlineBookState.page - 1}">‹ Tr.${onlineBookState.page - 1}</button>`;
+    }
+    html += list.map((c, idx) => {
+      const isAct = curUrl && sameChapUrl(c.url, curUrl);
+      const isRead = readSet.has(c.url) || Array.from(readSet).some(u => sameChapUrl(u, c.url));
+      const label = shortChapterLabel(c.title, idx);
+      return `<button class="pill-tab ${isAct ? 'active' : ''} ${isRead ? 'is-read' : ''}" data-ocurl="${escapeHtml(c.url)}" title="${escapeHtml(c.title)}">${escapeHtml(label)}${offUrls.has(c.url) ? ' ·' : ''}</button>`;
+    }).join('');
+    if (onlineBookState.totalPages > 1 && onlineBookState.page < onlineBookState.totalPages) {
+      html += `<button class="pill-tab" data-otoc-page="${onlineBookState.page + 1}">Tr.${onlineBookState.page + 1} ›</button>`;
+    }
+    $('tabStrip').innerHTML = html;
+    $('tabStrip').querySelectorAll('[data-ocurl]').forEach(btn => {
+      btn.onclick = () => loadOnlineChapter(btn.dataset.ocurl, ttsPlaying);
+    });
+    $('tabStrip').querySelectorAll('[data-otoc-page]').forEach(btn => {
+      btn.onclick = () => loadOnlineSidebarToc(onlineBookState.url, Number(btn.dataset.otocPage));
+    });
+    requestAnimationFrame(() => {
+      const activePill = $('tabStrip').querySelector('.pill-tab.active');
+      if (activePill) activePill.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
+    });
   }
 
   async function loadOnlineSidebarToc(bookUrl, page) {
     if (!onlineBookState || onlineBookState.url !== bookUrl) return;
+    const reqKey = `${bookUrl}|${page}`;
+    onlineTocLoadingKey = reqKey;
     $('sidebarTabs').innerHTML = '<div class="bm-empty">Đang tải mục lục trang ' + page + '...</div>';
     try {
       const data = await callNovelApi({ action: 'book', url: bookUrl, page });
+      if (onlineTocLoadingKey === reqKey) onlineTocLoadingKey = '';
       if (!onlineBookState || onlineBookState.url !== bookUrl) return;
       onlineBookState.title = data.title || onlineBookState.title;
       onlineBookState.author = data.author || onlineBookState.author;
@@ -2349,14 +3078,23 @@ button, input, textarea, select { font-family: inherit; }
       onlineBookState.totalPages = data.totalPages;
       onlineBookState.chapters = data.chapters || [];
       renderOnlineSidebarToc();
+      renderOnlineTabStrip();
+      updateOnlineProgressBadge();
       if (quickChapOpen) syncQuickChapBar();
     } catch (e) {
+      if (onlineTocLoadingKey === reqKey) onlineTocLoadingKey = '';
       const offChaps = await idbOfflineGetByBook(bookUrl);
       if (offChaps.length && onlineBookState && onlineBookState.url === bookUrl) {
-        onlineBookState.chapters = offChaps.map(c => ({ title: c.title, url: c.url }));
-        onlineBookState.page = 1;
-        onlineBookState.totalPages = 1;
+        const PAGE_SIZE = 50;
+        const totalP = Math.max(1, Math.ceil(offChaps.length / PAGE_SIZE));
+        const safeP = Math.max(1, Math.min(page, totalP));
+        const slice = offChaps.slice((safeP - 1) * PAGE_SIZE, safeP * PAGE_SIZE);
+        onlineBookState.chapters = slice.map(c => ({ title: c.title, url: c.url }));
+        onlineBookState.page = safeP;
+        onlineBookState.totalPages = totalP;
         renderOnlineSidebarToc();
+        renderOnlineTabStrip();
+        updateOnlineProgressBadge();
         if (quickChapOpen) syncQuickChapBar();
       } else {
         $('sidebarTabs').innerHTML = '<div class="bm-empty">Mất mạng — chỉ hiển thị được các chương đã tải offline.</div>';
@@ -2364,10 +3102,24 @@ button, input, textarea, select { font-family: inherit; }
     }
   }
 
+  function updateOnlineProgressBadge() {
+    if (!isOnlineReader || !onlineBookState || !onlineChapState) return;
+    const list = onlineBookState.chapters || [];
+    const idx = list.findIndex(c => sameChapUrl(c.url, onlineChapState.url));
+    const modeIcon = onlineChapState.fromOffline ? '📥' : '🌐';
+    if (idx >= 0) {
+      const pgNote = onlineBookState.totalPages > 1 ? ` · Tr.${onlineBookState.page}` : '';
+      $('progressBadge').textContent = `${idx + 1} / ${list.length}${pgNote}`;
+    } else {
+      $('progressBadge').textContent = `${modeIcon} ${shortChapterLabel(onlineChapState.title, 0)}`;
+    }
+  }
+
   function renderOnlineSidebarToc() {
     if (!onlineBookState) return;
     const offStat = offlineStatsCache.byBook[onlineBookState.url];
     const offUrls = offStat ? offStat.urls : new Set();
+    const readSet = getOnlineReadSet(onlineBookState.url);
 
     $('sideBookTitle').textContent = onlineBookState.title;
     $('sideBookSub').textContent = `${onlineBookState.author || 'Truyện Online'} · Trang ${onlineBookState.page}/${onlineBookState.totalPages}`;
@@ -2377,16 +3129,19 @@ button, input, textarea, select { font-family: inherit; }
 
     const q = $('chapterSearch').value.trim().toLowerCase();
     const curUrl = onlineChapState ? onlineChapState.url : '';
-    const html = (onlineBookState.chapters || []).map(c => {
+    const html = (onlineBookState.chapters || []).map((c, idx) => {
       if (q && !c.title.toLowerCase().includes(q)) return '';
-      const active = curUrl && c.url === curUrl;
+      const active = curUrl && sameChapUrl(c.url, curUrl);
       const isOff = offUrls.has(c.url);
+      const isRead = readSet.has(c.url) || Array.from(readSet).some(u => sameChapUrl(u, c.url));
+      const tabLabel = shortChapterLabel(c.title, idx);
       return `
         <button class="side-tab ${active ? 'active' : ''}" data-ocurl="${escapeHtml(c.url)}">
           <div class="side-tab-top">
-            <span class="tab-name">${escapeHtml(c.title)}</span>
-            ${isOff ? '<span class="read-check" title="Đã tải offline">📥</span>' : ''}
+            <span class="tab-num">${escapeHtml(tabLabel)}</span>
+            <span class="read-check">${isRead ? '✓' : ''}${isOff ? ' 📥' : ''}</span>
           </div>
+          <div class="tab-name">${escapeHtml(c.title)}</div>
         </button>`;
     }).join('');
     $('sidebarTabs').innerHTML = html || '<div class="bm-empty">Bấm Sau/Trước để tải danh sách chương.</div>';
@@ -2427,7 +3182,7 @@ button, input, textarea, select { font-family: inherit; }
     }
   }
 
-  async function loadOnlineChapter(chapUrl, continueTTS = false) {
+  async function loadOnlineChapter(chapUrl, continueTTS = false, opts = {}) {
     if (!chapUrl) return;
     cancelCountdown();
     prefetchedForChap = '';
@@ -2457,14 +3212,32 @@ button, input, textarea, select { font-family: inherit; }
 
       const body = $('chapterBody');
       body.innerHTML = html;
+      const bookUrl = onlineBookState ? onlineBookState.url : '';
+      const bms = (onlineBookmarksMap[bookUrl] || []).filter(x => x.chapUrl === chapKey);
+      const bmParaSet = new Set(bms.map(x => x.paraIdx));
+
       const nodes = body.querySelectorAll('p, .msg-bubble');
       ttsParas = [];
       nodes.forEach((el, pIdx) => {
         el.setAttribute('data-para-idx', pIdx);
+        if (bmParaSet.has(pIdx)) el.classList.add('is-bookmarked');
         const txt = el.textContent.trim();
         ttsParas.push({ idx: pIdx, el, text: txt });
+        let lastTap = 0;
         el.addEventListener('click', (e) => {
+          const now = Date.now();
+          if (now - lastTap < 280) {
+            clearTimeout(tapFsTimer);
+            tapFsTimer = null;
+            e.stopPropagation();
+            if (bookUrl) toggleOnlineBookmark(bookUrl, chapKey, data.title, pIdx, txt, el);
+            lastTap = 0;
+            return;
+          }
+          lastTap = now;
           if (ttsOpen) {
+            clearTimeout(tapFsTimer);
+            tapFsTimer = null;
             e.stopPropagation();
             ttsParaIdx = pIdx;
             if (ttsPlaying) speakFromPara(pIdx);
@@ -2478,6 +3251,16 @@ button, input, textarea, select { font-family: inherit; }
       $('pullNextHint').classList.toggle('hidden', !settings.autoNext || !data.nextUrl);
 
       const now = Date.now();
+      const opRec = onlineProgressMap[onlineBookState.url] || { perChap: {} };
+      const rUrls = new Set(Array.isArray(opRec.readUrls) ? opRec.readUrls : []);
+      rUrls.add(chapKey);
+      opRec.readUrls = Array.from(rUrls);
+      opRec.chapUrl = chapKey;
+      opRec.chapTitle = data.title;
+      opRec.updatedAt = now;
+      onlineProgressMap[onlineBookState.url] = opRec;
+      saveJSON(LS.ONLINE_PROGRESS, onlineProgressMap);
+
       saveJSON(LS.ONLINE_LAST, {
         bookUrl: onlineBookState.url,
         bookTitle: onlineBookState.title,
@@ -2492,14 +3275,26 @@ button, input, textarea, select { font-family: inherit; }
         onlineSavedMap[onlineBookState.url].updatedAt = now;
         saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
       }
+      recordOnlineHistory(onlineBookState, onlineChapState);
+      renderOnlineContinue();
 
+      updateOnlineProgressBadge();
       renderOnlineSidebarToc();
+      renderOnlineTabStrip();
+      renderBookmarksList();
       if (quickChapOpen) syncQuickChapBar();
+      ensureOnlineTocPageForChapter(chapKey, data.title);
 
-      const savedPos = continueTTS ? null : getSavedChapterPos(onlineBookState.url, chapKey, true);
+      const jumpParaIdx = opts && opts.jumpParaIdx != null ? opts.jumpParaIdx : null;
+      const savedPos = (continueTTS || jumpParaIdx != null) ? null : getSavedChapterPos(onlineBookState.url, chapKey, true);
       const sc = $('readerScroll');
       requestAnimationFrame(() => {
-        if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
+        if (jumpParaIdx != null && ttsParas[jumpParaIdx] && ttsParas[jumpParaIdx].el) {
+          const targetEl = ttsParas[jumpParaIdx].el;
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.classList.add('bm-flash');
+          setTimeout(() => targetEl.classList.remove('bm-flash'), 2300);
+        } else if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
           ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
         } else if (savedPos && savedPos.scrollPct > 0) {
           const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
@@ -2512,7 +3307,9 @@ button, input, textarea, select { font-family: inherit; }
           ttsParaIdx = 0;
           speakFromPara(0);
         } else {
-          const targetTts = savedPos ? Math.min(savedPos.ttsParaIdx || savedPos.paraIdx || 0, Math.max(0, ttsParas.length - 1)) : 0;
+          const targetTts = jumpParaIdx != null
+            ? Math.min(jumpParaIdx, Math.max(0, ttsParas.length - 1))
+            : (savedPos ? Math.min(savedPos.ttsParaIdx || savedPos.paraIdx || 0, Math.max(0, ttsParas.length - 1)) : 0);
           ttsParaIdx = targetTts;
           if (ttsOpen) $('ttsStatusLabel').textContent = `Đoạn ${ttsParaIdx + 1}/${ttsParas.length}`;
         }
@@ -2521,7 +3318,7 @@ button, input, textarea, select { font-family: inherit; }
       $('chapterTitle').textContent = 'Không tải được chương';
       $('chapterBody').innerHTML = `<div class="bm-empty">${escapeHtml(err.message)}<br><br><button class="btn btn-sm btn-primary" id="retryChapBtn">Tải lại chương</button></div>`;
       const rb = $('retryChapBtn');
-      if (rb) rb.onclick = () => loadOnlineChapter(chapUrl, continueTTS);
+      if (rb) rb.onclick = () => loadOnlineChapter(chapUrl, continueTTS, opts);
     }
   }
 
@@ -2546,14 +3343,16 @@ button, input, textarea, select { font-family: inherit; }
     $('sideOfflineBar').classList.add('hidden');
     $('tabBmBtn').classList.remove('hidden');
     $('tabSearchBtn').classList.remove('hidden');
-    uiHiddenByTap = settings.tapToToggleUi;
-    $('readerView').classList.toggle('ui-hidden', uiHiddenByTap);
+    uiHiddenByTap = false;
+    $('readerView').classList.remove('ui-hidden');
     updateReaderOnlineSaveBtn();
     renderReaderHeaderAndLists();
     loadChapter(currentChapIdx, restoreScrollPct);
   }
 
   function closeReader() {
+    clearTimeout(tapFsTimer);
+    tapFsTimer = null;
     stopTTS(true);
     stopAutoScroll();
     cancelCountdown();
@@ -2566,6 +3365,8 @@ button, input, textarea, select { font-family: inherit; }
     $('readerView').classList.add('hidden');
     $('shelfView').classList.remove('hidden');
     renderShelf();
+    renderOnlineContinue();
+    syncOnlineCardsBadges();
   }
 
   function renderReaderHeaderAndLists() {
@@ -2653,7 +3454,9 @@ button, input, textarea, select { font-family: inherit; }
       let lastTap = 0;
       el.addEventListener('click', (e) => {
         const now = Date.now();
-        if (now - lastTap < 320) {
+        if (now - lastTap < 280) {
+          clearTimeout(tapFsTimer);
+          tapFsTimer = null;
           e.stopPropagation();
           toggleBookmark(currentChapIdx, pIdx, txt, el);
           lastTap = 0;
@@ -2661,6 +3464,8 @@ button, input, textarea, select { font-family: inherit; }
         }
         lastTap = now;
         if (ttsOpen) {
+          clearTimeout(tapFsTimer);
+          tapFsTimer = null;
           e.stopPropagation();
           ttsParaIdx = pIdx;
           if (ttsPlaying) speakFromPara(pIdx);
@@ -2756,7 +3561,7 @@ button, input, textarea, select { font-family: inherit; }
     let curIdx = 0;
     if (isOn) {
       const u = onlineChapState ? onlineChapState.url : '';
-      const found = list.findIndex(c => c.url === u);
+      const found = list.findIndex(c => sameChapUrl(c.url, u));
       curIdx = found >= 0 ? found : 0;
     } else {
       curIdx = currentChapIdx;
@@ -2818,12 +3623,19 @@ button, input, textarea, select { font-family: inherit; }
   $('readerScroll').addEventListener('scroll', updateScrollStats, { passive: true });
 
   $('readerScroll').addEventListener('click', (e) => {
-    if (!settings.tapToToggleUi || isFullscreen) return;
-    if (e.target.closest('button, a, nav, input')) return;
+    if (!settings.tapToFullscreen) return;
+    if (anyModalOpen() || $('sidebar').classList.contains('open')) return;
+    if (e.target.closest('button, a, nav, input, .pull-next-hint')) return;
     const sel = window.getSelection && window.getSelection().toString();
     if (sel && sel.trim().length > 0) return;
-    uiHiddenByTap = !uiHiddenByTap;
-    $('readerView').classList.toggle('ui-hidden', uiHiddenByTap);
+    const rect = $('readerScroll').getBoundingClientRect();
+    const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
+    if (relY < 0.12 || relY > 0.88) return;
+    clearTimeout(tapFsTimer);
+    tapFsTimer = setTimeout(() => {
+      tapFsTimer = null;
+      setFullscreen(!isFullscreen);
+    }, 290);
   });
 
   (() => {
@@ -2852,6 +3664,73 @@ button, input, textarea, select { font-family: inherit; }
     wrap.addEventListener('pointercancel', end);
   })();
 
+  // ==================== PULL-TO-NEXT CHAPTER GESTURE ====================
+  (() => {
+    const sc = $('readerScroll');
+    const hint = $('pullNextHint');
+    const hintText = $('pullNextHintText');
+    const DEADZONE = 16;
+    const THRESHOLD = 88;
+    let armed = false;
+    let ready = false;
+    let startY = 0;
+
+    function resetPull() {
+      armed = false;
+      ready = false;
+      hint.classList.remove('pulling', 'ready');
+      hint.style.setProperty('--pull-pct', '0%');
+      hint.style.transform = '';
+      if (hintText) hintText.textContent = '↑ Kéo lên thêm một nhịp để sang chương tiếp';
+    }
+
+    sc.addEventListener('touchstart', (e) => {
+      resetPull();
+      if (e.touches.length !== 1 || !settings.autoNext || !hasNextChapter()) return;
+      if (anyModalOpen() || $('sidebar').classList.contains('open')) return;
+      const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4;
+      if (atBottom) {
+        armed = true;
+        startY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    sc.addEventListener('touchmove', (e) => {
+      if (!armed || e.touches.length !== 1) return;
+      const dy = startY - e.touches[0].clientY;
+      if (dy <= DEADZONE) {
+        ready = false;
+        hint.classList.remove('pulling', 'ready');
+        hint.style.setProperty('--pull-pct', '0%');
+        hint.style.transform = '';
+        if (hintText) hintText.textContent = '↑ Kéo lên thêm một nhịp để sang chương tiếp';
+        return;
+      }
+      const eff = dy - DEADZONE;
+      const pct = Math.min(100, Math.round((eff / (THRESHOLD - DEADZONE)) * 100));
+      ready = pct >= 100;
+      hint.classList.add('pulling');
+      hint.classList.toggle('ready', ready);
+      hint.style.setProperty('--pull-pct', pct + '%');
+      hint.style.transform = `translateY(${-Math.min(10, eff * 0.12)}px)`;
+      if (hintText) {
+        hintText.textContent = ready
+          ? '✓ Thả tay để sang chương tiếp'
+          : '↑ Tiếp tục kéo lên để sang chương tiếp...';
+      }
+    }, { passive: true });
+
+    sc.addEventListener('touchend', () => {
+      const trigger = armed && ready;
+      resetPull();
+      if (trigger && settings.autoNext && hasNextChapter()) {
+        goNextChapter(ttsPlaying);
+      }
+    }, { passive: true });
+
+    sc.addEventListener('touchcancel', resetPull, { passive: true });
+  })();
+
   function toggleBookmark(chapIdx, paraIdx, text, el) {
     if (!currentBook) return;
     const list = bookmarksMap[currentBook.id] || [];
@@ -2870,7 +3749,78 @@ button, input, textarea, select { font-family: inherit; }
     renderBookmarksList();
   }
 
+  function toggleOnlineBookmark(bookUrl, chapUrl, chapTitle, paraIdx, text, el) {
+    if (!bookUrl || !chapUrl) return;
+    const list = onlineBookmarksMap[bookUrl] || [];
+    const exists = list.findIndex(x => x.chapUrl === chapUrl && x.paraIdx === paraIdx);
+    if (exists >= 0) {
+      list.splice(exists, 1);
+      el.classList.remove('is-bookmarked');
+      showToast('Đã bỏ lưu trích dẫn');
+    } else {
+      list.unshift({ chapUrl, chapTitle: chapTitle || 'Chương Online', paraIdx, text: text.slice(0, 220), ts: Date.now() });
+      el.classList.add('is-bookmarked');
+      showToast('★ Đã lưu trích dẫn Online');
+    }
+    onlineBookmarksMap[bookUrl] = list;
+    saveJSON(LS.ONLINE_BOOKMARKS, onlineBookmarksMap);
+    renderBookmarksList();
+  }
+
   function renderBookmarksList() {
+    if (isOnlineReader && onlineBookState) {
+      const bookUrl = onlineBookState.url;
+      const list = onlineBookmarksMap[bookUrl] || [];
+      $('tabBmBtn').textContent = `Đã lưu (${list.length})`;
+      if (!list.length) {
+        $('sidebarBookmarks').innerHTML = '<div class="bm-empty">Chạm đúp vào bất kỳ đoạn văn nào để lưu trích dẫn yêu thích.</div>';
+        return;
+      }
+      const offStat = offlineStatsCache.byBook[bookUrl];
+      const offUrls = offStat ? offStat.urls : new Set();
+      $('sidebarBookmarks').innerHTML = list.map((b, i) => `
+        <div class="bm-item" data-bidx="${i}">
+          <div class="bm-head">
+            <span class="bm-chap">${offUrls.has(b.chapUrl) ? '📥 ' : ''}${escapeHtml(b.chapTitle || 'Chương Online')}</span>
+            <button class="bm-del" data-del-bm="${i}">✕</button>
+          </div>
+          <div class="bm-text">${escapeHtml(b.text)}</div>
+        </div>`).join('');
+      $('sidebarBookmarks').querySelectorAll('.bm-item').forEach(item => {
+        item.onclick = (e) => {
+          if (e.target.closest('[data-del-bm]')) return;
+          const b = list[Number(item.dataset.bidx)];
+          closeSidebar();
+          if (onlineChapState && onlineChapState.url === b.chapUrl) {
+            const target = $('chapterBody').querySelector(`[data-para-idx="${b.paraIdx}"]`);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.add('bm-flash');
+              setTimeout(() => target.classList.remove('bm-flash'), 2300);
+            }
+          } else {
+            loadOnlineChapter(b.chapUrl, false, { jumpParaIdx: b.paraIdx });
+          }
+        };
+      });
+      $('sidebarBookmarks').querySelectorAll('[data-del-bm]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.dataset.delBm);
+          const removed = list[idx];
+          list.splice(idx, 1);
+          onlineBookmarksMap[bookUrl] = list;
+          saveJSON(LS.ONLINE_BOOKMARKS, onlineBookmarksMap);
+          renderBookmarksList();
+          if (removed && onlineChapState && onlineChapState.url === removed.chapUrl) {
+            const el = $('chapterBody').querySelector(`[data-para-idx="${removed.paraIdx}"]`);
+            if (el) el.classList.remove('is-bookmarked');
+          }
+        };
+      });
+      return;
+    }
+
     if (!currentBook) return;
     const list = bookmarksMap[currentBook.id] || [];
     $('tabBmBtn').textContent = `Đã lưu (${list.length})`;
@@ -2908,24 +3858,67 @@ button, input, textarea, select { font-family: inherit; }
     $('sidebarBookmarks').querySelectorAll('[data-del-bm]').forEach(btn => {
       btn.onclick = (e) => {
         e.stopPropagation();
-        list.splice(Number(btn.dataset.delBm), 1);
+        const idx = Number(btn.dataset.delBm);
+        const removed = list[idx];
+        list.splice(idx, 1);
         bookmarksMap[currentBook.id] = list;
         saveJSON(LS.BOOKMARKS, bookmarksMap);
         renderBookmarksList();
-        loadChapter(currentChapIdx, getBookProgress(currentBook).scrollPct, false);
+        if (removed && removed.chapIdx === currentChapIdx) {
+          const el = $('chapterBody').querySelector(`[data-para-idx="${removed.paraIdx}"]`);
+          if (el) el.classList.remove('is-bookmarked');
+        }
       };
     });
   }
 
-  function runBookSearch() {
-    if (!currentBook) return;
+  async function runBookSearch() {
     const q = $('bookTextSearch').value.trim();
     const box = $('sidebarSearchResults');
     if (q.length < 2) {
-      box.innerHTML = '<div class="bm-empty">Nhập ít nhất 2 ký tự để tìm trong toàn bộ truyện.</div>';
+      box.innerHTML = '<div class="bm-empty">Nhập ít nhất 2 ký tự để tìm trong truyện.</div>';
       return;
     }
     const ql = q.toLowerCase();
+    const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+
+    if (isOnlineReader && onlineBookState) {
+      const offChaps = await idbOfflineGetByBook(onlineBookState.url);
+      const sources = [...offChaps];
+      if (onlineChapState && onlineChapState.content && !sources.some(c => c.url === onlineChapState.url)) {
+        sources.unshift({ url: onlineChapState.url, title: onlineChapState.title, content: onlineChapState.content });
+      }
+      const hits = [];
+      for (let i = 0; i < sources.length && hits.length < 60; i++) {
+        const ch = sources[i];
+        const parts = String(ch.content || '').split('\n').map(s => s.trim()).filter(Boolean);
+        for (let pi = 0; pi < parts.length && hits.length < 60; pi++) {
+          const pos = parts[pi].toLowerCase().indexOf(ql);
+          if (pos !== -1) {
+            const start = Math.max(0, pos - 40);
+            const snippet = parts[pi].slice(start, pos + q.length + 60);
+            hits.push({ chapUrl: ch.url, tab: ch.title || 'Chương Online', snippet });
+          }
+        }
+      }
+      if (!hits.length) {
+        box.innerHTML = offChaps.length
+          ? '<div class="bm-empty">Không tìm thấy kết quả trong các chương đã tải.</div>'
+          : '<div class="bm-empty">Không thấy trong chương hiện tại.<br>Hãy bấm <strong>↓ Tải cả bộ truyện</strong> để tìm chữ trong toàn bộ truyện.</div>';
+        return;
+      }
+      box.innerHTML = hits.map((h, i) => `
+        <div class="search-hit" data-hidx="${i}">
+          <div class="bm-chap">${escapeHtml(h.tab)}</div>
+          <div class="bm-text">${escapeHtml(h.snippet).replace(rx, m => `<mark>${m}</mark>`)}</div>
+        </div>`).join('');
+      box.querySelectorAll('.search-hit').forEach(el => {
+        el.onclick = () => { closeSidebar(); loadOnlineChapter(hits[Number(el.dataset.hidx)].chapUrl, false); };
+      });
+      return;
+    }
+
+    if (!currentBook) return;
     const hits = [];
     for (let ci = 0; ci < currentBook.chapters.length && hits.length < 60; ci++) {
       const plain = currentBook.chapters[ci].html.replace(/<[^>]+>/g, '\n');
@@ -2940,7 +3933,6 @@ button, input, textarea, select { font-family: inherit; }
       }
     }
     if (!hits.length) { box.innerHTML = '<div class="bm-empty">Không tìm thấy kết quả nào.</div>'; return; }
-    const rx = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
     box.innerHTML = hits.map((h, i) => `
       <div class="search-hit" data-hidx="${i}">
         <div class="bm-chap">${escapeHtml(h.tab)}</div>
@@ -3413,7 +4405,7 @@ button, input, textarea, select { font-family: inherit; }
     const offBox = $('offlineManageList');
     const entries = Object.entries(offlineStatsCache.byBook);
     if (!entries.length) {
-      offBox.innerHTML = '<div class="bm-empty" style="padding:10px;">Trống — bạn có thể bấm "↓ Tải 20 / 50 chương" trong bất kỳ truyện Online nào.</div>';
+      offBox.innerHTML = '<div class="bm-empty" style="padding:10px;">Trống — bạn có thể bấm "↓ Tải cả bộ truyện" trong bất kỳ truyện Online nào.</div>';
     } else {
       offBox.innerHTML = entries.map(([bUrl, st]) => {
         const meta = onlineSavedMap[bUrl];
@@ -3480,6 +4472,12 @@ button, input, textarea, select { font-family: inherit; }
   // ==================== EVENT BINDINGS ====================
   $('modeShelfBtn').onclick = () => switchShelfMode('shelf');
   $('modeOnlineBtn').onclick = () => switchShelfMode('online');
+  $('clearOnlineHistoryBtn').onclick = () => {
+    onlineHistory = [];
+    saveJSON(LS.ONLINE_HISTORY, onlineHistory);
+    renderOnlineHistory();
+    showToast('Đã xóa lịch sử đọc Online');
+  };
 
   $('onlineSearchBtn').onclick = () => {
     const q = $('onlineSearchInput').value.trim();
@@ -3504,16 +4502,22 @@ button, input, textarea, select { font-family: inherit; }
   $('sideNextTocBtn').onclick = () => { if (onlineBookState && onlineBookState.page < onlineBookState.totalPages) loadOnlineSidebarToc(onlineBookState.url, onlineBookState.page + 1); };
   $('readerSaveOnlineBtn').onclick = () => { if (onlineBookState) toggleSaveOnlineBook(onlineBookState); };
 
-  $('sideDl20Btn').onclick = () => { if (onlineBookState && onlineChapState) startBatchOfflineDownload(onlineBookState, onlineChapState.url, 20); };
-  $('sideDl50Btn').onclick = () => { if (onlineBookState && onlineChapState) startBatchOfflineDownload(onlineBookState, onlineChapState.url, 50); };
+  $('sideDlFullBtn').onclick = () => { if (onlineBookState) startFullBookDownload(onlineBookState); };
   $('sideCancelDlBtn').onclick = cancelBatchDownload;
+  $('globalCancelDlBtn').onclick = cancelBatchDownload;
   $('sideClearOfflineBtn').onclick = async () => {
     if (!onlineBookState) return;
     if (!confirm('Xóa toàn bộ chương đã tải offline của truyện này?')) return;
     await idbOfflineDeleteByBook(onlineBookState.url);
+    if (onlineSavedMap[onlineBookState.url]) {
+      onlineSavedMap[onlineBookState.url].fullDownloaded = false;
+      saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+    }
     await refreshOfflineStats();
     renderOnlineSidebarToc();
+    renderOnlineTabStrip();
     renderShelf();
+    syncOnlineCardsBadges();
     showToast('Đã xóa bộ nhớ offline của truyện này');
   };
 
@@ -3532,9 +4536,12 @@ button, input, textarea, select { font-family: inherit; }
   $('clearAllOfflineBtn').onclick = async () => {
     if (!confirm('Xóa toàn bộ chương Online đã tải offline trên máy này?')) return;
     await idbOfflineDeleteAll();
+    Object.values(onlineSavedMap).forEach(o => { o.fullDownloaded = false; });
+    saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
     onlineChapCache.clear();
     await renderManageModalContent();
     renderShelf();
+    syncOnlineCardsBadges();
     showToast('Đã dọn sạch toàn bộ bộ nhớ offline');
   };
   $('openStorageMgrBtn').onclick = () => { renderManageModalContent(); openModal('settingsModal'); };
@@ -3585,7 +4592,17 @@ button, input, textarea, select { font-family: inherit; }
   };
 
   $('exportProgBtn').onclick = () => {
-    downloadJSON({ settings, progressMap, onlineProgressMap, bookmarksMap, metaOverrides, pinned: Array.from(pinnedSet), onlineSavedMap }, 'tu-truyen-backup.json');
+    downloadJSON({
+      settings,
+      progressMap,
+      onlineProgressMap,
+      bookmarksMap,
+      onlineBookmarksMap,
+      onlineHistory,
+      metaOverrides,
+      pinned: Array.from(pinnedSet),
+      onlineSavedMap
+    }, 'tu-truyen-backup.json');
     showToast('Đã tải tệp sao lưu');
   };
   $('importProgBtn').onclick = () => $('backupInput').click();
@@ -3598,9 +4615,12 @@ button, input, textarea, select { font-family: inherit; }
       if (d.progressMap) { progressMap = d.progressMap; saveJSON(LS.PROGRESS, progressMap); }
       if (d.onlineProgressMap) { onlineProgressMap = d.onlineProgressMap; saveJSON(LS.ONLINE_PROGRESS, onlineProgressMap); }
       if (d.bookmarksMap) { bookmarksMap = d.bookmarksMap; saveJSON(LS.BOOKMARKS, bookmarksMap); }
+      if (d.onlineBookmarksMap) { onlineBookmarksMap = d.onlineBookmarksMap; saveJSON(LS.ONLINE_BOOKMARKS, onlineBookmarksMap); }
+      if (Array.isArray(d.onlineHistory)) { onlineHistory = d.onlineHistory.slice(0, 20); saveJSON(LS.ONLINE_HISTORY, onlineHistory); }
       if (d.metaOverrides) { metaOverrides = d.metaOverrides; saveJSON(LS.META_OVERRIDES, metaOverrides); }
       if (d.pinned) { pinnedSet = new Set(d.pinned); saveJSON(LS.PINNED, d.pinned); }
       if (d.onlineSavedMap) { onlineSavedMap = d.onlineSavedMap; saveJSON(LS.ONLINE_SAVED, onlineSavedMap); }
+      renderOnlineHistory();
       renderShelf();
       showToast('Đã khôi phục sao lưu thành công');
     } catch { showToast('Tệp sao lưu không hợp lệ'); }
@@ -3673,15 +4693,9 @@ button, input, textarea, select { font-family: inherit; }
   $('handRightBtn').onclick = () => { settings.hand = 'right'; applySettings(); };
   $('dimmerRange').oninput = (e) => { settings.dimmer = Number(e.target.value); applySettings(); };
   $('appTapUiBtn').onclick = () => {
-    settings.tapToToggleUi = !settings.tapToToggleUi;
+    settings.tapToFullscreen = !settings.tapToFullscreen;
     applySettings();
-    if (settings.tapToToggleUi) {
-      uiHiddenByTap = true;
-      $('readerView').classList.add('ui-hidden');
-      showToast('Đã bật — chạm vào giữa trang để ẩn/hiện thanh điều khiển');
-    } else {
-      showToast('Đã tắt chế độ ẩn thanh điều khiển');
-    }
+    showToast(settings.tapToFullscreen ? 'Đã bật — chạm giữa màn hình để bật/tắt Toàn màn hình' : 'Đã tắt chạm giữa màn hình để Toàn màn hình');
   };
   $('appCleanTextBtn').onclick = () => {
     settings.autoCleanText = !settings.autoCleanText;
@@ -3695,7 +4709,12 @@ button, input, textarea, select { font-family: inherit; }
   };
   $('appFsToggleBtn').onclick = () => { setFullscreen(!isFullscreen); closeAllModals(); };
   $('fsExitBtn').onclick = () => setFullscreen(false);
-  const toggleAutoNext = () => { settings.autoNext = !settings.autoNext; applySettings(); showToast(settings.autoNext ? 'Đã bật tự sang chương' : 'Đã tắt tự sang chương'); };
+  const toggleAutoNext = () => {
+    settings.autoNext = !settings.autoNext;
+    applySettings();
+    $('pullNextHint').classList.toggle('hidden', !settings.autoNext || !hasNextChapter());
+    showToast(settings.autoNext ? 'Đã bật tự sang chương' : 'Đã tắt tự sang chương');
+  };
   $('autoNextToggleBtn').onclick = toggleAutoNext;
   $('appAutoNextBtn').onclick = toggleAutoNext;
 
@@ -3779,6 +4798,9 @@ button, input, textarea, select { font-family: inherit; }
   }
 
   applySettings();
+  renderOnlineContinue();
+  renderOnlineHistory();
+  syncOnlineBrowseControls();
   syncBooks(false);
 })();
 </script>
