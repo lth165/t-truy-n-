@@ -2,6 +2,7 @@
 <html lang="vi" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0c0d10" id="metaThemeColor">
 <meta name="mobile-web-app-capable" content="yes">
@@ -867,7 +868,8 @@ button, input, textarea, select { font-family: inherit; }
 <body>
 
 <audio id="keepAliveAudio" loop playsinline preload="auto"></audio>
-<audio id="ttsOnlineAudio" playsinline preload="auto" referrerpolicy="no-referrer"></audio>
+<audio id="ttsOnlineAudio" playsinline preload="auto"></audio>
+<audio id="ttsOnlineAudioB" playsinline preload="auto"></audio>
 <div class="dimmer-overlay" id="dimmerOverlay"></div>
 <div class="overlay" id="overlay"></div>
 <div class="toast" id="toast"></div>
@@ -1137,7 +1139,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v8.3)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v8.4)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <div class="modal-row-between">
@@ -1355,7 +1357,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v8.3)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <h3><span>Quản lý Tủ Truyện (v8.4)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
   <div class="modal-section">
     <div class="modal-row-between">
       <h4>📥 Bộ nhớ Offline &amp; Tạm</h4>
@@ -1437,6 +1439,11 @@ button, input, textarea, select { font-family: inherit; }
 
   let settings = Object.assign({}, defaultSettings, loadJSON(LS.SETTINGS, defaultSettings));
   if (!settings.apiUrl) settings.apiUrl = DEFAULT_API_URL;
+  if (/android/i.test(navigator.userAgent || '') && !settings.v84BgInit) {
+    settings.v84BgInit = true;
+    if (settings.ttsEngine === 'browser') settings.ttsEngine = 'auto';
+    saveJSON(LS.SETTINGS, settings);
+  }
   let progressMap = loadJSON(LS.PROGRESS, {});
   let onlineProgressMap = loadJSON(LS.ONLINE_PROGRESS, {});
   let bookmarksMap = loadJSON(LS.BOOKMARKS, {});
@@ -2121,7 +2128,7 @@ button, input, textarea, select { font-family: inherit; }
 
     const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     const onlineCnt = Object.keys(onlineSavedMap).length;
-    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v8.3 · ${nowStr}`);
+    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v8.4 · ${nowStr}`);
     if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
   }
 
@@ -4009,12 +4016,28 @@ button, input, textarea, select { font-family: inherit; }
   const synth = window.speechSynthesis;
   const keepAliveAudio = $('keepAliveAudio');
   const ttsOnlineAudio = $('ttsOnlineAudio');
-  let ttsPreloadAudio = new Audio();
-  ttsPreloadAudio.referrerPolicy = 'no-referrer';
+  const ttsOnlineAudioB = $('ttsOnlineAudioB');
+  const ttsAudioPool = [ttsOnlineAudio, ttsOnlineAudioB];
+  let ttsActiveSlot = 0;
+  let ttsPreloadedSlot = -1;
+  let ttsPreloadedUrl = '';
+  let activeUtterance = null;
   let keepAliveBlobUrl = '';
   let ttsAudioUnlocked = false;
   let ttsOnlineLastProgressTs = 0;
   let ttsBrowserLastActivityTs = 0;
+
+  function pauseAllOnlineAudio() {
+    ttsAudioPool.forEach(a => {
+      try { a.onended = null; a.onerror = null; a.pause(); } catch {}
+    });
+    ttsPreloadedSlot = -1;
+    ttsPreloadedUrl = '';
+  }
+
+  function getActiveOnlineAudio() {
+    return ttsAudioPool[ttsActiveSlot] || ttsOnlineAudio;
+  }
 
   function ensureKeepAliveBlob() {
     if (keepAliveBlobUrl) return;
@@ -4057,15 +4080,39 @@ button, input, textarea, select { font-family: inherit; }
   }
   ensureKeepAliveBlob();
 
+  // Bind 'playing' events so MediaSession metadata is ALWAYS registered AFTER real audio starts
+  // (required by Chrome Android / Samsung Internet / MIUI Browser to show the persistent Media Notification)
+  [keepAliveAudio, ttsOnlineAudio, ttsOnlineAudioB].forEach(el => {
+    el.addEventListener('playing', () => {
+      if (ttsPlaying) updateMediaSession();
+    });
+  });
+
   function unlockTtsAudioElements() {
     ensureKeepAliveBlob();
     try {
       keepAliveAudio.muted = false;
       keepAliveAudio.volume = 1.0;
       const p1 = keepAliveAudio.play();
-      if (p1 && p1.catch) p1.catch(() => {});
+      if (p1 && p1.then) p1.then(() => { if (ttsPlaying) updateMediaSession(); }).catch(() => {});
     } catch {}
-    ttsAudioUnlocked = true;
+    if (!ttsAudioUnlocked) {
+      ttsAudioUnlocked = true;
+      // Prime secondary pool slot B with tiny muted play inside user gesture so Android allows background swap
+      try {
+        ttsOnlineAudioB.muted = true;
+        ttsOnlineAudioB.src = keepAliveBlobUrl;
+        const pb = ttsOnlineAudioB.play();
+        if (pb && pb.then) {
+          pb.then(() => {
+            if (ttsActiveSlot !== 1 || !ttsPlaying) { try { ttsOnlineAudioB.pause(); } catch {} }
+            ttsOnlineAudioB.muted = false;
+          }).catch(() => { ttsOnlineAudioB.muted = false; });
+        } else {
+          ttsOnlineAudioB.muted = false;
+        }
+      } catch { ttsOnlineAudioB.muted = false; }
+    }
   }
 
   function isVietnameseVoice(v) {
@@ -4092,9 +4139,14 @@ button, input, textarea, select { font-family: inherit; }
       settings.ttsVoiceURI = ttsVoices[0] ? ttsVoices[0].voiceURI : '';
     }
     if (!settings.ttsVoiceURI && ttsVoices.length) settings.ttsVoiceURI = ttsVoices[0].voiceURI;
-    if (!$('voiceModal').classList.contains('hidden')) renderVoiceModal();
   }
-  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+  if (synth) {
+    loadVoices();
+    synth.onvoiceschanged = () => {
+      loadVoices();
+      if (!$('voiceModal').classList.contains('hidden')) renderVoiceModal();
+    };
+  }
 
   function getSelectedVoice() {
     if (!ttsVoices.length) loadVoices();
@@ -4110,9 +4162,10 @@ button, input, textarea, select { font-family: inherit; }
     if (IS_ANDROID && settings.ttsBgFallback && navigator.onLine !== false) return 'online';
     return ttsVoices.length ? 'browser' : 'online';
   }
-  function buildOnlineTtsUrl(text, useAlt = false) {
+  function buildOnlineTtsUrl(text, mirrorIdx = 0) {
     const q = encodeURIComponent(text);
-    if (useAlt) return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&q=${q}`;
+    if (mirrorIdx === 1) return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&q=${q}`;
+    if (mirrorIdx === 2) return `https://translate.google.com.vn/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
     return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
   }
   function splitIntoChunks(text, maxLen = 155) {
@@ -4202,7 +4255,7 @@ button, input, textarea, select { font-family: inherit; }
       item.el.classList.add('tts-speaking');
       if (scrollInto && !document.hidden) item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    const tag = activeTtsEngine === 'online' ? '🌐' : '🎙';
+    const tag = activeTtsEngine === 'online' ? '🎧' : '🎙';
     $('ttsStatusLabel').textContent = `${tag} ${pIdx + 1}/${ttsParas.length}`;
     const tabName = isOnlineReader ? (onlineChapState ? onlineChapState.title : '') : (currentBook ? currentBook.chapters[currentChapIdx].tab : '');
     $('pocketParaInfo').textContent = `${tabName} · Đoạn ${pIdx + 1} / ${ttsParas.length}`;
@@ -4233,47 +4286,95 @@ button, input, textarea, select { font-family: inherit; }
       else { showToast('Đã đọc hết truyện'); stopTTS(false); }
     }
   }
-  function speakOnlineChunk(sessionId, useAlt = false) {
+  function speakOnlineChunk(sessionId, mirrorIdx = 0) {
     if (sessionId !== ttsSessionId || !ttsPlaying) return;
     if (ttsChunkIdx >= ttsChunks.length) { advanceAfterPara(); return; }
     const chunkText = ttsChunks[ttsChunkIdx];
-    ttsOnlineAudio.onended = null;
-    ttsOnlineAudio.onerror = null;
-    ttsOnlineAudio.muted = false;
-    ttsOnlineAudio.src = buildOnlineTtsUrl(chunkText, useAlt);
-    ttsOnlineAudio.playbackRate = settings.ttsRate;
-    ttsOnlineLastProgressTs = Date.now();
-    if (ttsChunkIdx + 1 < ttsChunks.length) {
-      try { ttsPreloadAudio.src = buildOnlineTtsUrl(ttsChunks[ttsChunkIdx + 1], useAlt); } catch {}
+    const targetUrl = buildOnlineTtsUrl(chunkText, mirrorIdx);
+
+    // Use already-preloaded double-buffer slot if ready (0ms gapless handoff in background!)
+    if (mirrorIdx === 0 && ttsPreloadedSlot >= 0 && ttsPreloadedUrl === targetUrl) {
+      ttsActiveSlot = ttsPreloadedSlot;
+      ttsPreloadedSlot = -1;
+      ttsPreloadedUrl = '';
+    } else {
+      const el = getActiveOnlineAudio();
+      el.onended = null;
+      el.onerror = null;
+      el.src = targetUrl;
     }
-    ttsOnlineAudio.onended = () => {
+
+    const curEl = getActiveOnlineAudio();
+    const otherSlot = 1 - ttsActiveSlot;
+    const otherEl = ttsAudioPool[otherSlot];
+
+    curEl.onended = null;
+    curEl.onerror = null;
+    curEl.muted = false;
+    curEl.volume = 1.0;
+    curEl.playbackRate = settings.ttsRate;
+    ttsOnlineLastProgressTs = Date.now();
+
+    // True double-buffering: preload NEXT chunk ONCE into the idle slot
+    if (ttsChunkIdx + 1 < ttsChunks.length) {
+      const nextUrl = buildOnlineTtsUrl(ttsChunks[ttsChunkIdx + 1], mirrorIdx);
+      try {
+        otherEl.onended = null;
+        otherEl.onerror = null;
+        otherEl.pause();
+        otherEl.src = nextUrl;
+        otherEl.load();
+        ttsPreloadedSlot = otherSlot;
+        ttsPreloadedUrl = nextUrl;
+      } catch {
+        ttsPreloadedSlot = -1;
+        ttsPreloadedUrl = '';
+      }
+    } else {
+      ttsPreloadedSlot = -1;
+      ttsPreloadedUrl = '';
+    }
+
+    curEl.onended = () => {
       if (sessionId === ttsSessionId && ttsPlaying) {
         ttsOnlineLastProgressTs = Date.now();
         ttsChunkIdx++;
-        speakOnlineChunk(sessionId, false);
+        speakOnlineChunk(sessionId, 0);
       }
     };
-    ttsOnlineAudio.onerror = () => {
+    curEl.onerror = () => {
       if (sessionId !== ttsSessionId || !ttsPlaying) return;
-      if (!useAlt) speakOnlineChunk(sessionId, true);
-      else if (ttsVoices.length) {
+      ttsPreloadedSlot = -1;
+      ttsPreloadedUrl = '';
+      if (mirrorIdx < 2) {
+        speakOnlineChunk(sessionId, mirrorIdx + 1);
+      } else if (ttsVoices.length) {
         activeTtsEngine = 'browser';
+        $('ttsStatusLabel').textContent = `🎙 ${ttsParaIdx + 1}/${ttsParas.length}`;
         speakBrowserChunk(sessionId);
       } else {
         showToast('Không phát được giọng Online — hãy kiểm tra mạng hoặc cài giọng Tiếng Việt trên máy');
         pauseTTS();
       }
     };
-    const p = ttsOnlineAudio.play();
-    if (p && p.catch) p.catch(() => {
-      if (sessionId === ttsSessionId && ttsPlaying && !useAlt) speakOnlineChunk(sessionId, true);
-    });
+
+    const p = curEl.play();
+    if (p && p.then) {
+      p.then(() => {
+        if (sessionId === ttsSessionId && ttsPlaying) updateMediaSession();
+      }).catch(() => {
+        if (sessionId === ttsSessionId && ttsPlaying && mirrorIdx < 2) {
+          speakOnlineChunk(sessionId, mirrorIdx + 1);
+        }
+      });
+    }
     updateMediaSession();
   }
   function speakBrowserChunk(sessionId) {
     if (!synth || sessionId !== ttsSessionId || !ttsPlaying) return;
     if (ttsChunkIdx >= ttsChunks.length) { advanceAfterPara(); return; }
     const utt = new SpeechSynthesisUtterance(ttsChunks[ttsChunkIdx]);
+    activeUtterance = utt; // Keep global reference to avoid Chrome GC bug
     const v = getSelectedVoice();
     if (v) { utt.voice = v; utt.lang = v.lang || 'vi-VN'; } else utt.lang = 'vi-VN';
     utt.rate = settings.ttsRate;
@@ -4282,9 +4383,11 @@ button, input, textarea, select { font-family: inherit; }
     utt.onboundary = () => { ttsBrowserLastActivityTs = Date.now(); };
     utt.onend = () => {
       ttsBrowserLastActivityTs = Date.now();
+      if (activeUtterance === utt) activeUtterance = null;
       if (sessionId === ttsSessionId && ttsPlaying) { ttsChunkIdx++; speakBrowserChunk(sessionId); }
     };
     utt.onerror = (ev) => {
+      if (activeUtterance === utt) activeUtterance = null;
       if (sessionId !== ttsSessionId || !ttsPlaying) return;
       if (ev.error === 'interrupted' || ev.error === 'canceled') return;
       ttsChunkIdx++;
@@ -4307,12 +4410,16 @@ button, input, textarea, select { font-family: inherit; }
     ttsSessionId++;
     const sid = ttsSessionId;
     try { if (synth) synth.cancel(); } catch {}
+    activeUtterance = null;
     if (activeTtsEngine !== 'online') {
-      try { ttsOnlineAudio.pause(); } catch {}
+      pauseAllOnlineAudio();
+    } else {
+      ttsPreloadedSlot = -1;
+      ttsPreloadedUrl = '';
     }
 
     ttsPlaying = true;
-    ttsChunks = splitIntoChunks(filteredText, activeTtsEngine === 'online' ? 155 : 210);
+    ttsChunks = splitIntoChunks(filteredText, activeTtsEngine === 'online' ? 148 : 210);
     ttsChunkIdx = Math.max(0, Math.min(startChunkIdx || 0, Math.max(0, ttsChunks.length - 1)));
 
     highlightPara(ttsParaIdx, true);
@@ -4344,20 +4451,22 @@ button, input, textarea, select { font-family: inherit; }
         if (!ttsPlaying || activeTtsEngine !== 'online') return;
         try {
           if (keepAliveAudio.paused) { keepAliveAudio.volume = 1.0; keepAliveAudio.play().catch(() => {}); }
-          if (ttsOnlineAudio.paused && !ttsOnlineAudio.ended && Date.now() - ttsOnlineLastProgressTs > 4500) {
-            ttsOnlineAudio.play().catch(() => {});
+          const curEl = getActiveOnlineAudio();
+          if (curEl.paused && !curEl.ended && Date.now() - ttsOnlineLastProgressTs > 4500) {
+            curEl.play().catch(() => {});
           }
         } catch {}
       }, 4500);
-      speakOnlineChunk(sid, false);
+      speakOnlineChunk(sid, 0);
     }
   }
   function pauseTTS() {
     ttsSessionId++;
     ttsPlaying = false;
+    activeUtterance = null;
     clearInterval(ttsWatchdog);
     try { if (synth) synth.cancel(); } catch {}
-    try { ttsOnlineAudio.pause(); } catch {}
+    pauseAllOnlineAudio();
     stopKeepAlive();
     updateTtsButtons();
   }
@@ -4404,15 +4513,22 @@ button, input, textarea, select { font-family: inherit; }
     const sample = 'Xin chào, đây là giọng đọc Tiếng Việt của Tủ Truyện Cá Nhân.';
     const eng = resolveTtsEngine();
     try { if (synth) synth.cancel(); } catch {}
-    try { ttsOnlineAudio.pause(); } catch {}
+    pauseAllOnlineAudio();
     if (eng === 'online') {
-      ttsOnlineAudio.onended = null;
-      ttsOnlineAudio.onerror = () => showToast('Không kết nối được giọng Online');
-      ttsOnlineAudio.src = buildOnlineTtsUrl(sample, false);
-      ttsOnlineAudio.playbackRate = settings.ttsRate;
-      ttsOnlineAudio.play().catch(() => {});
+      const a = ttsOnlineAudio;
+      a.onended = null;
+      a.onerror = () => {
+        a.onerror = () => showToast('Không kết nối được giọng Online');
+        a.src = buildOnlineTtsUrl(sample, 1);
+        a.playbackRate = settings.ttsRate;
+        a.play().catch(() => {});
+      };
+      a.src = buildOnlineTtsUrl(sample, 0);
+      a.playbackRate = settings.ttsRate;
+      a.play().catch(() => {});
     } else if (synth) {
       const utt = new SpeechSynthesisUtterance(sample);
+      activeUtterance = utt;
       const v = getSelectedVoice();
       if (v) { utt.voice = v; utt.lang = v.lang || 'vi-VN'; } else utt.lang = 'vi-VN';
       utt.rate = settings.ttsRate;
@@ -4921,7 +5037,9 @@ button, input, textarea, select { font-family: inherit; }
     settings.ttsRate = TTS_RATES[(i + 1) % TTS_RATES.length];
     applySettings();
     if (ttsPlaying) {
-      if (activeTtsEngine === 'online') ttsOnlineAudio.playbackRate = settings.ttsRate;
+      if (activeTtsEngine === 'online') {
+        ttsAudioPool.forEach(a => { try { a.playbackRate = settings.ttsRate; } catch {} });
+      }
       else speakFromPara(ttsParaIdx);
     }
   };
