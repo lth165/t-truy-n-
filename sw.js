@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tu-truyen-v8.2-shell';
+const CACHE_NAME = 'tu-truyen-v8.3-shell';
 const SHELL_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {

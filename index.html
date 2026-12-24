@@ -555,6 +555,10 @@ button, input, textarea, select { font-family: inherit; }
 .ctrl-btn:hover { background: var(--surface-hover); color: var(--text); }
 .ctrl-btn:active { transform: scale(0.95); }
 .ctrl-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ctrl-btn-scroll { padding: 8px 12px; font-size: 13.5px; font-weight: 600; min-height: 36px; background: var(--surface-2); color: var(--text); }
+.ctrl-btn-scroll.active { background: var(--accent-soft); color: var(--accent); }
+#autoScrollBar .mini-chip { min-height: 36px; padding: 7px 13px; font-size: 13.5px; }
+#autoScrollBar #asSlowerBtn, #autoScrollBar #asFasterBtn { min-width: 38px; padding: 7px 0; font-size: 16px; font-weight: 700; }
 .menu-btn { display: none; }
 .progress-badge {
   font-size: 12px; color: var(--text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -855,13 +859,14 @@ button, input, textarea, select { font-family: inherit; }
 }
 @media (max-width: 410px) {
   .ctrl-btn { padding: 6px 7px; font-size: 12.5px; }
+  .ctrl-btn-scroll { padding: 7px 11px; font-size: 13.5px; }
   .hide-xs { display: none; }
 }
 </style>
 </head>
 <body>
 
-<audio id="keepAliveAudio" loop playsinline preload="auto" src="data:audio/wav;base64,UklGRmQfAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAfAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="></audio>
+<audio id="keepAliveAudio" loop playsinline preload="auto"></audio>
 <audio id="ttsOnlineAudio" playsinline preload="auto" referrerpolicy="no-referrer"></audio>
 <div class="dimmer-overlay" id="dimmerOverlay"></div>
 <div class="overlay" id="overlay"></div>
@@ -1022,7 +1027,7 @@ button, input, textarea, select { font-family: inherit; }
       </div>
       <div class="controls">
         <button class="ctrl-btn hidden" id="readerSaveOnlineBtn" title="Lưu truyện Online này vào kệ của tôi">☆<span class="hide-xs"> Lưu</span></button>
-        <button class="ctrl-btn" id="autoScrollToggleBtn" title="Tự động cuộn trang">⇣<span class="hide-xs"> Cuộn</span></button>
+        <button class="ctrl-btn ctrl-btn-scroll" id="autoScrollToggleBtn" title="Tự động cuộn trang">⇣ Cuộn</button>
         <button class="ctrl-btn" id="autoNextToggleBtn" title="Bật/tắt tự động sang chương tiếp">↪<span class="hide-xs"> Tự sang</span></button>
         <button class="ctrl-btn" id="ttsToggleBtn" title="Nghe truyện (chạy nền & tắt màn hình)">🔊<span class="hide-xs"> Nghe</span></button>
         <button class="ctrl-btn" id="appearanceBtn" title="Phông chữ, Ban đêm & Hiển thị">Aa</button>
@@ -1132,7 +1137,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v8.2)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v8.3)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <div class="modal-row-between">
@@ -1350,7 +1355,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v8.2)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <h3><span>Quản lý Tủ Truyện (v8.3)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
   <div class="modal-section">
     <div class="modal-row-between">
       <h4>📥 Bộ nhớ Offline &amp; Tạm</h4>
@@ -2116,7 +2121,7 @@ button, input, textarea, select { font-family: inherit; }
 
     const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     const onlineCnt = Object.keys(onlineSavedMap).length;
-    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v8.2 · ${nowStr}`);
+    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v8.3 · ${nowStr}`);
     if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
   }
 
@@ -2994,6 +2999,7 @@ button, input, textarea, select { font-family: inherit; }
 
     $('shelfView').classList.add('hidden');
     $('readerView').classList.remove('hidden');
+    pushReaderHistory();
     $('tabStrip').classList.remove('hidden');
     $('onlineTocPager').classList.remove('hidden');
     $('tabBmBtn').classList.remove('hidden');
@@ -3325,6 +3331,50 @@ button, input, textarea, select { font-family: inherit; }
     }
   }
 
+  // ==================== HARDWARE BACK NAVIGATION (ANDROID / PWA) ====================
+  let readerHistoryPushed = false;
+  let ignoreNextPopState = false;
+
+  function pushReaderHistory() {
+    if (readerHistoryPushed) return;
+    try {
+      window.history.pushState({ ttView: 'reader' }, '');
+      readerHistoryPushed = true;
+    } catch {}
+  }
+
+  window.addEventListener('popstate', () => {
+    if (ignoreNextPopState) {
+      ignoreNextPopState = false;
+      return;
+    }
+    const inReader = !$('readerView').classList.contains('hidden');
+    if (!inReader) {
+      if (anyModalOpen()) {
+        closeAllModals();
+        try { window.history.pushState({ ttView: 'shelf' }, ''); } catch {}
+      }
+      return;
+    }
+    if (!$('pocketOverlay').classList.contains('hidden')) {
+      exitPocketMode();
+      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
+      return;
+    }
+    if (anyModalOpen() || $('sidebar').classList.contains('open')) {
+      closeAllModals();
+      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
+      return;
+    }
+    if (quickChapOpen) {
+      closeQuickChapBar();
+      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
+      return;
+    }
+    readerHistoryPushed = false;
+    closeReader(true);
+  });
+
   // ==================== LOCAL READER ENGINE ====================
   function openBook(bookId, chapIdx = 0, restoreScrollPct = 0) {
     const b = books.find(x => x.id === bookId);
@@ -3341,6 +3391,7 @@ button, input, textarea, select { font-family: inherit; }
 
     $('shelfView').classList.add('hidden');
     $('readerView').classList.remove('hidden');
+    pushReaderHistory();
     $('tabStrip').classList.remove('hidden');
     $('onlineTocPager').classList.add('hidden');
     $('sideOfflineBar').classList.add('hidden');
@@ -3353,7 +3404,7 @@ button, input, textarea, select { font-family: inherit; }
     loadChapter(currentChapIdx, restoreScrollPct);
   }
 
-  function closeReader() {
+  function closeReader(fromPopState = false) {
     clearTimeout(tapFsTimer);
     tapFsTimer = null;
     stopTTS(true);
@@ -3367,6 +3418,11 @@ button, input, textarea, select { font-family: inherit; }
     isOnlineReader = false;
     $('readerView').classList.add('hidden');
     $('shelfView').classList.remove('hidden');
+    if (!fromPopState && readerHistoryPushed) {
+      readerHistoryPushed = false;
+      ignoreNextPopState = true;
+      try { window.history.back(); } catch { ignoreNextPopState = false; }
+    }
     renderShelf();
     renderOnlineContinue();
     syncOnlineCardsBadges();
@@ -3963,65 +4019,53 @@ button, input, textarea, select { font-family: inherit; }
   function ensureKeepAliveBlob() {
     if (keepAliveBlobUrl) return;
     try {
-      const sampleRate = 8000;
-      const durationSec = 12; // >= 5s required by Android Chromium MediaSession Foreground Service
+      // Standard 16-bit signed PCM WAV at 16000 Hz, 15 seconds:
+      // Universally decoded on Samsung/Redmi/Chrome/Samsung Internet/Edge/Firefox/MIUI Browser.
+      // 20 Hz sub-sonic sine at amp 100/32767 (-53 dBFS RMS at vol 1.0):
+      // 100% inaudible on phone speakers/earbuds, yet well above Chromium's -72.25 dBFS threshold
+      // and >= 5s minimum duration so Android spawns the persistent Media Notification!
+      const sampleRate = 16000;
+      const durationSec = 15;
       const numSamples = sampleRate * durationSec;
-      const buf = new ArrayBuffer(44 + numSamples);
+      const dataSize = numSamples * 2;
+      const buf = new ArrayBuffer(44 + dataSize);
       const view = new DataView(buf);
       const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
       writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + numSamples, true);
+      view.setUint32(4, 36 + dataSize, true);
       writeStr(8, 'WAVE');
       writeStr(12, 'fmt ');
       view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // mono
       view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate, true);
-      view.setUint16(32, 1, true);
-      view.setUint16(34, 8, true);
+      view.setUint32(28, sampleRate * 2, true); // byteRate
+      view.setUint16(32, 2, true); // blockAlign
+      view.setUint16(34, 16, true); // 16-bit
       writeStr(36, 'data');
-      view.setUint32(40, numSamples, true);
-      // 20 Hz sub-sonic sine at amp 6/128 (~ -43dBFS at vol 0.15):
-      // completely inaudible on phone speakers/earbuds, yet above Chromium's -50dBFS audibility threshold
-      // so Android spawns the persistent Media Notification and keeps the tab alive when pressing Home!
+      view.setUint32(40, dataSize, true);
       for (let i = 0; i < numSamples; i++) {
-        view.setUint8(44 + i, 128 + Math.round(Math.sin((i / sampleRate) * Math.PI * 2 * 20) * 6));
+        const sample = Math.round(Math.sin((i / sampleRate) * Math.PI * 2 * 20) * 100);
+        view.setInt16(44 + i * 2, sample, true);
       }
       keepAliveBlobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
       keepAliveAudio.src = keepAliveBlobUrl;
       keepAliveAudio.loop = true;
+      keepAliveAudio.volume = 1.0;
+      keepAliveAudio.load();
     } catch {}
   }
+  ensureKeepAliveBlob();
 
   function unlockTtsAudioElements() {
     ensureKeepAliveBlob();
     try {
       keepAliveAudio.muted = false;
-      keepAliveAudio.volume = 0.15;
+      keepAliveAudio.volume = 1.0;
       const p1 = keepAliveAudio.play();
       if (p1 && p1.catch) p1.catch(() => {});
     } catch {}
-    if (!ttsAudioUnlocked) {
-      ttsAudioUnlocked = true;
-      if (resolveTtsEngine() !== 'online') {
-        try {
-          ttsOnlineAudio.muted = true;
-          ttsOnlineAudio.src = keepAliveBlobUrl || keepAliveAudio.src;
-          const p2 = ttsOnlineAudio.play();
-          if (p2 && p2.then) {
-            p2.then(() => {
-              if (activeTtsEngine !== 'online' || !ttsPlaying) {
-                try { ttsOnlineAudio.pause(); } catch {}
-              }
-              ttsOnlineAudio.muted = false;
-            }).catch(() => { ttsOnlineAudio.muted = false; });
-          } else {
-            ttsOnlineAudio.muted = false;
-          }
-        } catch { ttsOnlineAudio.muted = false; }
-      }
-    }
+    ttsAudioUnlocked = true;
   }
 
   function isVietnameseVoice(v) {
@@ -4061,6 +4105,9 @@ button, input, textarea, select { font-family: inherit; }
     if (forceOnline) return 'online';
     if (settings.ttsEngine === 'online') return 'online';
     if (settings.ttsEngine === 'browser') return ttsVoices.length ? 'browser' : 'online';
+    // On Android (Samsung/Redmi across Chrome, Samsung Internet, MIUI, Edge, Firefox),
+    // HTML5 <audio> reliably supports background & lockscreen playback when pressing Home.
+    if (IS_ANDROID && settings.ttsBgFallback && navigator.onLine !== false) return 'online';
     return ttsVoices.length ? 'browser' : 'online';
   }
   function buildOnlineTtsUrl(text, useAlt = false) {
@@ -4106,7 +4153,7 @@ button, input, textarea, select { font-family: inherit; }
     ensureKeepAliveBlob();
     try {
       keepAliveAudio.muted = false;
-      keepAliveAudio.volume = 0.15;
+      keepAliveAudio.volume = 1.0;
       if (keepAliveAudio.paused) {
         const p = keepAliveAudio.play();
         if (p && p.catch) p.catch(() => {});
@@ -4138,10 +4185,12 @@ button, input, textarea, select { font-family: inherit; }
       navigator.mediaSession.setActionHandler('seekbackward', () => speakFromPara(Math.max(0, ttsParaIdx - 1)));
       navigator.mediaSession.setActionHandler('seekforward', () => speakFromPara(Math.min(ttsParas.length - 1, ttsParaIdx + 1)));
       if (navigator.mediaSession.setPositionState && ttsParas.length > 0) {
+        const totalDur = Math.max(60, ttsParas.length * 15);
+        const curPos = Math.min(totalDur - 1, Math.max(0, ttsParaIdx * 15));
         navigator.mediaSession.setPositionState({
-          duration: Math.max(1, ttsParas.length),
+          duration: totalDur,
           playbackRate: 1,
-          position: Math.min(ttsParaIdx, Math.max(0, ttsParas.length - 1))
+          position: curPos
         });
       }
     } catch {}
@@ -4277,7 +4326,7 @@ button, input, textarea, select { font-family: inherit; }
       ttsWatchdog = setInterval(() => {
         if (!ttsPlaying || !synth || activeTtsEngine !== 'browser') return;
         try {
-          if (keepAliveAudio.paused) { keepAliveAudio.volume = 0.15; keepAliveAudio.play().catch(() => {}); }
+          if (keepAliveAudio.paused) { keepAliveAudio.volume = 1.0; keepAliveAudio.play().catch(() => {}); }
           if (synth.paused) {
             synth.resume();
           } else if (!synth.speaking) {
@@ -4294,7 +4343,7 @@ button, input, textarea, select { font-family: inherit; }
       ttsWatchdog = setInterval(() => {
         if (!ttsPlaying || activeTtsEngine !== 'online') return;
         try {
-          if (keepAliveAudio.paused) { keepAliveAudio.volume = 0.15; keepAliveAudio.play().catch(() => {}); }
+          if (keepAliveAudio.paused) { keepAliveAudio.volume = 1.0; keepAliveAudio.play().catch(() => {}); }
           if (ttsOnlineAudio.paused && !ttsOnlineAudio.ended && Date.now() - ttsOnlineLastProgressTs > 4500) {
             ttsOnlineAudio.play().catch(() => {});
           }
@@ -4780,7 +4829,7 @@ button, input, textarea, select { font-family: inherit; }
     $(id).onclick = closeAllModals;
   });
 
-  $('backShelfBtn').onclick = closeReader;
+  $('backShelfBtn').onclick = () => closeReader(false);
   $('menuBtn').onclick = openSidebar;
   $('prevBtn').onclick = () => goPrevChapter(ttsPlaying);
   $('nextBtn').onclick = () => goNextChapter(ttsPlaying);
