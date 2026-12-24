@@ -1276,6 +1276,13 @@ button, input, textarea, select { font-family: inherit; }
       </div>
       <button class="btn btn-sm" id="ttsFilterToggleBtn">Đang bật</button>
     </div>
+    <div class="modal-row-between">
+      <div>
+        <h4>📱 Chạy nền khi thoát ra màn hình chính (Android)</h4>
+        <p style="font-size:11.5px;">Tự giữ luồng âm thanh nền &amp; chuyển sang giọng Audio Online khi bạn bấm Home (vì Android tự ngắt giọng máy ở nền).</p>
+      </div>
+      <button class="btn btn-sm" id="ttsBgFallbackBtn">Đang bật</button>
+    </div>
   </div>
   <div class="modal-section">
     <h4>Giọng Tiếng Việt trên máy / trình duyệt</h4>
@@ -1415,6 +1422,7 @@ button, input, textarea, select { font-family: inherit; }
     tapToFullscreen: true,
     autoCleanText: true,
     ttsFilterNoise: true,
+    ttsBgFallback: true,
     ttsRate: 1.0,
     ttsEngine: 'auto',
     ttsVoiceURI: '',
@@ -2155,6 +2163,9 @@ button, input, textarea, select { font-family: inherit; }
 
     $('ttsFilterToggleBtn').textContent = settings.ttsFilterNoise ? 'Đang bật' : 'Đang tắt';
     $('ttsFilterToggleBtn').classList.toggle('btn-primary', settings.ttsFilterNoise);
+
+    $('ttsBgFallbackBtn').textContent = settings.ttsBgFallback ? 'Đang bật' : 'Đang tắt';
+    $('ttsBgFallbackBtn').classList.toggle('btn-primary', settings.ttsBgFallback);
 
     $('nightComfortPresetBtn').classList.toggle('btn-primary', settings.theme === 'nightwarm' && settings.dimmer >= 15);
 
@@ -3278,31 +3289,33 @@ button, input, textarea, select { font-family: inherit; }
       const jumpParaIdx = opts && opts.jumpParaIdx != null ? opts.jumpParaIdx : null;
       const savedPos = (continueTTS || jumpParaIdx != null) ? null : getSavedChapterPos(onlineBookState.url, chapKey, true);
       const sc = $('readerScroll');
+      if (continueTTS) {
+        sc.scrollTop = 0;
+        ttsParaIdx = 0;
+        speakFromPara(0);
+      }
       requestAnimationFrame(() => {
-        if (jumpParaIdx != null && ttsParas[jumpParaIdx] && ttsParas[jumpParaIdx].el) {
-          const targetEl = ttsParas[jumpParaIdx].el;
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          targetEl.classList.add('bm-flash');
-          setTimeout(() => targetEl.classList.remove('bm-flash'), 2300);
-        } else if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
-          ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
-        } else if (savedPos && savedPos.scrollPct > 0) {
-          const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
-          sc.scrollTop = Math.round(maxS * (savedPos.scrollPct / 100));
-        } else {
-          sc.scrollTop = 0;
-        }
-        updateScrollStats();
-        if (continueTTS) {
-          ttsParaIdx = 0;
-          speakFromPara(0);
-        } else {
+        if (!continueTTS) {
+          if (jumpParaIdx != null && ttsParas[jumpParaIdx] && ttsParas[jumpParaIdx].el) {
+            const targetEl = ttsParas[jumpParaIdx].el;
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetEl.classList.add('bm-flash');
+            setTimeout(() => targetEl.classList.remove('bm-flash'), 2300);
+          } else if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
+            ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
+          } else if (savedPos && savedPos.scrollPct > 0) {
+            const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
+            sc.scrollTop = Math.round(maxS * (savedPos.scrollPct / 100));
+          } else {
+            sc.scrollTop = 0;
+          }
           const targetTts = jumpParaIdx != null
             ? Math.min(jumpParaIdx, Math.max(0, ttsParas.length - 1))
             : (savedPos ? Math.min(savedPos.ttsParaIdx || savedPos.paraIdx || 0, Math.max(0, ttsParas.length - 1)) : 0);
           ttsParaIdx = targetTts;
           if (ttsOpen) $('ttsStatusLabel').textContent = `Đoạn ${ttsParaIdx + 1}/${ttsParas.length}`;
         }
+        updateScrollStats();
       });
     } catch (err) {
       $('chapterTitle').textContent = 'Không tải được chương';
@@ -3473,23 +3486,25 @@ button, input, textarea, select { font-family: inherit; }
     if (quickChapOpen) syncQuickChapBar();
 
     const sc = $('readerScroll');
+    if (continueTTS) {
+      sc.scrollTop = 0;
+      ttsParaIdx = 0;
+      speakFromPara(0);
+    }
     requestAnimationFrame(() => {
-      if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
-        ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
-      } else {
-        const targetPct = scrollPct || (savedPos ? savedPos.scrollPct : 0) || 0;
-        const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
-        sc.scrollTop = Math.round(maxS * (targetPct / 100));
-      }
-      updateScrollStats();
-      if (continueTTS) {
-        ttsParaIdx = 0;
-        speakFromPara(0);
-      } else {
+      if (!continueTTS) {
+        if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
+          ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        } else {
+          const targetPct = scrollPct || (savedPos ? savedPos.scrollPct : 0) || 0;
+          const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
+          sc.scrollTop = Math.round(maxS * (targetPct / 100));
+        }
         const tIdx = savedPos ? (savedPos.ttsParaIdx || savedPos.paraIdx || 0) : 0;
         ttsParaIdx = Math.min(tIdx, Math.max(0, ttsParas.length - 1));
         if (ttsOpen) $('ttsStatusLabel').textContent = `Đoạn ${ttsParaIdx + 1}/${ttsParas.length}`;
       }
+      updateScrollStats();
     });
   }
 
@@ -3933,12 +3948,76 @@ button, input, textarea, select { font-family: inherit; }
     });
   }
 
-  // ==================== DUAL-ENGINE VIETNAMESE TTS + NOISE FILTER ====================
+  // ==================== DUAL-ENGINE VIETNAMESE TTS + ANDROID BG AUDIO ====================
+  const IS_ANDROID = /android/i.test(navigator.userAgent || '');
   const synth = window.speechSynthesis;
   const keepAliveAudio = $('keepAliveAudio');
   const ttsOnlineAudio = $('ttsOnlineAudio');
   let ttsPreloadAudio = new Audio();
   ttsPreloadAudio.referrerPolicy = 'no-referrer';
+  let keepAliveBlobUrl = '';
+  let ttsAudioUnlocked = false;
+  let ttsOnlineLastProgressTs = 0;
+
+  function ensureKeepAliveBlob() {
+    if (keepAliveBlobUrl) return;
+    try {
+      const sampleRate = 8000;
+      const numSamples = sampleRate; // 1 second seamless loop
+      const buf = new ArrayBuffer(44 + numSamples);
+      const view = new DataView(buf);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate, true);
+      view.setUint16(32, 1, true);
+      view.setUint16(34, 8, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples, true);
+      // Sub-audible 1-LSB oscillation (~ -68dB at vol 0.05): silent to ears, active to Android Media Foreground Service
+      for (let i = 0; i < numSamples; i++) {
+        view.setUint8(44 + i, 128 + Math.round(Math.sin((i / sampleRate) * Math.PI * 2 * 24) * 1));
+      }
+      keepAliveBlobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      keepAliveAudio.src = keepAliveBlobUrl;
+      keepAliveAudio.loop = true;
+    } catch {}
+  }
+
+  function unlockTtsAudioElements() {
+    ensureKeepAliveBlob();
+    try {
+      keepAliveAudio.volume = 0.05;
+      const p1 = keepAliveAudio.play();
+      if (p1 && p1.catch) p1.catch(() => {});
+    } catch {}
+    if (!ttsAudioUnlocked) {
+      ttsAudioUnlocked = true;
+      if (resolveTtsEngine() !== 'online') {
+        try {
+          ttsOnlineAudio.muted = true;
+          ttsOnlineAudio.src = keepAliveBlobUrl || keepAliveAudio.src;
+          const p2 = ttsOnlineAudio.play();
+          if (p2 && p2.then) {
+            p2.then(() => {
+              if (activeTtsEngine !== 'online' || !ttsPlaying) {
+                try { ttsOnlineAudio.pause(); } catch {}
+              }
+              ttsOnlineAudio.muted = false;
+            }).catch(() => { ttsOnlineAudio.muted = false; });
+          } else {
+            ttsOnlineAudio.muted = false;
+          }
+        } catch { ttsOnlineAudio.muted = false; }
+      }
+    }
+  }
 
   function isVietnameseVoice(v) {
     if (!v) return false;
@@ -3972,9 +4051,13 @@ button, input, textarea, select { font-family: inherit; }
     if (!ttsVoices.length) loadVoices();
     return ttsVoices.find(v => v.voiceURI === settings.ttsVoiceURI) || ttsVoices[0] || null;
   }
-  function resolveTtsEngine() {
+  function resolveTtsEngine(forceOnline = false) {
     loadVoices();
+    if (forceOnline) return 'online';
     if (settings.ttsEngine === 'online') return 'online';
+    if (IS_ANDROID && document.hidden && settings.ttsBgFallback && navigator.onLine !== false) {
+      return 'online';
+    }
     if (settings.ttsEngine === 'browser') return ttsVoices.length ? 'browser' : 'online';
     return ttsVoices.length ? 'browser' : 'online';
   }
@@ -4018,9 +4101,14 @@ button, input, textarea, select { font-family: inherit; }
     try { if (wakeLockSentinel) { wakeLockSentinel.release(); wakeLockSentinel = null; } } catch {}
   }
   function startKeepAlive() {
-    if (activeTtsEngine === 'browser') {
-      try { keepAliveAudio.volume = 0.01; const p = keepAliveAudio.play(); if (p && p.catch) p.catch(() => {}); } catch {}
-    } else { try { keepAliveAudio.pause(); } catch {} }
+    ensureKeepAliveBlob();
+    try {
+      keepAliveAudio.volume = 0.05;
+      if (keepAliveAudio.paused) {
+        const p = keepAliveAudio.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    } catch {}
     updateMediaSession();
   }
   function stopKeepAlive() {
@@ -4039,13 +4127,20 @@ button, input, textarea, select { font-family: inherit; }
         artwork: [{ src: ICON_DATA_URL, sizes: '192x192', type: 'image/png' }]
       });
       navigator.mediaSession.playbackState = ttsPlaying ? 'playing' : 'paused';
-      navigator.mediaSession.setActionHandler('play', () => { if (!ttsPlaying) speakFromPara(ttsParaIdx); });
+      navigator.mediaSession.setActionHandler('play', () => { if (!ttsPlaying) { unlockTtsAudioElements(); speakFromPara(ttsParaIdx); } });
       navigator.mediaSession.setActionHandler('pause', () => pauseTTS());
       navigator.mediaSession.setActionHandler('stop', () => stopTTS(false));
       navigator.mediaSession.setActionHandler('previoustrack', () => { if (ttsParaIdx > 0) speakFromPara(ttsParaIdx - 1); else goPrevChapter(true); });
       navigator.mediaSession.setActionHandler('nexttrack', () => { if (ttsParaIdx < ttsParas.length - 1) speakFromPara(ttsParaIdx + 1); else goNextChapter(true); });
       navigator.mediaSession.setActionHandler('seekbackward', () => speakFromPara(Math.max(0, ttsParaIdx - 1)));
       navigator.mediaSession.setActionHandler('seekforward', () => speakFromPara(Math.min(ttsParas.length - 1, ttsParaIdx + 1)));
+      if (navigator.mediaSession.setPositionState && ttsParas.length > 0) {
+        navigator.mediaSession.setPositionState({
+          duration: Math.max(1, ttsParas.length),
+          playbackRate: 1,
+          position: Math.min(ttsParaIdx, Math.max(0, ttsParas.length - 1))
+        });
+      }
     } catch {}
   }
   function highlightPara(pIdx, scrollInto = true) {
@@ -4092,19 +4187,35 @@ button, input, textarea, select { font-family: inherit; }
     const chunkText = ttsChunks[ttsChunkIdx];
     ttsOnlineAudio.onended = null;
     ttsOnlineAudio.onerror = null;
+    ttsOnlineAudio.muted = false;
     ttsOnlineAudio.src = buildOnlineTtsUrl(chunkText, useAlt);
     ttsOnlineAudio.playbackRate = settings.ttsRate;
+    ttsOnlineLastProgressTs = Date.now();
     if (ttsChunkIdx + 1 < ttsChunks.length) {
       try { ttsPreloadAudio.src = buildOnlineTtsUrl(ttsChunks[ttsChunkIdx + 1], useAlt); } catch {}
     }
-    ttsOnlineAudio.onended = () => { if (sessionId === ttsSessionId && ttsPlaying) { ttsChunkIdx++; speakOnlineChunk(sessionId, false); } };
+    ttsOnlineAudio.onended = () => {
+      if (sessionId === ttsSessionId && ttsPlaying) {
+        ttsOnlineLastProgressTs = Date.now();
+        ttsChunkIdx++;
+        speakOnlineChunk(sessionId, false);
+      }
+    };
     ttsOnlineAudio.onerror = () => {
       if (sessionId !== ttsSessionId || !ttsPlaying) return;
       if (!useAlt) speakOnlineChunk(sessionId, true);
-      else { showToast('Trình duyệt chặn giọng Online — hãy mở bằng Microsoft Edge hoặc cài giọng Tiếng Việt trên Windows'); pauseTTS(); }
+      else if (ttsVoices.length && !document.hidden) {
+        activeTtsEngine = 'browser';
+        speakBrowserChunk(sessionId);
+      } else {
+        showToast('Không phát được giọng Online — kiểm tra mạng hoặc bật màn hình đen 🌙 để dùng giọng máy');
+        pauseTTS();
+      }
     };
     const p = ttsOnlineAudio.play();
-    if (p && p.catch) p.catch(() => { if (sessionId === ttsSessionId && ttsPlaying && !useAlt) speakOnlineChunk(sessionId, true); });
+    if (p && p.catch) p.catch(() => {
+      if (sessionId === ttsSessionId && ttsPlaying && !useAlt) speakOnlineChunk(sessionId, true);
+    });
     updateMediaSession();
   }
   function speakBrowserChunk(sessionId) {
@@ -4123,7 +4234,7 @@ button, input, textarea, select { font-family: inherit; }
     };
     try { synth.speak(utt); } catch {}
   }
-  function speakFromPara(pIdx) {
+  function speakFromPara(pIdx, startChunkIdx = 0, forceOnline = false) {
     if (!ttsParas.length) return;
     ttsParaIdx = Math.max(0, Math.min(pIdx, ttsParas.length - 1));
     let filteredText = '';
@@ -4134,15 +4245,17 @@ button, input, textarea, select { font-family: inherit; }
     }
     if (ttsParaIdx >= ttsParas.length) { advanceAfterPara(); return; }
 
-    activeTtsEngine = resolveTtsEngine();
+    activeTtsEngine = resolveTtsEngine(forceOnline);
     ttsSessionId++;
     const sid = ttsSessionId;
     try { if (synth) synth.cancel(); } catch {}
-    try { ttsOnlineAudio.pause(); } catch {}
+    if (activeTtsEngine !== 'online') {
+      try { ttsOnlineAudio.pause(); } catch {}
+    }
 
     ttsPlaying = true;
     ttsChunks = splitIntoChunks(filteredText, activeTtsEngine === 'online' ? 155 : 210);
-    ttsChunkIdx = 0;
+    ttsChunkIdx = Math.max(0, Math.min(startChunkIdx || 0, Math.max(0, ttsChunks.length - 1)));
 
     highlightPara(ttsParaIdx, true);
     updateTtsButtons();
@@ -4154,9 +4267,18 @@ button, input, textarea, select { font-family: inherit; }
       ttsWatchdog = setInterval(() => {
         if (!ttsPlaying || !synth || activeTtsEngine !== 'browser') return;
         try { if (synth.paused) synth.resume(); else if (!synth.speaking) speakBrowserChunk(ttsSessionId); } catch {}
-      }, 7000);
+      }, 6000);
       setTimeout(() => speakBrowserChunk(sid), 40);
     } else {
+      ttsWatchdog = setInterval(() => {
+        if (!ttsPlaying || activeTtsEngine !== 'online') return;
+        try {
+          if (keepAliveAudio.paused) { keepAliveAudio.volume = 0.05; keepAliveAudio.play().catch(() => {}); }
+          if (ttsOnlineAudio.paused && !ttsOnlineAudio.ended && Date.now() - ttsOnlineLastProgressTs > 4500) {
+            ttsOnlineAudio.play().catch(() => {});
+          }
+        } catch {}
+      }, 5000);
       speakOnlineChunk(sid, false);
     }
   }
@@ -4228,8 +4350,17 @@ button, input, textarea, select { font-family: inherit; }
     }
   }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && ttsPlaying) {
+    if (!ttsPlaying) return;
+    if (document.hidden) {
+      startKeepAlive();
+      if (IS_ANDROID && settings.ttsBgFallback && activeTtsEngine === 'browser' && navigator.onLine !== false) {
+        // Android Chrome pauses speechSynthesis in background; seamlessly hand off to HTML5 <audio>
+        speakFromPara(ttsParaIdx, ttsChunkIdx, true);
+      }
+    } else {
       if (!$('pocketOverlay').classList.contains('hidden')) acquireWakeLock();
+      const curItem = ttsParas[ttsParaIdx];
+      if (curItem && curItem.el) curItem.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (activeTtsEngine === 'browser') { try { if (synth && synth.paused) synth.resume(); } catch {} }
     }
   });
@@ -4292,7 +4423,7 @@ button, input, textarea, select { font-family: inherit; }
     $('pocketBookTitle').textContent = t;
     $('pocketOverlay').classList.remove('hidden');
     acquireWakeLock();
-    if (!ttsPlaying && ttsOpen) speakFromPara(ttsParaIdx);
+    if (!ttsPlaying && ttsOpen) { unlockTtsAudioElements(); speakFromPara(ttsParaIdx); }
   }
   function exitPocketMode() { $('pocketOverlay').classList.add('hidden'); releaseWakeLock(); }
   (() => {
@@ -4684,6 +4815,11 @@ button, input, textarea, select { font-family: inherit; }
     applySettings();
     showToast(settings.ttsFilterNoise ? '🧹 Đã bật lọc chú thích/nguồn khi nghe' : 'Đã tắt bộ lọc khi nghe');
   };
+  $('ttsBgFallbackBtn').onclick = () => {
+    settings.ttsBgFallback = !settings.ttsBgFallback;
+    applySettings();
+    showToast(settings.ttsBgFallback ? '📱 Đã bật tự chạy nền âm thanh trên Android' : 'Đã tắt tự chuyển giọng nền trên Android');
+  };
   $('appFsToggleBtn').onclick = () => { setFullscreen(!isFullscreen); closeAllModals(); };
   $('fsExitBtn').onclick = () => setFullscreen(false);
   const toggleAutoNext = () => {
@@ -4702,7 +4838,10 @@ button, input, textarea, select { font-family: inherit; }
     else { $('ttsStatusLabel').textContent = `Đoạn ${ttsParaIdx + 1}/${Math.max(1, ttsParas.length)}`; updateTtsButtons(); }
   };
   $('ttsCloseBtn').onclick = () => stopTTS(true);
-  const toggleTtsPlay = () => { if (ttsPlaying) pauseTTS(); else speakFromPara(ttsParaIdx); };
+  const toggleTtsPlay = () => {
+    if (ttsPlaying) pauseTTS();
+    else { unlockTtsAudioElements(); speakFromPara(ttsParaIdx); }
+  };
   $('ttsPlayPauseBtn').onclick = toggleTtsPlay;
   $('fsTtsPlayBtn').onclick = toggleTtsPlay;
   $('ttsPrevParaBtn').onclick = () => { if (ttsParaIdx > 0) speakFromPara(ttsParaIdx - 1); else goPrevChapter(true); };
