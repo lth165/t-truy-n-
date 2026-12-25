@@ -600,8 +600,7 @@ button, input, textarea, select { font-family: inherit; }
 .reader-view.flip-hidden .scrubber-wrap,
 .reader-view.flip-hidden .floating-dock,
 .reader-view.flip-hidden .fs-thumb-dock,
-.reader-view.flip-hidden .bm-hint,
-.reader-view.flip-hidden .pull-next-hint { display: none !important; }
+.reader-view.flip-hidden .bm-hint { display: none !important; }
 .reader-view.flip-hidden .reader-scroll { padding: 10px 14px 36px; }
 .reader-view.flip-hidden .chapter-title { margin-bottom: 10px; padding-bottom: 10px; font-size: 20px; }
 .reader-view.flip-hidden .chapter-eyebrow { margin-bottom: 4px; }
@@ -1151,7 +1150,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v9)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v9.1)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <div class="modal-row-between">
@@ -1376,7 +1375,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v9)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <h3><span>Quản lý Tủ Truyện (v9.1)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
   <div class="modal-section">
     <div class="modal-row-between">
       <div>
@@ -2158,7 +2157,7 @@ button, input, textarea, select { font-family: inherit; }
 
     const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     const onlineCnt = Object.keys(onlineSavedMap).length;
-    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9 · ${nowStr}`);
+    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.1 · ${nowStr}`);
     if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
   }
 
@@ -3798,8 +3797,8 @@ button, input, textarea, select { font-family: inherit; }
     const sc = $('readerScroll');
     const hint = $('pullNextHint');
     const hintText = $('pullNextHintText');
-    const DEADZONE = 16;
-    const THRESHOLD = 88;
+    const DEADZONE = 14;
+    const getThreshold = () => (sc.clientHeight < 480 ? 54 : 80);
     let armed = false;
     let ready = false;
     let startY = 0;
@@ -3817,7 +3816,7 @@ button, input, textarea, select { font-family: inherit; }
       resetPull();
       if (e.touches.length !== 1 || !settings.autoNext || !hasNextChapter()) return;
       if (anyModalOpen() || $('sidebar').classList.contains('open')) return;
-      const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4;
+      const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 14;
       if (atBottom) {
         armed = true;
         startY = e.touches[0].clientY;
@@ -3836,7 +3835,7 @@ button, input, textarea, select { font-family: inherit; }
         return;
       }
       const eff = dy - DEADZONE;
-      const pct = Math.min(100, Math.round((eff / (THRESHOLD - DEADZONE)) * 100));
+      const pct = Math.min(100, Math.round((eff / (getThreshold() - DEADZONE)) * 100));
       ready = pct >= 100;
       hint.classList.add('pulling');
       hint.classList.toggle('ready', ready);
