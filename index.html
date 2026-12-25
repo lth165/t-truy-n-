@@ -625,7 +625,16 @@ button, input, textarea, select { font-family: inherit; }
 .fs-thumb-btn.subtle { opacity: 0.58; }
 .fs-thumb-btn.subtle:hover { opacity: 1; }
 
-.reader-scroll { flex: 1; overflow-y: auto; padding: 28px 22px 128px; -webkit-overflow-scrolling: touch; }
+.reader-scroll { flex: 1; overflow-y: auto; padding: 28px 22px 128px; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; touch-action: pan-y; }
+.swipe-chap-pill {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.92);
+  background: var(--glass-strong); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong); color: var(--accent);
+  padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+  pointer-events: none; z-index: 9995; opacity: 0; white-space: nowrap;
+  box-shadow: var(--shadow-md); transition: opacity 0.14s var(--ease), transform 0.14s var(--ease);
+}
+.swipe-chap-pill.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .reader-article { max-width: var(--article-width); margin: 0 auto; transition: max-width 0.2s var(--ease); }
 .chapter-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 1.1px; color: var(--accent); margin-bottom: 8px; font-weight: 600; opacity: 0.88; }
 .chapter-title { font-family: var(--font-reading); font-size: 25px; line-height: 1.35; font-weight: 700; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); letter-spacing: -0.2px; }
@@ -884,6 +893,7 @@ button, input, textarea, select { font-family: inherit; }
 <div class="dimmer-overlay" id="dimmerOverlay"></div>
 <div class="overlay" id="overlay"></div>
 <div class="toast" id="toast"></div>
+<div class="swipe-chap-pill" id="swipeChapPill"></div>
 <div class="global-dl-bar hidden" id="globalDlBar">
   <div class="modal-row-between">
     <span id="globalDlText" style="font-size:12px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Đang tải trọn bộ...</span>
@@ -1150,7 +1160,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v9.1)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v9.2)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <div class="modal-row-between">
@@ -1375,7 +1385,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v9.1)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <h3><span>Quản lý Tủ Truyện (v9.2)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
   <div class="modal-section">
     <div class="modal-row-between">
       <div>
@@ -1508,6 +1518,7 @@ button, input, textarea, select { font-family: inherit; }
   let editColorVal = '#c9a87c';
   let isFullscreen = false;
   let flipHidden = false;
+  let lastGestureTs = 0;
   let tapFsTimer = null;
   let uiHiddenByTap = false;
   let quickChapOpen = false;
@@ -2157,7 +2168,7 @@ button, input, textarea, select { font-family: inherit; }
 
     const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     const onlineCnt = Object.keys(onlineSavedMap).length;
-    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.1 · ${nowStr}`);
+    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.2 · ${nowStr}`);
     if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
   }
 
@@ -2205,8 +2216,8 @@ button, input, textarea, select { font-family: inherit; }
     const hintEl = $('readerHintText');
     if (hintEl) {
       hintEl.textContent = flipOn
-        ? 'Chế độ Flip: Chạm màn hình ẩn/hiện toàn bộ nút · Chạm đúp: lưu trích dẫn ★'
-        : 'Chạm giữa trang: Toàn màn hình · Chạm đúp: lưu trích dẫn ★';
+        ? 'Flip: Chạm ẩn/hiện nút · Vuốt ngang: đổi chương · Chạm đúp: lưu ★'
+        : 'Chạm giữa: Toàn màn hình · Vuốt ngang: đổi chương · Chạm đúp: lưu ★';
     }
 
     $('appTapUiBtn').textContent = settings.tapToFullscreen ? 'Đang bật' : 'Đang tắt';
@@ -3307,7 +3318,7 @@ button, input, textarea, select { font-family: inherit; }
 
       $('prevBtn').disabled = !data.prevUrl;
       $('nextBtn').disabled = !data.nextUrl;
-      $('pullNextHint').classList.toggle('hidden', !settings.autoNext || !data.nextUrl);
+      $('pullNextHint').classList.toggle('hidden', !data.nextUrl);
 
       const now = Date.now();
       const opRec = onlineProgressMap[onlineBookState.url] || { perChap: {} };
@@ -3594,7 +3605,7 @@ button, input, textarea, select { font-family: inherit; }
 
     $('prevBtn').disabled = currentChapIdx <= 0;
     $('nextBtn').disabled = currentChapIdx >= currentBook.chapters.length - 1;
-    $('pullNextHint').classList.toggle('hidden', !settings.autoNext || currentChapIdx >= currentBook.chapters.length - 1);
+    $('pullNextHint').classList.toggle('hidden', currentChapIdx >= currentBook.chapters.length - 1);
 
     renderToc();
     renderTabStrip();
@@ -3743,6 +3754,7 @@ button, input, textarea, select { font-family: inherit; }
   $('readerScroll').addEventListener('scroll', updateScrollStats, { passive: true });
 
   $('readerScroll').addEventListener('click', (e) => {
+    if (Date.now() - lastGestureTs < 380) return;
     if (!settings.flipMode && !settings.tapToFullscreen) return;
     if (anyModalOpen() || $('sidebar').classList.contains('open')) return;
     if (e.target.closest('button, a, nav, input, .pull-next-hint')) return;
@@ -3792,71 +3804,190 @@ button, input, textarea, select { font-family: inherit; }
     wrap.addEventListener('pointercancel', end);
   })();
 
-  // ==================== PULL-TO-NEXT CHAPTER GESTURE ====================
+  // ==================== PULL-TO-NEXT & HORIZONTAL SWIPE CHAPTER GESTURE ====================
   (() => {
     const sc = $('readerScroll');
     const hint = $('pullNextHint');
     const hintText = $('pullNextHintText');
-    const DEADZONE = 14;
-    const getThreshold = () => (sc.clientHeight < 480 ? 54 : 80);
-    let armed = false;
-    let ready = false;
-    let startY = 0;
+    const swipePill = $('swipeChapPill');
+
+    const DEADZONE = 12;
+    const getPullThreshold = () => (sc.clientHeight < 480 ? 48 : 74);
+    const getSwipeThreshold = () => (window.innerWidth < 460 ? 52 : 68);
+
+    let pullArmed = false;
+    let pullReady = false;
+    let pullStartY = 0;
+
+    let swipeActive = false;
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipeStartTs = 0;
+    let swipeDir = 0; // 1 = next (right->left), -1 = prev (left->right)
+
+    function hasPrevChapter() {
+      if (isOnlineReader) return !!(onlineChapState && onlineChapState.prevUrl);
+      return !!(currentBook && currentChapIdx > 0);
+    }
+
+    function isAtBottom() {
+      return sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 20;
+    }
 
     function resetPull() {
-      armed = false;
-      ready = false;
+      pullArmed = false;
+      pullReady = false;
       hint.classList.remove('pulling', 'ready');
       hint.style.setProperty('--pull-pct', '0%');
       hint.style.transform = '';
-      if (hintText) hintText.textContent = '↑ Kéo lên thêm một nhịp để sang chương tiếp';
+      if (hintText) hintText.textContent = '↑ Kéo lên thêm một nhịp (hoặc chạm) để sang chương tiếp';
     }
+
+    function hideSwipePill() {
+      if (swipePill) swipePill.classList.remove('show');
+    }
+
+    function resetSwipe() {
+      swipeActive = false;
+      swipeDir = 0;
+      hideSwipePill();
+    }
+
+    hint.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (hasNextChapter()) goNextChapter(ttsPlaying);
+    });
 
     sc.addEventListener('touchstart', (e) => {
       resetPull();
-      if (e.touches.length !== 1 || !settings.autoNext || !hasNextChapter()) return;
+      resetSwipe();
+      if (e.touches.length !== 1) return;
       if (anyModalOpen() || $('sidebar').classList.contains('open')) return;
-      const atBottom = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 14;
-      if (atBottom) {
-        armed = true;
-        startY = e.touches[0].clientY;
+      if (e.target.closest('input, textarea, select')) return;
+
+      const t = e.touches[0];
+      const w = window.innerWidth || 360;
+
+      // Avoid conflict with Android edge-back gesture (20px from screen edge)
+      if (t.clientX >= 20 && t.clientX <= w - 20) {
+        swipeActive = true;
+        swipeStartX = t.clientX;
+        swipeStartY = t.clientY;
+        swipeStartTs = Date.now();
+        swipeDir = 0;
+      }
+
+      if (hasNextChapter() && isAtBottom()) {
+        pullArmed = true;
+        pullStartY = t.clientY;
       }
     }, { passive: true });
 
     sc.addEventListener('touchmove', (e) => {
-      if (!armed || e.touches.length !== 1) return;
-      const dy = startY - e.touches[0].clientY;
-      if (dy <= DEADZONE) {
-        ready = false;
-        hint.classList.remove('pulling', 'ready');
-        hint.style.setProperty('--pull-pct', '0%');
-        hint.style.transform = '';
-        if (hintText) hintText.textContent = '↑ Kéo lên thêm một nhịp để sang chương tiếp';
-        return;
+      if (e.touches.length !== 1) { resetPull(); resetSwipe(); return; }
+      const t = e.touches[0];
+
+      // 1. Horizontal swipe (right -> left: next chapter; left -> right: prev chapter)
+      if (swipeActive) {
+        const dx = swipeStartX - t.clientX;
+        const dy = t.clientY - swipeStartY;
+        const absX = Math.abs(dx);
+        const absY = Math.abs(dy);
+
+        if (absY > 42 && absY > absX * 0.9) {
+          resetSwipe();
+        } else if (absX > 24 && absX > absY * 1.45) {
+          const thresh = getSwipeThreshold();
+          if (dx > 0) {
+            if (hasNextChapter()) {
+              swipeDir = absX >= thresh ? 1 : 0;
+              if (swipePill) {
+                swipePill.textContent = swipeDir === 1 ? '✓ Thả tay: Chương tiếp →' : '← Vuốt tiếp: Chương tiếp';
+                swipePill.classList.add('show');
+              }
+            } else {
+              swipeDir = 0;
+              if (swipePill) {
+                swipePill.textContent = 'Đã đến chương cuối';
+                swipePill.classList.add('show');
+              }
+            }
+          } else {
+            if (hasPrevChapter()) {
+              swipeDir = absX >= thresh ? -1 : 0;
+              if (swipePill) {
+                swipePill.textContent = swipeDir === -1 ? '✓ Thả tay: ← Chương trước' : 'Vuốt tiếp: Chương trước →';
+                swipePill.classList.add('show');
+              }
+            } else {
+              swipeDir = 0;
+              if (swipePill) {
+                swipePill.textContent = 'Đang ở chương đầu';
+                swipePill.classList.add('show');
+              }
+            }
+          }
+        } else {
+          swipeDir = 0;
+          hideSwipePill();
+        }
       }
-      const eff = dy - DEADZONE;
-      const pct = Math.min(100, Math.round((eff / (getThreshold() - DEADZONE)) * 100));
-      ready = pct >= 100;
-      hint.classList.add('pulling');
-      hint.classList.toggle('ready', ready);
-      hint.style.setProperty('--pull-pct', pct + '%');
-      hint.style.transform = `translateY(${-Math.min(10, eff * 0.12)}px)`;
-      if (hintText) {
-        hintText.textContent = ready
-          ? '✓ Thả tay để sang chương tiếp'
-          : '↑ Tiếp tục kéo lên để sang chương tiếp...';
+
+      // 2. Pull-to-next at bottom (also arm dynamically when hitting bottom mid-scroll)
+      if (!pullArmed && hasNextChapter() && isAtBottom()) {
+        pullArmed = true;
+        pullStartY = t.clientY;
+      }
+      if (pullArmed && !swipeDir) {
+        const dy = pullStartY - t.clientY;
+        if (dy <= DEADZONE) {
+          pullReady = false;
+          hint.classList.remove('pulling', 'ready');
+          hint.style.setProperty('--pull-pct', '0%');
+          hint.style.transform = '';
+          if (hintText) hintText.textContent = '↑ Kéo lên thêm một nhịp (hoặc chạm) để sang chương tiếp';
+          return;
+        }
+        const eff = dy - DEADZONE;
+        const pct = Math.min(100, Math.round((eff / (getPullThreshold() - DEADZONE)) * 100));
+        pullReady = pct >= 100;
+        hint.classList.add('pulling');
+        hint.classList.toggle('ready', pullReady);
+        hint.style.setProperty('--pull-pct', pct + '%');
+        hint.style.transform = `translateY(${-Math.min(10, eff * 0.12)}px)`;
+        if (hintText) {
+          hintText.textContent = pullReady
+            ? '✓ Thả tay để sang chương tiếp'
+            : '↑ Tiếp tục kéo lên để sang chương tiếp...';
+        }
       }
     }, { passive: true });
 
     sc.addEventListener('touchend', () => {
-      const trigger = armed && ready;
+      const sel = window.getSelection && window.getSelection().toString();
+      const hasSel = sel && sel.trim().length > 0;
+      const elapsed = Date.now() - swipeStartTs;
+      const doSwipe = !hasSel && swipeActive && swipeDir !== 0 && elapsed < 1200;
+      const dir = swipeDir;
+      const doPull = !hasSel && !doSwipe && pullArmed && pullReady;
+
+      resetSwipe();
       resetPull();
-      if (trigger && settings.autoNext && hasNextChapter()) {
+
+      if (doSwipe) {
+        lastGestureTs = Date.now();
+        if (dir === 1 && hasNextChapter()) goNextChapter(ttsPlaying);
+        else if (dir === -1 && hasPrevChapter()) goPrevChapter(ttsPlaying);
+      } else if (doPull && hasNextChapter()) {
+        lastGestureTs = Date.now();
         goNextChapter(ttsPlaying);
       }
     }, { passive: true });
 
-    sc.addEventListener('touchcancel', resetPull, { passive: true });
+    sc.addEventListener('touchcancel', () => {
+      resetPull();
+      resetSwipe();
+    }, { passive: true });
   })();
 
   function toggleBookmark(chapIdx, paraIdx, text, el) {
@@ -5085,7 +5216,7 @@ button, input, textarea, select { font-family: inherit; }
   const toggleAutoNext = () => {
     settings.autoNext = !settings.autoNext;
     applySettings();
-    $('pullNextHint').classList.toggle('hidden', !settings.autoNext || !hasNextChapter());
+    $('pullNextHint').classList.toggle('hidden', !hasNextChapter());
     showToast(settings.autoNext ? 'Đã bật tự sang chương' : 'Đã tắt tự sang chương');
   };
   $('autoNextToggleBtn').onclick = toggleAutoNext;
