@@ -593,6 +593,18 @@ button, input, textarea, select { font-family: inherit; }
 .reader-view.is-fullscreen .reader-scroll,
 .reader-view.ui-hidden .reader-scroll { padding-top: 28px; padding-bottom: 94px; }
 .reader-view.is-fullscreen.tts-active .floating-dock { display: none !important; }
+.reader-view.flip-hidden .sidebar,
+.reader-view.flip-hidden .reader-topbar,
+.reader-view.flip-hidden .tab-strip,
+.reader-view.flip-hidden .reader-footer,
+.reader-view.flip-hidden .scrubber-wrap,
+.reader-view.flip-hidden .floating-dock,
+.reader-view.flip-hidden .fs-thumb-dock,
+.reader-view.flip-hidden .bm-hint,
+.reader-view.flip-hidden .pull-next-hint { display: none !important; }
+.reader-view.flip-hidden .reader-scroll { padding: 10px 14px 36px; }
+.reader-view.flip-hidden .chapter-title { margin-bottom: 10px; padding-bottom: 10px; font-size: 20px; }
+.reader-view.flip-hidden .chapter-eyebrow { margin-bottom: 4px; }
 
 .fs-thumb-dock {
   position: fixed; bottom: 26px; z-index: 33;
@@ -1139,7 +1151,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v8.4)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v9)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <div class="modal-row-between">
@@ -1208,6 +1220,13 @@ button, input, textarea, select { font-family: inherit; }
   </div>
 
   <div class="modal-section">
+    <div class="modal-row-between">
+      <div>
+        <h4>Flip</h4>
+        <p style="font-size:11.5px;">Chạm màn hình đọc để ẩn sạch toàn bộ nút (kể cả Nghe, Cuộn và Toàn màn hình), chỉ giữ chữ.</p>
+      </div>
+      <button class="btn btn-sm" id="appFlipModeBtn">Đang tắt</button>
+    </div>
     <div class="modal-row-between">
       <div>
         <h4>Chạm giữa màn hình để Toàn màn hình</h4>
@@ -1357,7 +1376,16 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v8.4)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <h3><span>Quản lý Tủ Truyện (v9)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <div class="modal-section">
+    <div class="modal-row-between">
+      <div>
+        <h4>Flip</h4>
+        <p style="font-size:11.5px;">Chạm màn hình đọc để ẩn sạch toàn bộ nút (kể cả Nghe, Cuộn và Toàn màn hình) — dùng được trên mọi máy.</p>
+      </div>
+      <button class="btn btn-sm" id="setFlipModeBtn">Đang tắt</button>
+    </div>
+  </div>
   <div class="modal-section">
     <div class="modal-row-between">
       <h4>📥 Bộ nhớ Offline &amp; Tạm</h4>
@@ -1426,6 +1454,7 @@ button, input, textarea, select { font-family: inherit; }
     dimmer: 0,
     hand: 'right',
     autoNext: true,
+    flipMode: false,
     tapToFullscreen: true,
     autoCleanText: true,
     ttsFilterNoise: true,
@@ -1479,6 +1508,7 @@ button, input, textarea, select { font-family: inherit; }
   let editStatusVal = 'Hoàn thành';
   let editColorVal = '#c9a87c';
   let isFullscreen = false;
+  let flipHidden = false;
   let tapFsTimer = null;
   let uiHiddenByTap = false;
   let quickChapOpen = false;
@@ -2128,7 +2158,7 @@ button, input, textarea, select { font-family: inherit; }
 
     const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     const onlineCnt = Object.keys(onlineSavedMap).length;
-    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v8.4 · ${nowStr}`);
+    setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9 · ${nowStr}`);
     if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
   }
 
@@ -2164,6 +2194,21 @@ button, input, textarea, select { font-family: inherit; }
     $('autoNextToggleBtn').classList.toggle('active', settings.autoNext);
     $('appAutoNextBtn').textContent = settings.autoNext ? 'Đang bật' : 'Đang tắt';
     $('appAutoNextBtn').classList.toggle('btn-primary', settings.autoNext);
+
+    const flipOn = !!settings.flipMode;
+    ['appFlipModeBtn', 'setFlipModeBtn'].forEach(id => {
+      const btn = $(id);
+      if (!btn) return;
+      btn.textContent = flipOn ? 'Đang bật' : 'Đang tắt';
+      btn.classList.toggle('btn-primary', flipOn);
+    });
+    if (!flipOn && flipHidden) setFlipHidden(false);
+    const hintEl = $('readerHintText');
+    if (hintEl) {
+      hintEl.textContent = flipOn
+        ? 'Chế độ Flip: Chạm màn hình ẩn/hiện toàn bộ nút · Chạm đúp: lưu trích dẫn ★'
+        : 'Chạm giữa trang: Toàn màn hình · Chạm đúp: lưu trích dẫn ★';
+    }
 
     $('appTapUiBtn').textContent = settings.tapToFullscreen ? 'Đang bật' : 'Đang tắt';
     $('appTapUiBtn').classList.toggle('btn-primary', settings.tapToFullscreen);
@@ -3013,6 +3058,7 @@ button, input, textarea, select { font-family: inherit; }
     $('tabSearchBtn').classList.remove('hidden');
     uiHiddenByTap = false;
     $('readerView').classList.remove('ui-hidden');
+    setFlipHidden(false);
     switchSideTab('toc');
     updateReaderOnlineSaveBtn();
     updateSidebarOfflineBar();
@@ -3249,7 +3295,7 @@ button, input, textarea, select { font-family: inherit; }
             return;
           }
           lastTap = now;
-          if (ttsOpen) {
+          if (ttsOpen && !settings.flipMode) {
             clearTimeout(tapFsTimer);
             tapFsTimer = null;
             e.stopPropagation();
@@ -3378,6 +3424,11 @@ button, input, textarea, select { font-family: inherit; }
       try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
       return;
     }
+    if (flipHidden) {
+      setFlipHidden(false);
+      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
+      return;
+    }
     readerHistoryPushed = false;
     closeReader(true);
   });
@@ -3406,6 +3457,7 @@ button, input, textarea, select { font-family: inherit; }
     $('tabSearchBtn').classList.remove('hidden');
     uiHiddenByTap = false;
     $('readerView').classList.remove('ui-hidden');
+    setFlipHidden(false);
     updateReaderOnlineSaveBtn();
     renderReaderHeaderAndLists();
     loadChapter(currentChapIdx, restoreScrollPct);
@@ -3419,6 +3471,7 @@ button, input, textarea, select { font-family: inherit; }
     cancelCountdown();
     closeQuickChapBar();
     setFullscreen(false);
+    setFlipHidden(false);
     exitPocketMode();
     uiHiddenByTap = false;
     $('readerView').classList.remove('ui-hidden');
@@ -3529,7 +3582,7 @@ button, input, textarea, select { font-family: inherit; }
           return;
         }
         lastTap = now;
-        if (ttsOpen) {
+        if (ttsOpen && !settings.flipMode) {
           clearTimeout(tapFsTimer);
           tapFsTimer = null;
           e.stopPropagation();
@@ -3691,11 +3744,19 @@ button, input, textarea, select { font-family: inherit; }
   $('readerScroll').addEventListener('scroll', updateScrollStats, { passive: true });
 
   $('readerScroll').addEventListener('click', (e) => {
-    if (!settings.tapToFullscreen) return;
+    if (!settings.flipMode && !settings.tapToFullscreen) return;
     if (anyModalOpen() || $('sidebar').classList.contains('open')) return;
     if (e.target.closest('button, a, nav, input, .pull-next-hint')) return;
     const sel = window.getSelection && window.getSelection().toString();
     if (sel && sel.trim().length > 0) return;
+    if (settings.flipMode) {
+      clearTimeout(tapFsTimer);
+      tapFsTimer = setTimeout(() => {
+        tapFsTimer = null;
+        setFlipHidden(!flipHidden);
+      }, 290);
+      return;
+    }
     const rect = $('readerScroll').getBoundingClientRect();
     const relY = (e.clientY - rect.top) / Math.max(1, rect.height);
     if (relY < 0.12 || relY > 0.88) return;
@@ -4671,6 +4732,10 @@ button, input, textarea, select { font-family: inherit; }
     $('appFsToggleBtn').classList.toggle('btn-primary', isFullscreen);
     syncFsDock();
   }
+  function setFlipHidden(on) {
+    flipHidden = !!(settings.flipMode && on);
+    $('readerView').classList.toggle('flip-hidden', flipHidden);
+  }
 
   const MODAL_IDS = ['onlineDetailModal', 'appearanceModal', 'sleepModal', 'voiceModal', 'editBookModal', 'settingsModal'];
   function openSidebar() { $('sidebar').classList.add('open'); $('overlay').classList.add('show'); }
@@ -4986,6 +5051,16 @@ button, input, textarea, select { font-family: inherit; }
   $('handLeftBtn').onclick = () => { settings.hand = 'left'; applySettings(); };
   $('handRightBtn').onclick = () => { settings.hand = 'right'; applySettings(); };
   $('dimmerRange').oninput = (e) => { settings.dimmer = Number(e.target.value); applySettings(); };
+  const toggleFlipMode = () => {
+    settings.flipMode = !settings.flipMode;
+    if (!settings.flipMode) setFlipHidden(false);
+    applySettings();
+    showToast(settings.flipMode
+      ? 'Đã bật Flip — chạm màn hình đọc để ẩn/hiện toàn bộ nút'
+      : 'Đã tắt chế độ Flip');
+  };
+  $('appFlipModeBtn').onclick = toggleFlipMode;
+  $('setFlipModeBtn').onclick = toggleFlipMode;
   $('appTapUiBtn').onclick = () => {
     settings.tapToFullscreen = !settings.tapToFullscreen;
     applySettings();
@@ -5080,6 +5155,7 @@ button, input, textarea, select { font-family: inherit; }
       if (!$('pocketOverlay').classList.contains('hidden')) exitPocketMode();
       else if (anyModalOpen()) closeAllModals();
       else if (quickChapOpen) closeQuickChapBar();
+      else if (flipHidden) setFlipHidden(false);
       else if (isFullscreen) setFullscreen(false);
     } else if (e.key === 'ArrowLeft') {
       goPrevChapter(ttsPlaying);
