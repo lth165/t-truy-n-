@@ -1160,7 +1160,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v9.4)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v9.5)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -1385,7 +1385,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v9.4)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v9.5)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -1542,7 +1542,9 @@ button, input, textarea, select { font-family: inherit; }
 
  let asOpen = false;
  let asRunning = false;
+ let asPausedByUser = false;
  let asRaf = null;
+ let asResumeTimer = null;
  let asLastTs = 0;
  let countdownTimer = null;
 
@@ -2193,7 +2195,7 @@ button, input, textarea, select { font-family: inherit; }
 
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const onlineCnt = Object.keys(onlineSavedMap).length;
- setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.4 · ${nowStr}`);
+ setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.5 · ${nowStr}`);
  if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
  }
 
@@ -3067,7 +3069,7 @@ button, input, textarea, select { font-family: inherit; }
 
  function openOnlineReader(bookMeta, chapUrl) {
  stopTTS(false);
- stopAutoScroll();
+ closeAutoScroll();
  closeQuickChapBar();
  isOnlineReader = true;
  currentBook = null;
@@ -3292,6 +3294,7 @@ button, input, textarea, select { font-family: inherit; }
  async function loadOnlineChapter(chapUrl, continueTTS = false, opts = {}) {
  if (!chapUrl) return;
  clearTimeout(updateScrollStats._t);
+ stopAutoScroll(false);
  cancelCountdown();
  prefetchedForChap = '';
  if (opts && opts.forceTop) forceScrollReaderToTop();
@@ -3410,8 +3413,9 @@ button, input, textarea, select { font-family: inherit; }
  if (forceTop) {
  forceScrollReaderToTop();
  saveExactPosition(0, 0, 0);
- setTimeout(() => { sc.scrollTop = 0; }, 60);
- } else if (jumpParaIdx != null && ttsParas[jumpParaIdx] && ttsParas[jumpParaIdx].el) {
+ setTimeout(() => { sc.scrollTop = 0; scheduleAutoScrollResume(20); }, 60);
+ } else {
+ if (jumpParaIdx != null && ttsParas[jumpParaIdx] && ttsParas[jumpParaIdx].el) {
  const targetEl = ttsParas[jumpParaIdx].el;
  targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
  targetEl.classList.add('bm-flash');
@@ -3423,6 +3427,8 @@ button, input, textarea, select { font-family: inherit; }
  sc.scrollTop = Math.round(maxS * (savedPos.scrollPct / 100));
  } else {
  sc.scrollTop = 0;
+ }
+ scheduleAutoScrollResume(80);
  }
  const targetTts = forceTop
  ? 0
@@ -3496,7 +3502,7 @@ button, input, textarea, select { font-family: inherit; }
  const b = books.find(x => x.id === bookId);
  if (!b || !b.chapters.length) return;
  stopTTS(false);
- stopAutoScroll();
+ closeAutoScroll();
  closeQuickChapBar();
  isOnlineReader = false;
  onlineBookState = null;
@@ -3525,7 +3531,7 @@ button, input, textarea, select { font-family: inherit; }
  clearTimeout(tapFsTimer);
  tapFsTimer = null;
  stopTTS(true);
- stopAutoScroll();
+ closeAutoScroll();
  cancelCountdown();
  closeQuickChapBar();
  setFullscreen(false);
@@ -3595,6 +3601,7 @@ button, input, textarea, select { font-family: inherit; }
  function loadChapter(idx, scrollPct = 0, continueTTS = false, opts = {}) {
  if (!currentBook) return;
  clearTimeout(updateScrollStats._t);
+ stopAutoScroll(false);
  cancelCountdown();
  const forceTop = !!(opts && opts.forceTop);
  if (forceTop) forceScrollReaderToTop();
@@ -3675,13 +3682,16 @@ button, input, textarea, select { font-family: inherit; }
  if (forceTop) {
  forceScrollReaderToTop();
  saveExactPosition(0, 0, 0);
- setTimeout(() => { sc.scrollTop = 0; }, 60);
- } else if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
+ setTimeout(() => { sc.scrollTop = 0; scheduleAutoScrollResume(20); }, 60);
+ } else {
+ if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
  ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
  } else {
  const targetPct = scrollPct || (savedPos ? savedPos.scrollPct : 0) || 0;
  const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
  sc.scrollTop = Math.round(maxS * (targetPct / 100));
+ }
+ scheduleAutoScrollResume(80);
  }
  const tIdx = forceTop ? 0 : (savedPos ? (savedPos.ttsParaIdx || savedPos.paraIdx || 0) : 0);
  ttsParaIdx = Math.min(tIdx, Math.max(0, ttsParas.length - 1));
@@ -4840,7 +4850,7 @@ button, input, textarea, select { font-family: inherit; }
  $('asSleepBtn').textContent = '⏱ ' + str;
  $('pocketTimerInfo').textContent = '⏱ ' + str;
  if (rem <= 0) {
- clearSleepTimer(); stopTTS(false); stopAutoScroll(); exitPocketMode();
+ clearSleepTimer(); stopTTS(false); stopAutoScroll(true); exitPocketMode();
  showToast('⏱ Hết giờ hẹn — đã tự dừng');
  }
  };
@@ -4869,17 +4879,21 @@ button, input, textarea, select { font-family: inherit; }
  })();
 
  function startAutoScroll() {
+ clearTimeout(asResumeTimer);
+ asResumeTimer = null;
+ cancelAnimationFrame(asRaf);
+ asPausedByUser = false;
  asRunning = true;
  $('asPlayPauseBtn').textContent = '⏸ Dừng';
  asLastTs = performance.now();
  const step = (ts) => {
  if (!asRunning) return;
- const dt = (ts - asLastTs) / 1000;
+ const dt = Math.min(0.1, Math.max(0, (ts - asLastTs) / 1000));
  asLastTs = ts;
  const sc = $('readerScroll');
  sc.scrollTop += (14 + settings.asSpeed * 10) * dt;
  if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) {
- stopAutoScroll();
+ stopAutoScroll(false);
  if (settings.autoNext && hasNextChapter()) startNextCountdown();
  return;
  }
@@ -4887,7 +4901,35 @@ button, input, textarea, select { font-family: inherit; }
  };
  asRaf = requestAnimationFrame(step);
  }
- function stopAutoScroll() { asRunning = false; cancelAnimationFrame(asRaf); $('asPlayPauseBtn').textContent = '▶ Cuộn'; }
+ function stopAutoScroll(byUser = false) {
+ clearTimeout(asResumeTimer);
+ asResumeTimer = null;
+ asRunning = false;
+ cancelAnimationFrame(asRaf);
+ if (byUser) asPausedByUser = true;
+ $('asPlayPauseBtn').textContent = '▶ Cuộn';
+ }
+ function closeAutoScroll() {
+ asOpen = false;
+ asPausedByUser = false;
+ $('autoScrollBar').classList.add('hidden');
+ $('autoScrollToggleBtn').classList.remove('active');
+ stopAutoScroll(false);
+ }
+ function scheduleAutoScrollResume(delayMs = 80) {
+ clearTimeout(asResumeTimer);
+ asResumeTimer = null;
+ if (!asOpen || asPausedByUser || ttsPlaying) return;
+ asResumeTimer = setTimeout(() => {
+ asResumeTimer = null;
+ if (!asOpen || asPausedByUser || ttsPlaying) return;
+ if ($('readerView').classList.contains('hidden')) return;
+ const sc = $('readerScroll');
+ if (sc && sc.scrollHeight > sc.clientHeight + 4) {
+ startAutoScroll();
+ }
+ }, delayMs);
+ }
  function startNextCountdown() {
  cancelCountdown();
  let sec = 3;
@@ -4898,7 +4940,6 @@ button, input, textarea, select { font-family: inherit; }
  if (sec <= 0) {
  cancelCountdown();
  goNextChapter(false);
- if (asOpen) startAutoScroll();
  } else $('countdownText').textContent = `Sang chương tiếp sau ${sec}s...`;
  }, 1000);
  }
@@ -5322,15 +5363,20 @@ button, input, textarea, select { font-family: inherit; }
  $('ttsFsBtn').onclick = () => setFullscreen(!isFullscreen);
 
  $('autoScrollToggleBtn').onclick = () => {
- asOpen = !asOpen;
- $('autoScrollBar').classList.toggle('hidden', !asOpen);
- $('autoScrollToggleBtn').classList.toggle('active', asOpen);
- if (asOpen) startAutoScroll(); else stopAutoScroll();
+ if (asOpen) {
+ closeAutoScroll();
+ } else {
+ asOpen = true;
+ asPausedByUser = false;
+ $('autoScrollBar').classList.remove('hidden');
+ $('autoScrollToggleBtn').classList.add('active');
+ startAutoScroll();
+ }
  };
- $('asPlayPauseBtn').onclick = () => { if (asRunning) stopAutoScroll(); else startAutoScroll(); };
+ $('asPlayPauseBtn').onclick = () => { if (asRunning) stopAutoScroll(true); else startAutoScroll(); };
  $('asSlowerBtn').onclick = () => { settings.asSpeed = Math.max(1, settings.asSpeed - 1); applySettings(); };
  $('asFasterBtn').onclick = () => { settings.asSpeed = Math.min(10, settings.asSpeed + 1); applySettings(); };
- $('asCloseBtn').onclick = () => { asOpen = false; $('autoScrollBar').classList.add('hidden'); $('autoScrollToggleBtn').classList.remove('active'); stopAutoScroll(); };
+ $('asCloseBtn').onclick = closeAutoScroll;
  $('countdownNowBtn').onclick = () => { cancelCountdown(); goNextChapter(false); };
  $('countdownCancelBtn').onclick = cancelCountdown;
 
