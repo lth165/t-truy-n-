@@ -1160,7 +1160,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v9.3)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v9.4)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -1385,7 +1385,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v9.3)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v9.4)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -1617,16 +1617,41 @@ button, input, textarea, select { font-family: inherit; }
  /(?:truyenfull|truyenyy|tangthuvien|wikidich|metruyenchu|sstruyen|dtruyen)\.(?:com|vn|net|io|live|vision)/i
  ];
 
+ function sanitizeTtsPunctuation(s) {
+ // Remove double/single quotes & CJK/guillemet quotes so TTS never reads "ngoặc kép"
+ s = s.replace(/["“”„‟«»〝〞＂「」『』‹›]/g, '');
+ s = s.replace(/[‘’‚‛]/g, '');
+ // Strip straight single quotes used as quotes (keep English contractions like don't)
+ s = s.replace(/(^|[\s(\[.,;:!?…])'+|'+([\s)\].,;:!?…]|$)/g, '$1$2');
+ // Replace brackets/parentheses with natural pauses instead of "mở ngoặc / đóng ngoặc"
+ s = s.replace(/[(\[【《〈{]/g, ', ');
+ s = s.replace(/[)\]】》〉}]/g, ', ');
+ // Replace em-dash / en-dash / standalone hyphen with pause instead of "gạch ngang"
+ s = s.replace(/[—–]/g, ', ');
+ s = s.replace(/(^|\s)-+(\s|$)/g, '$1, $2');
+ // Strip stray markdown/decorative symbols
+ s = s.replace(/[\*_~`^|<>#]/g, ' ');
+ // Tidy punctuation & spacing
+ s = s.replace(/\s*,\s*(?:,\s*)+/g, ', ');
+ s = s.replace(/,\s*([.!?…])/g, '$1');
+ s = s.replace(/([.!?…])\s*,/g, '$1');
+ s = s.replace(/^\s*[,;:\-]+\s*/, '');
+ s = s.replace(/\s+([,.;:!?…])/g, '$1');
+ s = s.replace(/\s+/g, ' ').trim();
+ return s;
+ }
+
  function prepareTextForTts(text) {
  let s = String(text || '').trim();
  if (!s) return '';
- if (!settings.ttsFilterNoise) return s;
+ if (settings.ttsFilterNoise) {
  if (TTS_SKIP_LINE_RX.some(rx => rx.test(s))) return '';
  s = s.replace(/\((?:ND|Editor|Edit|Chú thích|T\/N|Note|P\/?S)\s*[:：][^)]{1,180}\)/gi, ' ');
  s = s.replace(/\[(?:ND|Editor|Edit|Chú thích|T\/N|Note|P\/?S)\s*[:：][^\]]{1,180}\]/gi, ' ');
  s = s.replace(/[★☆❖◆◇■□●○♥♡♦♣♠※→←↑↓]/g, ' ');
  s = s.replace(/[\-_=\*~]{3,}/g, ' ');
- s = s.replace(/\s+/g, ' ').trim();
+ }
+ s = sanitizeTtsPunctuation(s);
  if (s.length < 2 || /^[\s.,:;!?…()\[\]"'“”‘’]+$/.test(s)) return '';
  return s;
  }
@@ -2168,7 +2193,7 @@ button, input, textarea, select { font-family: inherit; }
 
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const onlineCnt = Object.keys(onlineSavedMap).length;
- setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.3 · ${nowStr}`);
+ setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.4 · ${nowStr}`);
  if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
  }
 
