@@ -1160,7 +1160,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v9.6)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v9.7)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -1385,7 +1385,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v9.6)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v9.7)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -2198,7 +2198,7 @@ button, input, textarea, select { font-family: inherit; }
 
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const onlineCnt = Object.keys(onlineSavedMap).length;
- setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.6 · ${nowStr}`);
+ setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.7 · ${nowStr}`);
  if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
  }
 
@@ -3375,7 +3375,17 @@ button, input, textarea, select { font-family: inherit; }
  $('nextBtn').disabled = true;
 
  try {
- const data = await fetchOnlineChapterCached(chapUrl);
+ let data = null;
+ const maxFetchTries = continueTTS ? 3 : 1;
+ for (let attempt = 0; attempt < maxFetchTries; attempt++) {
+ try {
+ data = await fetchOnlineChapterCached(chapUrl);
+ break;
+ } catch (fetchErr) {
+ if (attempt + 1 >= maxFetchTries || !isOnlineReader || seq !== chapLoadSeq) throw fetchErr;
+ await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+ }
+ }
  if (!isOnlineReader || seq !== chapLoadSeq) {
  if (seq === chapLoadSeq) isLoadingChapter = false;
  return;
@@ -4385,23 +4395,44 @@ button, input, textarea, select { font-family: inherit; }
  });
  }
 
- // ==================== DUAL-ENGINE VIETNAMESE TTS + ANDROID BG AUDIO ====================
+ // ==================== DUAL-ENGINE VIETNAMESE TTS + ANDROID BG AUDIO (v9.7) ====================
  const IS_ANDROID = /android/i.test(navigator.userAgent || '');
  const synth = window.speechSynthesis;
  const keepAliveAudio = $('keepAliveAudio');
  const ttsOnlineAudio = $('ttsOnlineAudio');
  const ttsOnlineAudioB = $('ttsOnlineAudioB');
  const ttsAudioPool = [ttsOnlineAudio, ttsOnlineAudioB];
+ const TTS_MIRROR_COUNT = 4;
+
  let ttsActiveSlot = 0;
  let ttsPreloadedSlot = -1;
  let ttsPreloadedUrl = '';
- let activeUtterance = null;
- let keepAliveBlobUrl = '';
- let ttsAudioUnlocked = false;
+ let ttsPreloadTimer = null;
+ let ttsRetryTimer = null;
+ let ttsPreferredMirror = 0;
+ let ttsChunkAttempt = 0;
+ let ttsChunkStartTs = 0;
+ let ttsOnlineLastTime = -1;
  let ttsOnlineLastProgressTs = 0;
  let ttsBrowserLastActivityTs = 0;
+ let ttsBrowserStallRetries = 0;
+ let ttsLastHealthCheckTs = 0;
+ let ttsSlotUnlocking = [false, false];
+ let ttsAudioUnlocked = false;
+ let activeUtterance = null;
+ let keepAliveBlobUrl = '';
+ let lastMediaSessionMetaKey = '';
+ let mediaSessionHandlersBound = false;
+
+ function clearTtsTimers() {
+ clearTimeout(ttsPreloadTimer);
+ ttsPreloadTimer = null;
+ clearTimeout(ttsRetryTimer);
+ ttsRetryTimer = null;
+ }
 
  function pauseAllOnlineAudio() {
+ clearTtsTimers();
  ttsAudioPool.forEach(a => {
  try { a.onended = null; a.onerror = null; a.pause(); } catch {}
  });
@@ -4416,11 +4447,8 @@ button, input, textarea, select { font-family: inherit; }
  function ensureKeepAliveBlob() {
  if (keepAliveBlobUrl) return;
  try {
- // Standard 16-bit signed PCM WAV at 16000 Hz, 15 seconds:
- // Universally decoded on Samsung/Redmi/Chrome/Samsung Internet/Edge/Firefox/MIUI Browser.
- // 20 Hz sub-sonic sine at amp 100/32767 (-53 dBFS RMS at vol 1.0):
- // 100% inaudible on phone speakers/earbuds, yet well above Chromium's -72.25 dBFS threshold
- // and >= 5s minimum duration so Android spawns the persistent Media Notification!
+ // 16-bit signed PCM WAV at 16000 Hz, 15 seconds, 20 Hz sub-sonic sine at amp 100/32767 (-53 dBFS):
+ // 100% inaudible on speakers/earbuds, keeps Chromium's MediaSession + AudioTrack + timeupdate alive in background.
  const sampleRate = 16000;
  const durationSec = 15;
  const numSamples = sampleRate * durationSec;
@@ -4433,12 +4461,12 @@ button, input, textarea, select { font-family: inherit; }
  writeStr(8, 'WAVE');
  writeStr(12, 'fmt ');
  view.setUint32(16, 16, true);
- view.setUint16(20, 1, true); // PCM
- view.setUint16(22, 1, true); // mono
+ view.setUint16(20, 1, true);
+ view.setUint16(22, 1, true);
  view.setUint32(24, sampleRate, true);
- view.setUint32(28, sampleRate * 2, true); // byteRate
- view.setUint16(32, 2, true); // blockAlign
- view.setUint16(34, 16, true); // 16-bit
+ view.setUint32(28, sampleRate * 2, true);
+ view.setUint16(32, 2, true);
+ view.setUint16(34, 16, true);
  writeStr(36, 'data');
  view.setUint32(40, dataSize, true);
  for (let i = 0; i < numSamples; i++) {
@@ -4454,11 +4482,44 @@ button, input, textarea, select { font-family: inherit; }
  }
  ensureKeepAliveBlob();
 
- // Bind 'playing' events so MediaSession metadata is ALWAYS registered AFTER real audio starts
- // (required by Chrome Android / Samsung Internet / MIUI Browser to show the persistent Media Notification)
- [keepAliveAudio, ttsOnlineAudio, ttsOnlineAudioB].forEach(el => {
+ // Keep-alive audio native events: drives background heartbeat immune to Chrome's 60s setInterval throttling!
+ keepAliveAudio.addEventListener('playing', () => {
+ if (ttsPlaying) updateMediaSession(false);
+ });
+ keepAliveAudio.addEventListener('ended', () => {
+ if (ttsPlaying) {
+ try { keepAliveAudio.currentTime = 0; keepAliveAudio.play().catch(() => {}); } catch {}
+ }
+ });
+ keepAliveAudio.addEventListener('timeupdate', () => {
+ if (!ttsPlaying) return;
+ const now = Date.now();
+ if (now - ttsLastHealthCheckTs >= 1000) {
+ ttsLastHealthCheckTs = now;
+ ttsHealthCheck(false);
+ }
+ });
+
+ // Track real playback progress & enforce playbackRate on both online audio pool slots
+ ttsAudioPool.forEach((el, slotIdx) => {
+ el.addEventListener('loadedmetadata', () => {
+ try { el.playbackRate = settings.ttsRate; } catch {}
+ });
  el.addEventListener('playing', () => {
- if (ttsPlaying) updateMediaSession();
+ try { el.playbackRate = settings.ttsRate; } catch {}
+ if (!ttsPlaying || activeTtsEngine !== 'online' || slotIdx !== ttsActiveSlot) return;
+ ttsOnlineLastProgressTs = Date.now();
+ ttsOnlineLastTime = el.currentTime || 0;
+ updateMediaSession(false);
+ scheduleNextOnlinePreload(ttsSessionId);
+ });
+ el.addEventListener('timeupdate', () => {
+ if (!ttsPlaying || activeTtsEngine !== 'online' || slotIdx !== ttsActiveSlot) return;
+ const ct = el.currentTime || 0;
+ if (Math.abs(ct - ttsOnlineLastTime) > 0.03) {
+ ttsOnlineLastTime = ct;
+ ttsOnlineLastProgressTs = Date.now();
+ }
  });
  });
 
@@ -4468,24 +4529,31 @@ button, input, textarea, select { font-family: inherit; }
  keepAliveAudio.muted = false;
  keepAliveAudio.volume = 1.0;
  const p1 = keepAliveAudio.play();
- if (p1 && p1.then) p1.then(() => { if (ttsPlaying) updateMediaSession(); }).catch(() => {});
+ if (p1 && p1.then) p1.then(() => { if (ttsPlaying) updateMediaSession(true); }).catch(() => {});
  } catch {}
  if (!ttsAudioUnlocked) {
  ttsAudioUnlocked = true;
- // Prime secondary pool slot B with tiny muted play inside user gesture so Android allows background swap
+ ttsSlotUnlocking[1] = true;
  try {
  ttsOnlineAudioB.muted = true;
  ttsOnlineAudioB.src = keepAliveBlobUrl;
  const pb = ttsOnlineAudioB.play();
- if (pb && pb.then) {
- pb.then(() => {
- if (ttsActiveSlot !== 1 || !ttsPlaying) { try { ttsOnlineAudioB.pause(); } catch {} }
+ const doneUnlock = () => {
+ ttsSlotUnlocking[1] = false;
+ if (ttsActiveSlot !== 1 || !ttsPlaying) {
+ try { ttsOnlineAudioB.pause(); } catch {}
+ }
  ttsOnlineAudioB.muted = false;
- }).catch(() => { ttsOnlineAudioB.muted = false; });
- } else {
+ if (ttsPlaying && activeTtsEngine === 'online' && ttsPreloadedSlot === -1) {
+ scheduleNextOnlinePreload(ttsSessionId);
+ }
+ };
+ if (pb && pb.then) pb.then(doneUnlock).catch(doneUnlock);
+ else doneUnlock();
+ } catch {
+ ttsSlotUnlocking[1] = false;
  ttsOnlineAudioB.muted = false;
  }
- } catch { ttsOnlineAudioB.muted = false; }
  }
  }
 
@@ -4531,36 +4599,39 @@ button, input, textarea, select { font-family: inherit; }
  if (forceOnline) return 'online';
  if (settings.ttsEngine === 'online') return 'online';
  if (settings.ttsEngine === 'browser') return ttsVoices.length ? 'browser' : 'online';
- // On Android (Samsung/Redmi across Chrome, Samsung Internet, MIUI, Edge, Firefox),
- // HTML5 <audio> reliably supports background & lockscreen playback when pressing Home.
  if (IS_ANDROID && settings.ttsBgFallback && navigator.onLine !== false) return 'online';
  return ttsVoices.length ? 'browser' : 'online';
  }
  function buildOnlineTtsUrl(text, mirrorIdx = 0) {
  const q = encodeURIComponent(text);
- if (mirrorIdx === 1) return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&q=${q}`;
- if (mirrorIdx === 2) return `https://translate.google.com.vn/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
+ const m = ((mirrorIdx % TTS_MIRROR_COUNT) + TTS_MIRROR_COUNT) % TTS_MIRROR_COUNT;
+ if (m === 1) return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&q=${q}`;
+ if (m === 2) return `https://translate.google.com.vn/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
+ if (m === 3) return `https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=vi&q=${q}`;
  return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`;
  }
- function splitIntoChunks(text, maxLen = 155) {
+ function splitIntoChunks(text, maxLen = 130) {
  const clean = text.replace(/\s+/g, ' ').trim();
  if (!clean) return [];
- if (clean.length <= maxLen) return [clean];
+ const fits = (s) => s.length <= maxLen && encodeURIComponent(s).length <= 420;
+ if (fits(clean)) return [clean];
  const parts = clean.match(/[^.!?…;:,\n]+[.!?…;:,]?/g) || [clean];
  const out = [];
  let cur = '';
  for (const p of parts) {
  const piece = p.trim();
  if (!piece) continue;
- if ((cur + ' ' + piece).trim().length <= maxLen) cur = (cur + ' ' + piece).trim();
+ const combined = (cur + ' ' + piece).trim();
+ if (fits(combined)) cur = combined;
  else {
  if (cur) out.push(cur);
- if (piece.length <= maxLen) cur = piece;
+ if (fits(piece)) cur = piece;
  else {
  const words = piece.split(' ');
  cur = '';
  for (const w of words) {
- if ((cur + ' ' + w).trim().length <= maxLen) cur = (cur + ' ' + w).trim();
+ const cand = (cur + ' ' + w).trim();
+ if (fits(cand)) cur = cand;
  else { if (cur) out.push(cur); cur = w; }
  }
  }
@@ -4569,6 +4640,53 @@ button, input, textarea, select { font-family: inherit; }
  if (cur) out.push(cur);
  return out;
  }
+ function peekNextOnlineChunkText() {
+ if (ttsChunkIdx + 1 < ttsChunks.length) return ttsChunks[ttsChunkIdx + 1];
+ for (let p = ttsParaIdx + 1; p < ttsParas.length; p++) {
+ const txt = prepareTextForTts(ttsParas[p].text);
+ if (txt) {
+ const nextChunks = splitIntoChunks(txt, 130);
+ if (nextChunks.length) return nextChunks[0];
+ }
+ }
+ return '';
+ }
+ function scheduleNextOnlinePreload(sessionId) {
+ clearTimeout(ttsPreloadTimer);
+ ttsPreloadTimer = null;
+ if (!ttsPlaying || activeTtsEngine !== 'online' || sessionId !== ttsSessionId) return;
+ const nextText = peekNextOnlineChunkText();
+ if (!nextText) return;
+ const otherSlot = 1 - ttsActiveSlot;
+ if (ttsSlotUnlocking[otherSlot]) return;
+ const nextUrl = buildOnlineTtsUrl(nextText, ttsPreferredMirror);
+ if (ttsPreloadedSlot === otherSlot && ttsPreloadedUrl === nextUrl) return;
+
+ // Stagger preload by 350ms after current chunk starts playing to avoid burst 429 rate-limits
+ ttsPreloadTimer = setTimeout(() => {
+ ttsPreloadTimer = null;
+ if (!ttsPlaying || activeTtsEngine !== 'online' || sessionId !== ttsSessionId) return;
+ const targetSlot = 1 - ttsActiveSlot;
+ if (ttsSlotUnlocking[targetSlot]) return;
+ const otherEl = ttsAudioPool[targetSlot];
+ const urlToLoad = buildOnlineTtsUrl(nextText, ttsPreferredMirror);
+ if (ttsPreloadedSlot === targetSlot && ttsPreloadedUrl === urlToLoad) return;
+ try {
+ otherEl.onended = null;
+ otherEl.onerror = null;
+ otherEl.pause();
+ otherEl.muted = false;
+ otherEl.src = urlToLoad;
+ otherEl.load();
+ ttsPreloadedSlot = targetSlot;
+ ttsPreloadedUrl = urlToLoad;
+ } catch {
+ ttsPreloadedSlot = -1;
+ ttsPreloadedUrl = '';
+ }
+ }, 350);
+ }
+
  async function acquireWakeLock() {
  if (!('wakeLock' in navigator)) return;
  try { if (!wakeLockSentinel) wakeLockSentinel = await navigator.wakeLock.request('screen'); } catch {}
@@ -4586,24 +4704,30 @@ button, input, textarea, select { font-family: inherit; }
  if (p && p.catch) p.catch(() => {});
  }
  } catch {}
- updateMediaSession();
+ updateMediaSession(false);
  }
  function stopKeepAlive() {
  try { keepAliveAudio.pause(); } catch {}
  if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch {} }
  }
- function updateMediaSession() {
+ function updateMediaSession(forceMeta = false) {
  if (!('mediaSession' in navigator)) return;
  const bookTitle = isOnlineReader ? (onlineBookState ? onlineBookState.title : 'Tủ Truyện') : (currentBook ? getBookDisplay(currentBook).title : 'Tủ Truyện');
  const chapTitle = isOnlineReader ? (onlineChapState ? onlineChapState.title : bookTitle) : (currentBook && currentBook.chapters[currentChapIdx] ? currentBook.chapters[currentChapIdx].title : bookTitle);
+ const metaKey = `${bookTitle}|${chapTitle}`;
  try {
+ if (forceMeta || metaKey !== lastMediaSessionMetaKey) {
+ lastMediaSessionMetaKey = metaKey;
  navigator.mediaSession.metadata = new MediaMetadata({
  title: chapTitle,
  artist: bookTitle,
  album: 'Tủ Truyện Cá Nhân',
  artwork: [{ src: ICON_DATA_URL, sizes: '192x192', type: 'image/png' }]
  });
+ }
  navigator.mediaSession.playbackState = ttsPlaying ? 'playing' : 'paused';
+ if (!mediaSessionHandlersBound) {
+ mediaSessionHandlersBound = true;
  navigator.mediaSession.setActionHandler('play', () => { if (!ttsPlaying) { unlockTtsAudioElements(); speakFromPara(ttsParaIdx); } });
  navigator.mediaSession.setActionHandler('pause', () => pauseTTS());
  navigator.mediaSession.setActionHandler('stop', () => stopTTS(false));
@@ -4611,6 +4735,7 @@ button, input, textarea, select { font-family: inherit; }
  navigator.mediaSession.setActionHandler('nexttrack', () => { if (ttsParaIdx < ttsParas.length - 1) speakFromPara(ttsParaIdx + 1); else goNextChapter(true); });
  navigator.mediaSession.setActionHandler('seekbackward', () => speakFromPara(Math.max(0, ttsParaIdx - 1)));
  navigator.mediaSession.setActionHandler('seekforward', () => speakFromPara(Math.min(ttsParas.length - 1, ttsParaIdx + 1)));
+ }
  if (navigator.mediaSession.setPositionState && ttsParas.length > 0) {
  const totalDur = Math.max(60, ttsParas.length * 15);
  const curPos = Math.min(totalDur - 1, Math.max(0, ttsParaIdx * 15));
@@ -4647,8 +4772,9 @@ button, input, textarea, select { font-family: inherit; }
  syncFsDock();
  }
  function advanceAfterPara() {
+ if (checkSleepTimerExpiry()) return;
  ttsParaIdx++;
- if (ttsParaIdx < ttsParas.length) speakFromPara(ttsParaIdx);
+ if (ttsParaIdx < ttsParas.length) speakFromPara(ttsParaIdx, 0, false, true);
  else {
  if (sleepMode === 'chapter') {
  showToast('⏱ Hết chương — đã tự dừng nghe');
@@ -4660,103 +4786,140 @@ button, input, textarea, select { font-family: inherit; }
  else { showToast('Đã đọc hết truyện'); stopTTS(false); }
  }
  }
- function speakOnlineChunk(sessionId, mirrorIdx = 0) {
- if (sessionId !== ttsSessionId || !ttsPlaying) return;
- if (ttsChunkIdx >= ttsChunks.length) { advanceAfterPara(); return; }
- const chunkText = ttsChunks[ttsChunkIdx];
- const targetUrl = buildOnlineTtsUrl(chunkText, mirrorIdx);
+ function handleOnlineChunkFailure(sessionId, attemptNum, usedMirror, errObj = null) {
+ if (sessionId !== ttsSessionId || !ttsPlaying || activeTtsEngine !== 'online') return;
+ clearTtsTimers();
+ ttsPreloadedSlot = -1;
+ ttsPreloadedUrl = '';
 
- // Use already-preloaded double-buffer slot if ready (0ms gapless handoff in background!)
- if (mirrorIdx === 0 && ttsPreloadedSlot >= 0 && ttsPreloadedUrl === targetUrl) {
+ // If slot 1 failed with autoplay/NotAllowedError in background, retry immediately on primary slot 0!
+ if (errObj && errObj.name === 'NotAllowedError' && ttsActiveSlot === 1) {
+ ttsActiveSlot = 0;
+ speakOnlineChunk(sessionId, attemptNum, usedMirror);
+ return;
+ }
+
+ // Rotate sticky mirror so future chunks avoid the failing/rate-limited endpoint
+ ttsPreferredMirror = (usedMirror + 1) % TTS_MIRROR_COUNT;
+
+ if (attemptNum + 1 < TTS_MIRROR_COUNT) {
+ speakOnlineChunk(sessionId, attemptNum + 1, ttsPreferredMirror);
+ return;
+ }
+
+ // All 4 mirrors failed once: do 1 calm delayed retry (2.2s) for brief Wi-Fi/4G handoffs
+ if (attemptNum < TTS_MIRROR_COUNT + 1) {
+ ttsRetryTimer = setTimeout(() => {
+ ttsRetryTimer = null;
+ if (sessionId === ttsSessionId && ttsPlaying && activeTtsEngine === 'online') {
+ speakOnlineChunk(sessionId, attemptNum + 1, ttsPreferredMirror);
+ }
+ }, 2200);
+ return;
+ }
+
+ // Persistent failure across all mirrors: fall back to browser voice if available
+ if (ttsVoices.length) {
+ activeTtsEngine = 'browser';
+ $('ttsStatusLabel').textContent = `🎙 ${ttsParaIdx + 1}/${ttsParas.length}`;
+ speakBrowserChunk(sessionId);
+ } else {
+ showToast('Mất kết nối giọng Online — kiểm tra mạng rồi bấm Đọc lại');
+ pauseTTS();
+ }
+ }
+ function speakOnlineChunk(sessionId, attemptNum = 0, mirrorOverride = null) {
+ if (sessionId !== ttsSessionId || !ttsPlaying) return;
+ if (checkSleepTimerExpiry()) return;
+ if (ttsChunkIdx >= ttsChunks.length) { advanceAfterPara(); return; }
+
+ clearTtsTimers();
+ const chunkText = ttsChunks[ttsChunkIdx];
+ const mirrorToUse = mirrorOverride != null ? mirrorOverride : ttsPreferredMirror;
+ const targetUrl = buildOnlineTtsUrl(chunkText, mirrorToUse);
+ ttsChunkAttempt = attemptNum;
+ ttsChunkStartTs = Date.now();
+ ttsOnlineLastProgressTs = ttsChunkStartTs;
+ ttsOnlineLastTime = -1;
+
+ // Use already-preloaded double-buffer slot if ready & healthy (0ms gapless handoff!)
+ let usedPreload = false;
+ if (attemptNum === 0 && ttsPreloadedSlot >= 0 && ttsPreloadedUrl === targetUrl) {
+ const preEl = ttsAudioPool[ttsPreloadedSlot];
+ if (preEl && !preEl.error && !ttsSlotUnlocking[ttsPreloadedSlot]) {
+ const prevEl = getActiveOnlineAudio();
+ if (prevEl && prevEl !== preEl) {
+ try { prevEl.onended = null; prevEl.onerror = null; prevEl.pause(); } catch {}
+ }
  ttsActiveSlot = ttsPreloadedSlot;
+ usedPreload = true;
+ }
  ttsPreloadedSlot = -1;
  ttsPreloadedUrl = '';
  } else {
- const el = getActiveOnlineAudio();
- el.onended = null;
- el.onerror = null;
- el.src = targetUrl;
+ ttsPreloadedSlot = -1;
+ ttsPreloadedUrl = '';
  }
 
  const curEl = getActiveOnlineAudio();
- const otherSlot = 1 - ttsActiveSlot;
- const otherEl = ttsAudioPool[otherSlot];
-
  curEl.onended = null;
  curEl.onerror = null;
  curEl.muted = false;
  curEl.volume = 1.0;
- curEl.playbackRate = settings.ttsRate;
- ttsOnlineLastProgressTs = Date.now();
 
- // True double-buffering: preload NEXT chunk ONCE into the idle slot
- if (ttsChunkIdx + 1 < ttsChunks.length) {
- const nextUrl = buildOnlineTtsUrl(ttsChunks[ttsChunkIdx + 1], mirrorIdx);
- try {
- otherEl.onended = null;
- otherEl.onerror = null;
- otherEl.pause();
- otherEl.src = nextUrl;
- otherEl.load();
- ttsPreloadedSlot = otherSlot;
- ttsPreloadedUrl = nextUrl;
- } catch {
- ttsPreloadedSlot = -1;
- ttsPreloadedUrl = '';
+ if (!usedPreload) {
+ try { curEl.pause(); } catch {}
+ curEl.src = targetUrl;
+ } else if (curEl.currentTime > 0.05) {
+ try { curEl.currentTime = 0; } catch {}
  }
- } else {
- ttsPreloadedSlot = -1;
- ttsPreloadedUrl = '';
- }
+ try { curEl.playbackRate = settings.ttsRate; } catch {}
 
  curEl.onended = () => {
- if (sessionId === ttsSessionId && ttsPlaying) {
+ if (sessionId === ttsSessionId && ttsPlaying && activeTtsEngine === 'online') {
  ttsOnlineLastProgressTs = Date.now();
+ ttsOnlineLastTime = -1;
  ttsChunkIdx++;
  speakOnlineChunk(sessionId, 0);
  }
  };
  curEl.onerror = () => {
- if (sessionId !== ttsSessionId || !ttsPlaying) return;
- ttsPreloadedSlot = -1;
- ttsPreloadedUrl = '';
- if (mirrorIdx < 2) {
- speakOnlineChunk(sessionId, mirrorIdx + 1);
- } else if (ttsVoices.length) {
- activeTtsEngine = 'browser';
- $('ttsStatusLabel').textContent = `🎙 ${ttsParaIdx + 1}/${ttsParas.length}`;
- speakBrowserChunk(sessionId);
- } else {
- showToast('Không phát được giọng Online — hãy kiểm tra mạng hoặc cài giọng Tiếng Việt trên máy');
- pauseTTS();
- }
+ handleOnlineChunkFailure(sessionId, attemptNum, mirrorToUse);
  };
 
  const p = curEl.play();
  if (p && p.then) {
  p.then(() => {
- if (sessionId === ttsSessionId && ttsPlaying) updateMediaSession();
- }).catch(() => {
- if (sessionId === ttsSessionId && ttsPlaying && mirrorIdx < 2) {
- speakOnlineChunk(sessionId, mirrorIdx + 1);
+ if (sessionId === ttsSessionId && ttsPlaying) {
+ try { curEl.playbackRate = settings.ttsRate; } catch {}
+ ttsOnlineLastProgressTs = Date.now();
+ updateMediaSession(false);
+ scheduleNextOnlinePreload(sessionId);
  }
+ }).catch((err) => {
+ if (err && err.name === 'AbortError') return;
+ handleOnlineChunkFailure(sessionId, attemptNum, mirrorToUse, err);
  });
+ } else {
+ scheduleNextOnlinePreload(sessionId);
  }
- updateMediaSession();
+ updateMediaSession(false);
  }
  function speakBrowserChunk(sessionId) {
  if (!synth || sessionId !== ttsSessionId || !ttsPlaying) return;
+ if (checkSleepTimerExpiry()) return;
  if (ttsChunkIdx >= ttsChunks.length) { advanceAfterPara(); return; }
  const utt = new SpeechSynthesisUtterance(ttsChunks[ttsChunkIdx]);
- activeUtterance = utt; // Keep global reference to avoid Chrome GC bug
+ activeUtterance = utt;
  const v = getSelectedVoice();
  if (v) { utt.voice = v; utt.lang = v.lang || 'vi-VN'; } else utt.lang = 'vi-VN';
  utt.rate = settings.ttsRate;
  ttsBrowserLastActivityTs = Date.now();
- utt.onstart = () => { ttsBrowserLastActivityTs = Date.now(); };
+ utt.onstart = () => { ttsBrowserLastActivityTs = Date.now(); ttsBrowserStallRetries = 0; };
  utt.onboundary = () => { ttsBrowserLastActivityTs = Date.now(); };
  utt.onend = () => {
  ttsBrowserLastActivityTs = Date.now();
+ ttsBrowserStallRetries = 0;
  if (activeUtterance === utt) activeUtterance = null;
  if (sessionId === ttsSessionId && ttsPlaying) { ttsChunkIdx++; speakBrowserChunk(sessionId); }
  };
@@ -4769,8 +4932,90 @@ button, input, textarea, select { font-family: inherit; }
  };
  try { synth.speak(utt); } catch {}
  }
- function speakFromPara(pIdx, startChunkIdx = 0, forceOnline = false) {
+ function ttsHealthCheck(force = false) {
+ if (!ttsPlaying) return;
+ if (checkSleepTimerExpiry()) return;
+ const now = Date.now();
+ try {
+ if (keepAliveAudio.paused) {
+ keepAliveAudio.muted = false;
+ keepAliveAudio.volume = 1.0;
+ keepAliveAudio.play().catch(() => {});
+ }
+ } catch {}
+
+ if (activeTtsEngine === 'online') {
+ const curEl = getActiveOnlineAudio();
+ if (!curEl) return;
+ if (curEl.ended) {
+ ttsOnlineLastProgressTs = now;
+ ttsOnlineLastTime = -1;
+ ttsChunkIdx++;
+ speakOnlineChunk(ttsSessionId, 0);
+ return;
+ }
+ const ct = curEl.currentTime || 0;
+ if (Math.abs(ct - ttsOnlineLastTime) > 0.03) {
+ ttsOnlineLastTime = ct;
+ ttsOnlineLastProgressTs = now;
+ return;
+ }
+ const idleMs = now - ttsOnlineLastProgressTs;
+ const loadMs = now - ttsChunkStartTs;
+ if (curEl.paused) {
+ if (force || idleMs > 2500) {
+ if (idleMs > 6000) {
+ handleOnlineChunkFailure(ttsSessionId, ttsChunkAttempt, ttsPreferredMirror);
+ } else {
+ curEl.play().catch((err) => {
+ if (err && err.name !== 'AbortError') {
+ handleOnlineChunkFailure(ttsSessionId, ttsChunkAttempt, ttsPreferredMirror, err);
+ }
+ });
+ }
+ }
+ } else {
+ // Audio element claims playing (paused === false), but currentTime is frozen or loading hung!
+ const isLoadingHang = (ct < 0.05 && curEl.readyState < 3 && loadMs > 6500);
+ const isMidChunkFreeze = (idleMs > 7000);
+ if (isLoadingHang || isMidChunkFreeze) {
+ handleOnlineChunkFailure(ttsSessionId, ttsChunkAttempt, ttsPreferredMirror);
+ }
+ }
+ } else if (activeTtsEngine === 'browser' && synth) {
+ const curChunkLen = (ttsChunks[ttsChunkIdx] || '').length || 80;
+ const maxExpectedMs = Math.max(14000, (curChunkLen / Math.max(4, 8 * settings.ttsRate)) * 1000 + 8000);
+ const idleMs = now - ttsBrowserLastActivityTs;
+ try {
+ if (synth.paused) {
+ synth.resume();
+ } else if (!synth.speaking && (force || idleMs > 3500)) {
+ if (IS_ANDROID && document.hidden && settings.ttsBgFallback && navigator.onLine !== false) {
+ speakFromPara(ttsParaIdx, ttsChunkIdx, true);
+ } else {
+ speakBrowserChunk(ttsSessionId);
+ }
+ } else if (synth.speaking && idleMs > maxExpectedMs) {
+ // Classic Chrome Android hung speechSynthesis where onend never fires
+ synth.cancel();
+ activeUtterance = null;
+ ttsBrowserStallRetries++;
+ if (IS_ANDROID && document.hidden && settings.ttsBgFallback && navigator.onLine !== false) {
+ speakFromPara(ttsParaIdx, ttsChunkIdx, true);
+ } else if (ttsBrowserStallRetries <= 2) {
+ speakBrowserChunk(ttsSessionId);
+ } else {
+ ttsBrowserStallRetries = 0;
+ ttsChunkIdx++;
+ speakBrowserChunk(ttsSessionId);
+ }
+ }
+ } catch {}
+ }
+ }
+ function speakFromPara(pIdx, startChunkIdx = 0, forceOnline = false, preservePreload = false) {
  if (!ttsParas.length) return;
+ if (checkSleepTimerExpiry()) return;
  ttsParaIdx = Math.max(0, Math.min(pIdx, ttsParas.length - 1));
  let filteredText = '';
  while (ttsParaIdx < ttsParas.length) {
@@ -4783,18 +5028,20 @@ button, input, textarea, select { font-family: inherit; }
  activeTtsEngine = resolveTtsEngine(forceOnline);
  ttsSessionId++;
  const sid = ttsSessionId;
+ clearTtsTimers();
  try { if (synth) synth.cancel(); } catch {}
  activeUtterance = null;
  if (activeTtsEngine !== 'online') {
  pauseAllOnlineAudio();
- } else {
+ } else if (!preservePreload) {
  ttsPreloadedSlot = -1;
  ttsPreloadedUrl = '';
  }
 
  ttsPlaying = true;
- ttsChunks = splitIntoChunks(filteredText, activeTtsEngine === 'online' ? 148 : 210);
+ ttsChunks = splitIntoChunks(filteredText, activeTtsEngine === 'online' ? 130 : 210);
  ttsChunkIdx = Math.max(0, Math.min(startChunkIdx || 0, Math.max(0, ttsChunks.length - 1)));
+ ttsBrowserStallRetries = 0;
 
  highlightPara(ttsParaIdx, true);
  updateTtsButtons();
@@ -4802,35 +5049,16 @@ button, input, textarea, select { font-family: inherit; }
  if (!$('pocketOverlay').classList.contains('hidden')) acquireWakeLock();
 
  clearInterval(ttsWatchdog);
+ ttsLastHealthCheckTs = Date.now();
+ ttsWatchdog = setInterval(() => {
+ ttsLastHealthCheckTs = Date.now();
+ ttsHealthCheck(false);
+ }, 2500);
+
  if (activeTtsEngine === 'browser') {
  ttsBrowserLastActivityTs = Date.now();
- ttsWatchdog = setInterval(() => {
- if (!ttsPlaying || !synth || activeTtsEngine !== 'browser') return;
- try {
- if (keepAliveAudio.paused) { keepAliveAudio.volume = 1.0; keepAliveAudio.play().catch(() => {}); }
- if (synth.paused) {
- synth.resume();
- } else if (!synth.speaking) {
- if (IS_ANDROID && document.hidden && settings.ttsBgFallback && navigator.onLine !== false && Date.now() - ttsBrowserLastActivityTs > 4000) {
- speakFromPara(ttsParaIdx, ttsChunkIdx, true);
- } else {
- speakBrowserChunk(ttsSessionId);
- }
- }
- } catch {}
- }, 4500);
  setTimeout(() => speakBrowserChunk(sid), 40);
  } else {
- ttsWatchdog = setInterval(() => {
- if (!ttsPlaying || activeTtsEngine !== 'online') return;
- try {
- if (keepAliveAudio.paused) { keepAliveAudio.volume = 1.0; keepAliveAudio.play().catch(() => {}); }
- const curEl = getActiveOnlineAudio();
- if (curEl.paused && !curEl.ended && Date.now() - ttsOnlineLastProgressTs > 4500) {
- curEl.play().catch(() => {});
- }
- } catch {}
- }, 4500);
  speakOnlineChunk(sid, 0);
  }
  }
@@ -4839,6 +5067,8 @@ button, input, textarea, select { font-family: inherit; }
  ttsPlaying = false;
  activeUtterance = null;
  clearInterval(ttsWatchdog);
+ ttsWatchdog = null;
+ clearTtsTimers();
  try { if (synth) synth.cancel(); } catch {}
  pauseAllOnlineAudio();
  stopKeepAlive();
@@ -4893,11 +5123,11 @@ button, input, textarea, select { font-family: inherit; }
  a.onended = null;
  a.onerror = () => {
  a.onerror = () => showToast('Không kết nối được giọng Online');
- a.src = buildOnlineTtsUrl(sample, 1);
+ a.src = buildOnlineTtsUrl(sample, (ttsPreferredMirror + 1) % TTS_MIRROR_COUNT);
  a.playbackRate = settings.ttsRate;
  a.play().catch(() => {});
  };
- a.src = buildOnlineTtsUrl(sample, 0);
+ a.src = buildOnlineTtsUrl(sample, ttsPreferredMirror);
  a.playbackRate = settings.ttsRate;
  a.play().catch(() => {});
  } else if (synth) {
@@ -4910,9 +5140,11 @@ button, input, textarea, select { font-family: inherit; }
  }
  }
  document.addEventListener('visibilitychange', () => {
- if (!ttsPlaying) return;
+ if (!ttsPlaying) {
+ if (!document.hidden && sleepMode !== 'off' && sleepMode !== 'chapter') checkSleepTimerExpiry();
+ return;
+ }
  if (document.hidden) {
- // Keep 12s MediaSession Foreground Service alive; do NOT kill active speechSynthesis prematurely!
  startKeepAlive();
  if (activeTtsEngine === 'browser' && synth) {
  try { if (synth.paused) synth.resume(); } catch {}
@@ -4921,11 +5153,35 @@ button, input, textarea, select { font-family: inherit; }
  if (!$('pocketOverlay').classList.contains('hidden')) acquireWakeLock();
  const curItem = ttsParas[ttsParaIdx];
  if (curItem && curItem.el) curItem.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
- if (activeTtsEngine === 'browser') { try { if (synth && synth.paused) synth.resume(); } catch {} }
+ ttsHealthCheck(true);
  }
+ });
+ window.addEventListener('online', () => {
+ if (ttsPlaying) ttsHealthCheck(true);
  });
 
  // ==================== SLEEP TIMER & POCKET & AUTO-SCROLL ====================
+ function checkSleepTimerExpiry() {
+ if (sleepMode === 'off' || sleepMode === 'chapter' || !sleepEndTime) return false;
+ const rem = Math.max(0, sleepEndTime - Date.now());
+ if (!document.hidden) {
+ const m = Math.floor(rem / 60000);
+ const s = Math.floor((rem % 60000) / 1000);
+ const str = `${m}:${String(s).padStart(2, '0')}`;
+ $('ttsSleepBtn').textContent = '⏱ ' + str;
+ $('asSleepBtn').textContent = '⏱ ' + str;
+ $('pocketTimerInfo').textContent = '⏱ ' + str;
+ }
+ if (rem <= 0) {
+ clearSleepTimer();
+ stopTTS(false);
+ stopAutoScroll(true);
+ exitPocketMode();
+ showToast('⏱ Hết giờ hẹn — đã tự dừng');
+ return true;
+ }
+ return false;
+ }
  function clearSleepTimer() {
  sleepMode = 'off';
  sleepEndTime = 0;
@@ -4957,21 +5213,8 @@ button, input, textarea, select { font-family: inherit; }
  $('ttsSleepBtn').classList.add('active');
  $('asSleepBtn').classList.add('active');
  $('pocketTimerInfo').classList.remove('hidden');
- const tick = () => {
- const rem = Math.max(0, sleepEndTime - Date.now());
- const m = Math.floor(rem / 60000);
- const s = Math.floor((rem % 60000) / 1000);
- const str = `${m}:${String(s).padStart(2, '0')}`;
- $('ttsSleepBtn').textContent = '⏱ ' + str;
- $('asSleepBtn').textContent = '⏱ ' + str;
- $('pocketTimerInfo').textContent = '⏱ ' + str;
- if (rem <= 0) {
- clearSleepTimer(); stopTTS(false); stopAutoScroll(true); exitPocketMode();
- showToast('⏱ Hết giờ hẹn — đã tự dừng');
- }
- };
- tick();
- sleepInterval = setInterval(tick, 1000);
+ checkSleepTimerExpiry();
+ sleepInterval = setInterval(checkSleepTimerExpiry, 1000);
  showToast(`Hẹn giờ tắt sau ${mins} phút`);
  updateSleepModalUI();
  }
