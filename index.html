@@ -441,6 +441,298 @@ button, input, textarea, select { font-family: inherit; }
 .dl-bar-track { width: 100%; height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
 .dl-bar-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.2s var(--ease); }
 
+/* ==================== TYT ONLINE STORE (v10.0) ==================== */
+.tyt-search-wrap { position: relative; margin-bottom: 10px; }
+.tyt-search-row { display: flex; gap: 7px; align-items: center; }
+.tyt-search-input-box { position: relative; flex: 1; min-width: 0; }
+.tyt-search-input-box .search-box { padding-right: 34px; }
+.tyt-search-clear {
+ position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+ border: none; background: transparent; color: var(--text-subtle);
+ width: 24px; height: 24px; border-radius: 999px; font-size: 13px; cursor: pointer;
+ display: inline-flex; align-items: center; justify-content: center;
+}
+.tyt-search-clear:hover { background: var(--surface-hover); color: var(--text); }
+.tyt-search-tray {
+ margin-top: 8px; padding: 11px 12px; border-radius: 14px;
+ background: var(--surface); border: 1px solid var(--border);
+ box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 9px;
+ animation: fadeSlideIn 0.16s var(--ease);
+}
+.tyt-tray-head { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+.tyt-chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.tyt-s-chip {
+ border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+ padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+ display: inline-flex; align-items: center; gap: 5px; transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.tyt-s-chip:hover { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.tyt-s-chip-x { font-size: 10.5px; opacity: 0.65; padding: 0 2px; }
+.tyt-s-chip-x:hover { opacity: 1; color: var(--danger); }
+
+.tyt-subtabs {
+ display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+ margin-bottom: 14px; background: var(--surface); padding: 4px;
+ border-radius: 13px; border: 1px solid var(--border);
+}
+.tyt-subtab {
+ border: none; background: transparent; color: var(--text-muted);
+ padding: 7px 6px; border-radius: 9px; font-size: 12px; font-weight: 600;
+ cursor: pointer; white-space: nowrap; transition: background 0.16s, color 0.16s;
+ display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.tyt-subtab:hover { color: var(--text); }
+.tyt-subtab.active { background: var(--accent); color: #111214; }
+
+.tyt-shelf { margin-bottom: 20px; }
+.tyt-shelf-head {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ margin-bottom: 10px; padding: 0 2px;
+}
+.tyt-shelf-title { font-family: var(--font-reading); font-size: 16px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.tyt-shelf-more {
+ border: none; background: transparent; color: var(--accent); font-size: 12px; font-weight: 600;
+ cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background 0.15s; white-space: nowrap;
+}
+.tyt-shelf-more:hover { background: var(--accent-soft); }
+
+.tyt-hscroll {
+ display: flex; gap: 11px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none;
+ scroll-snap-type: x proximity;
+}
+.tyt-hscroll::-webkit-scrollbar { display: none; }
+.tyt-hscroll .tyt-cover-card { flex: 0 0 108px; width: 108px; scroll-snap-align: start; }
+
+.tyt-cover-grid {
+ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px;
+}
+@media (min-width: 600px) { .tyt-cover-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 12px; } }
+@media (min-width: 860px) { .tyt-cover-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 14px; } }
+
+.tyt-cover-card {
+ display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0;
+ transition: transform 0.16s var(--ease);
+}
+.tyt-cover-card:hover { transform: translateY(-2px); }
+.tyt-cover-card:active { transform: scale(0.97); }
+.tyt-cover-box {
+ position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 11px; overflow: hidden;
+ background: var(--surface-2); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.tyt-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tyt-cover-fb {
+ width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+ padding: 8px; text-align: center; font-family: var(--font-reading);
+ font-size: 13px; font-weight: 700; color: var(--accent); line-height: 1.3;
+ background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
+}
+.tyt-badge-tl {
+ position: absolute; top: 5px; left: 5px; z-index: 2;
+ padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; line-height: 1.25;
+ letter-spacing: 0.2px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.tyt-rank-1 { background: linear-gradient(135deg, #f3c969, #c98f28); color: #16130b; }
+.tyt-rank-2 { background: linear-gradient(135deg, #dfe4ec, #9ba5b5); color: #14171c; }
+.tyt-rank-3 { background: linear-gradient(135deg, #dda276, #a46437); color: #19120c; }
+.tyt-rank-n { background: rgba(15, 17, 22, 0.8); color: #ebe8e1; backdrop-filter: blur(4px); }
+.tyt-badge-full { background: rgba(45, 134, 83, 0.92); color: #ffffff; }
+.tyt-badge-hot { background: rgba(196, 75, 62, 0.92); color: #ffffff; }
+.tyt-badge-tr {
+ position: absolute; top: 5px; right: 5px; z-index: 2;
+ padding: 2px 5px; border-radius: 6px; font-size: 10px; font-weight: 700; line-height: 1.2;
+ background: rgba(15, 17, 22, 0.78); color: var(--accent); backdrop-filter: blur(4px);
+}
+.tyt-cover-cap {
+ position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px;
+ background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+ font-size: 10px; color: rgba(255, 255, 255, 0.92); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tyt-card-title {
+ font-family: var(--font-reading); font-size: 13px; font-weight: 600; line-height: 1.32; color: var(--text);
+ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.tyt-card-author {
+ font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.tyt-genre-grid {
+ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 14px;
+}
+@media (min-width: 640px) { .tyt-genre-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.tyt-genre-card {
+ border: 1px solid var(--border); background: var(--surface); color: var(--text);
+ padding: 9px 8px; border-radius: 11px; font-size: 12px; font-weight: 500; cursor: pointer;
+ display: flex; align-items: center; gap: 5px; min-width: 0;
+ transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+}
+.tyt-genre-card span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tyt-genre-card:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.tyt-genre-card:active { transform: scale(0.97); }
+.tyt-genre-card.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(207, 169, 122, 0.45); font-weight: 600; }
+
+.tyt-toolbar {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+ margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.tyt-toolbar-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
+.tyt-toolbar-title { font-family: var(--font-reading); font-size: 15.5px; font-weight: 700; color: var(--text); }
+.tyt-toolbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tyt-view-toggle {
+ display: inline-flex; background: var(--surface-2); padding: 2px; border-radius: 9px; border: 1px solid var(--border);
+}
+.tyt-view-btn {
+ border: none; background: transparent; color: var(--text-muted);
+ padding: 4px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.tyt-view-btn.active { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
+
+.online-rank-pill {
+ display: inline-flex; align-items: center; justify-content: center;
+ min-width: 22px; height: 22px; padding: 0 5px; border-radius: 7px;
+ font-size: 11px; font-weight: 700; flex-shrink: 0; margin-right: 4px;
+}
+
+.tyt-loadmore-wrap {
+ display: flex; flex-direction: column; align-items: center; gap: 8px;
+ margin-top: 20px; padding: 10px 0 6px; color: var(--text-muted); font-size: 12.5px;
+}
+
+/* TYT Full-Screen Book Detail Sheet */
+.modal.detail-sheet {
+ width: min(95vw, 560px); max-height: 90vh; padding: 0; overflow: hidden; gap: 0;
+}
+@media (max-width: 600px) {
+ .modal.detail-sheet {
+ top: 0; left: 0; right: 0; bottom: 0; width: 100%; max-width: 100%; max-height: 100dvh;
+ border-radius: 0; padding: 0;
+ }
+ .modal.detail-sheet::before { display: none; }
+}
+.detail-sheet-head {
+ position: sticky; top: 0; z-index: 4;
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ padding: 12px 14px; background: var(--glass-strong);
+ backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+ border-bottom: 1px solid var(--border);
+}
+.detail-sheet-head-title {
+ font-family: var(--font-reading); font-size: 15.5px; font-weight: 700; color: var(--text);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;
+}
+.detail-sheet-scroll { flex: 1; overflow-y: auto; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); -webkit-overflow-scrolling: touch; }
+.detail-hero {
+ position: relative; padding: 16px 16px 14px; overflow: hidden;
+ border-bottom: 1px solid var(--border);
+}
+.detail-hero-bg {
+ position: absolute; inset: -18px; background-size: cover; background-position: center;
+ filter: blur(22px) saturate(1.2); opacity: 0.24; transform: scale(1.12); pointer-events: none;
+}
+.detail-hero-scrim {
+ position: absolute; inset: 0;
+ background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, var(--surface) 100%);
+ pointer-events: none;
+}
+.detail-hero-content { position: relative; z-index: 1; display: flex; gap: 14px; align-items: flex-start; }
+.detail-hero-cover {
+ width: 92px; aspect-ratio: 2 / 3; border-radius: 12px; object-fit: cover; flex-shrink: 0;
+ background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: var(--shadow-md);
+}
+.detail-hero-fb {
+ width: 92px; aspect-ratio: 2 / 3; border-radius: 12px; flex-shrink: 0;
+ background: var(--surface-2); border: 1px solid var(--border-strong);
+ display: flex; align-items: center; justify-content: center;
+ font-family: var(--font-reading); font-size: 26px; font-weight: 700; color: var(--accent);
+}
+.detail-hero-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.detail-hero-title { font-family: var(--font-reading); font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text); }
+.detail-author-btn {
+ align-self: flex-start; border: none; background: var(--accent-soft); color: var(--accent);
+ padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+ transition: opacity 0.15s;
+}
+.detail-author-btn:hover { opacity: 0.85; }
+.detail-meta-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); }
+.detail-genre-chip {
+ border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+ padding: 3px 9px; border-radius: 999px; font-size: 11px; cursor: pointer;
+ transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.detail-genre-chip:hover { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+.detail-body-pad { padding: 14px 16px; display: flex; flex-direction: column; gap: 13px; }
+.detail-cta-row { display: flex; gap: 8px; }
+.detail-cta-row .btn-primary { flex: 1; padding: 10px 12px; font-size: 13.5px; }
+.detail-syn-box { background: var(--surface-2); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; }
+.detail-syn-text { font-size: 13px; line-height: 1.65; color: var(--text-muted); white-space: pre-line; }
+.detail-syn-text.clamped { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.detail-toc-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.detail-jump-input {
+ width: 76px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+ background: var(--bg); color: var(--text); font-size: 12px; outline: none;
+}
+.detail-jump-input:focus { border-color: var(--accent); }
+.detail-page-select {
+ padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+ background: var(--surface); color: var(--text); font-size: 12px; outline: none; cursor: pointer;
+}
+.detail-toc-list { display: flex; flex-direction: column; gap: 4px; max-height: 320px; overflow-y: auto; }
+.toc-tools-row { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+.toc-tools-row .detail-jump-input { flex: 1; width: auto; min-width: 0; }
+
+/* ==================== TASTE RECOMMENDATION (v10.1) ==================== */
+.tyt-taste-box {
+ background: linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
+ border: 1px solid rgba(207, 169, 122, 0.25);
+ border-radius: 16px; padding: 12px 12px 8px; margin-bottom: 18px;
+ box-shadow: var(--shadow-sm);
+}
+.tyt-taste-head {
+ display: flex; align-items: center; justify-content: space-between; gap: 6px;
+ flex-wrap: wrap; margin-bottom: 6px;
+}
+.tyt-taste-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.tyt-taste-tags {
+ display: flex; align-items: center; gap: 5px; overflow-x: auto;
+ scrollbar-width: none; padding-bottom: 8px;
+}
+.tyt-taste-tags::-webkit-scrollbar { display: none; }
+.tyt-taste-pill {
+ flex-shrink: 0; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+ background: var(--accent-soft); color: var(--accent); font-weight: 500;
+}
+.tyt-taste-pill.muted { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+.tyt-match-tag {
+ font-size: 10.5px; color: var(--accent); white-space: nowrap;
+ overflow: hidden; text-overflow: ellipsis; opacity: 0.92;
+}
+.taste-chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.taste-chip {
+ border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+ padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
+ display: inline-flex; align-items: center; gap: 4px;
+ transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
+}
+.taste-chip:hover { background: var(--surface-hover); color: var(--text); }
+.taste-chip:active { transform: scale(0.96); }
+.taste-chip.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(207, 169, 122, 0.45); font-weight: 600; }
+.taste-chip.avoid.active { background: rgba(224, 123, 123, 0.15); color: var(--danger); border-color: rgba(224, 123, 123, 0.4); font-weight: 600; }
+.taste-input-row { display: flex; gap: 6px; align-items: center; }
+.taste-input-row .field-input { flex: 1; padding: 7px 11px; font-size: 13px; }
+.taste-genre-pick {
+ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+ max-height: 210px; overflow-y: auto; padding-right: 2px;
+}
+@media (min-width: 480px) { .taste-genre-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.taste-g-btn {
+ border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+ padding: 7px 8px; border-radius: 10px; font-size: 12px; cursor: pointer;
+ display: flex; align-items: center; gap: 5px; min-width: 0; text-align: left;
+ transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.taste-g-btn span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.taste-g-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(207, 169, 122, 0.45); font-weight: 600; }
+
 /* ==================== READER VIEW ==================== */
 .reader-view { display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
 .sidebar {
@@ -956,8 +1248,43 @@ button, input, textarea, select { font-family: inherit; }
  <div class="book-grid" id="bookGrid"></div>
  </main>
 
- <!-- TAB 2: ONLINE DISCOVER & SEARCH -->
+ <!-- TAB 2: ONLINE DISCOVER & SEARCH (TYT v10.0) -->
  <main class="shelf-container hidden" id="onlinePanel">
+ <div class="tyt-search-wrap">
+ <div class="tyt-search-row">
+ <div class="tyt-search-input-box">
+ <input type="search" class="search-box" id="onlineSearchInput" placeholder="Tìm tên truyện, tác giả trong kho...">
+ <button class="tyt-search-clear hidden" id="onlineSearchClearBtn" title="Xóa ô tìm kiếm">✕</button>
+ </div>
+ <button class="btn btn-primary" id="onlineSearchBtn">Tìm</button>
+ </div>
+ <div class="tyt-search-tray hidden" id="onlineSearchTray">
+ <div id="tytRecentSearchWrap" class="hidden">
+ <div class="tyt-tray-head">
+ <span>🕒 Tìm gần đây</span>
+ <button class="storage-link" id="clearSearchHistBtn">Xóa</button>
+ </div>
+ <div class="tyt-chip-row" id="tytRecentSearchChips" style="margin-top:6px;"></div>
+ </div>
+ <div>
+ <div class="tyt-tray-head">
+ <span>🔥 Gợi ý tìm nhanh</span>
+ <button class="storage-link" id="closeSearchTrayBtn">Đóng</button>
+ </div>
+ <div class="tyt-chip-row" id="tytHotSuggestChips" style="margin-top:6px;"></div>
+ </div>
+ </div>
+ </div>
+
+ <div class="tyt-subtabs" id="tytSubTabs">
+ <button class="tyt-subtab active" data-subtab="discover">✨ Khám phá</button>
+ <button class="tyt-subtab" data-subtab="ranking">🏆 BXH Hot</button>
+ <button class="tyt-subtab" data-subtab="genres">🗂 Thể loại</button>
+ <button class="tyt-subtab" data-subtab="full">✅ Full</button>
+ </div>
+
+ <!-- SUB-VIEW 1: TYT DISCOVER HOME -->
+ <div id="onlineDiscoverHome">
  <div id="onlineContinueSlot"></div>
  <div class="history-section hidden" id="onlineHistorySection">
  <div class="history-head">
@@ -966,27 +1293,35 @@ button, input, textarea, select { font-family: inherit; }
  </div>
  <div class="history-strip" id="onlineHistoryStrip"></div>
  </div>
- <div class="filter-bar">
- <div class="search-row">
- <input type="search" class="search-box" id="onlineSearchInput" placeholder="Gõ tên truyện hoặc tác giả để tìm trong kho...">
- <button class="btn btn-primary" id="onlineSearchBtn">Tìm</button>
- </div>
- <div class="prog-filter-row" id="onlineCatRow">
- <button class="pf-pill active" data-cat="hot">🔥 Truyện Hot</button>
- <button class="pf-pill" data-cat="full">✅ Truyện Full</button>
- <button class="pf-pill" data-cat="ngontinh_full">💕 Ngôn tình Full</button>
- <button class="pf-pill" data-cat="ngontinh">🌸 Ngôn tình</button>
- <button class="pf-pill" data-cat="new">✨ Mới cập nhật</button>
- <button class="pf-pill" data-cat="sac">🌶 Sắc</button>
+ <div id="tytTasteSlot"></div>
+ <div id="tytHomeShelves">
+ <div class="empty-state">Đang tải kệ truyện đề cử...</div>
  </div>
  </div>
- <div class="book-grid" id="onlineGrid">
- <div class="empty-state">Bấm chọn danh mục hoặc nhập tên truyện để tìm kiếm.</div>
+
+ <!-- SUB-VIEW 2: CATALOG / RANKING / GENRES / SEARCH / AUTHOR -->
+ <div id="onlineCatalogSection" class="hidden">
+ <div id="tytGenrePickerWrap" class="hidden">
+ <div class="tyt-genre-grid" id="tytGenreGrid"></div>
  </div>
- <div class="pager-bar hidden" id="onlinePagerBar">
- <button class="btn btn-sm" id="onlinePrevPageBtn">← Trang trước</button>
- <span class="pager-info" id="onlinePageInfo">Trang 1</span>
- <button class="btn btn-sm" id="onlineNextPageBtn">Trang sau →</button>
+ <div class="tyt-toolbar" id="tytCatalogToolbar">
+ <div class="tyt-toolbar-left">
+ <button class="btn btn-sm hidden" id="tytCatalogBackBtn">← Quay lại</button>
+ <span class="tyt-toolbar-title" id="tytCatalogTitle">🏆 Bảng Xếp Hạng Hot</span>
+ </div>
+ <div class="tyt-toolbar-right">
+ <div class="prog-filter-row" id="tytSubFilterRow" style="padding:0;"></div>
+ <div class="tyt-view-toggle" id="tytViewToggle">
+ <button class="tyt-view-btn active" data-vmode="grid" title="Dạng bìa sách 3 cột (TYT)">⊞ Bìa</button>
+ <button class="tyt-view-btn" data-vmode="list" title="Dạng danh sách chi tiết">☰ Chi tiết</button>
+ </div>
+ </div>
+ </div>
+ <div class="tyt-cover-grid" id="onlineGrid"></div>
+ <div class="tyt-loadmore-wrap hidden" id="onlineLoadMoreWrap">
+ <span id="onlineLoadMoreStatus"></span>
+ <button class="btn btn-sm" id="onlineLoadMoreBtn">Tải thêm truyện ↓</button>
+ </div>
  </div>
  </main>
 </section>
@@ -1004,6 +1339,11 @@ button, input, textarea, select { font-family: inherit; }
  </div>
  <div class="sidebar-search" id="tocSearchWrap">
  <input type="search" id="chapterSearch" placeholder="Lọc tên chương...">
+ <div class="toc-tools-row">
+ <button class="btn btn-sm" id="tocReverseBtn" title="Đảo thứ tự danh sách chương">↕ Cũ→Mới</button>
+ <input type="number" min="1" class="detail-jump-input" id="tocJumpNumInput" placeholder="Nhảy số C.">
+ <button class="btn btn-sm btn-primary" id="tocJumpGoBtn">Đi</button>
+ </div>
  </div>
  <div class="sidebar-offline-bar hidden" id="sideOfflineBar">
  <div class="modal-row-between">
@@ -1152,15 +1492,87 @@ button, input, textarea, select { font-family: inherit; }
  </div>
 </section>
 
-<div class="modal hidden" id="onlineDetailModal">
- <h3><span id="detailModalTitle">Đang tải...</span><button class="mini-close" id="closeDetailXBtn">✕</button></h3>
- <div id="detailModalBody">
+<div class="modal detail-sheet hidden" id="onlineDetailModal">
+ <div class="detail-sheet-head">
+ <button class="btn btn-ghost btn-sm" id="closeDetailBackBtn">← Quay lại</button>
+ <span class="detail-sheet-head-title" id="detailModalTitle">Chi tiết truyện</span>
+ <button class="mini-close" id="closeDetailXBtn">✕</button>
+ </div>
+ <div class="detail-sheet-scroll" id="detailModalBody">
  <div class="bm-empty">Đang kéo thông tin truyện từ kho...</div>
  </div>
 </div>
 
+<div class="modal hidden" id="tasteModal">
+ <h3><span>🎯 Tùy chỉnh Gu đọc của tôi</span><button class="mini-close" id="closeTasteXBtn">✕</button></h3>
+ <p>Web sẽ ưu tiên gợi ý truyện Online khớp thể loại, từ khóa và thói quen đọc của bạn, đồng thời tự lọc bỏ các yếu tố bạn không thích.</p>
+
+ <div class="modal-section">
+ <div class="modal-row-between">
+ <h4>1. Thể loại yêu thích</h4>
+ <span class="mini-label" id="tasteGenreCountLbl">Đã chọn 3</span>
+ </div>
+ <div class="taste-genre-pick" id="tasteFavGenreGrid"></div>
+ </div>
+
+ <div class="modal-section">
+ <h4>2. Trạng thái ưu tiên</h4>
+ <div class="seg-group" id="tasteStatusGroup">
+ <button class="seg-btn" data-ts="">Tất cả</button>
+ <button class="seg-btn" data-ts="full">✅ Chỉ truyện Full</button>
+ <button class="seg-btn" data-ts="ongoing">📖 Ưu tiên Đang ra</button>
+ </div>
+ </div>
+
+ <div class="modal-section">
+ <h4>3. Từ khóa / Mô-típ hợp gu (ưu tiên đẩy lên đầu)</h4>
+ <div class="taste-chip-grid" id="tasteLikePresetChips"></div>
+ <div class="taste-input-row">
+ <input type="text" class="field-input" id="tasteLikeInput" placeholder="Thêm từ khóa riêng (VD: chậm nhiệt, cưới trước yêu sau)...">
+ <button class="btn btn-sm" id="tasteAddLikeBtn">+ Thêm</button>
+ </div>
+ <div class="taste-chip-grid" id="tasteLikeCustomChips"></div>
+ </div>
+
+ <div class="modal-section">
+ <h4>4. Thể loại &amp; Từ khóa muốn né (lọc ẩn)</h4>
+ <div class="taste-chip-grid" id="tasteAvoidPresetChips"></div>
+ <div class="taste-input-row">
+ <input type="text" class="field-input" id="tasteAvoidInput" placeholder="Thêm từ khóa muốn né (VD: ngược tâm, hậu cung)...">
+ <button class="btn btn-sm btn-danger" id="tasteAddAvoidBtn">+ Né</button>
+ </div>
+ <div class="taste-chip-grid" id="tasteAvoidCustomChips"></div>
+ </div>
+
+ <div class="modal-section">
+ <div class="modal-row-between">
+ <div>
+ <h4>🧠 Tự học từ Kệ của tôi &amp; Lịch sử đọc</h4>
+ <p style="font-size:11.5px;">Tự ưu tiên tác giả &amp; thể loại bạn hay đọc hoặc đã lưu trên kệ.</p>
+ </div>
+ <button class="btn btn-sm" id="tasteAutoLearnBtn">Đang bật</button>
+ </div>
+ <div class="modal-row-between">
+ <div>
+ <h4>🙈 Ẩn truyện đã đọc / đã lưu trên kệ</h4>
+ <p style="font-size:11.5px;">Chỉ hiện truyện mới chưa có trong kệ và lịch sử đọc gần đây.</p>
+ </div>
+ <button class="btn btn-sm" id="tasteHideReadBtn">Đang bật</button>
+ </div>
+ <div class="modal-row-between hidden" id="tasteDismissedRow">
+ <span class="mini-label" id="tasteDismissedLbl">Đã ẩn 0 truyện không hợp gu</span>
+ <button class="btn btn-sm" id="tasteResetDismissedBtn">Khôi phục</button>
+ </div>
+ </div>
+
+ <div class="modal-actions">
+ <button class="btn" id="tasteResetDefaultBtn">Đặt mặc định</button>
+ <button class="btn btn-primary" id="tasteSaveApplyBtn">✓ Lưu gu &amp; Gợi ý lại</button>
+ </div>
+</div>
+
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v9.7)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v10.1)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -1385,7 +1797,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v9.7)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v10.1)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -1422,7 +1834,50 @@ button, input, textarea, select { font-family: inherit; }
 
 <script>
 (() => {
+ const APP_VERSION = 'v10.1';
  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2Hf4S1QdwdKz3QkTPbzaP162e50cWUuOGM2yHLjsSG7qHeDs0-r7UWgcxWjO5HkPMIg/exec";
+ const DEFAULT_GENRES = [
+ { slug: 'ngon-tinh', name: 'Ngôn Tình', icon: '💕' },
+ { slug: 'do-thi', name: 'Đô Thị · Hiện Đại', icon: '🏙' },
+ { slug: 'co-dai', name: 'Cổ Đại', icon: '🏯' },
+ { slug: 'sung', name: 'Sủng', icon: '🍯' },
+ { slug: 'nguoc', name: 'Ngược', icon: '🥀' },
+ { slug: 'xuyen-khong', name: 'Xuyên Không', icon: '🌀' },
+ { slug: 'trong-sinh', name: 'Trọng Sinh', icon: '⏳' },
+ { slug: 'dien-van', name: 'Điền Văn', icon: '🌾' },
+ { slug: 'trinh-tham', name: 'Trinh Thám', icon: '🔍' },
+ { slug: 'hai-huoc', name: 'Hài Hước', icon: '😄' },
+ { slug: 'linh-di', name: 'Linh Dị', icon: '🕯' },
+ { slug: 'sac', name: 'Sắc', icon: '🌶' },
+ { slug: 'cung-dau', name: 'Cung Đấu', icon: '👑' },
+ { slug: 'gia-dau', name: 'Gia Đấu', icon: '🏮' },
+ { slug: 'nu-cuong', name: 'Nữ Cường', icon: '⚔' },
+ { slug: 'nu-phu', name: 'Nữ Phụ', icon: '🎭' },
+ { slug: 'huyen-huyen', name: 'Huyền Huyễn', icon: '✨' },
+ { slug: 'tien-hiep', name: 'Tiên Hiệp', icon: '☁' },
+ { slug: 'kiem-hiep', name: 'Kiếm Hiệp', icon: '🗡' },
+ { slug: 'dam-my', name: 'Đam Mỹ', icon: '💙' },
+ { slug: 'bach-hop', name: 'Bách Hợp', icon: '🌸' },
+ { slug: 'vong-du', name: 'Võng Du', icon: '🎮' },
+ { slug: 'khoa-huyen', name: 'Khoa Huyễn', icon: '🚀' },
+ { slug: 'lich-su', name: 'Lịch Sử', icon: '📜' },
+ { slug: 'quan-su', name: 'Quân Sự', icon: '🎖' },
+ { slug: 'doan-van', name: 'Đoản Văn', icon: '📝' }
+ ];
+ const HOT_SEARCH_SUGGESTIONS = ['Ngôn tình sủng', 'Hiện đại', 'Cổ đại', 'Xuyên không', 'Trọng sinh', 'Điền văn', 'Trinh thám', 'Tổng tài'];
+ const TASTE_LIKE_PRESETS = ['chậm nhiệt', 'nhẹ nhàng', 'ngọt sủng', 'trưởng thành', 'cưới trước yêu sau', 'thanh mai trúc mã', 'hào môn', 'gương vỡ lại lành', 'nữ cường', 'phá án', 'điền văn', 'hài hước'];
+ const TASTE_AVOID_PRESETS = [
+ { type: 'genre', val: 'nguoc', label: 'Ngược' },
+ { type: 'genre', val: 'sac', label: 'Sắc' },
+ { type: 'genre', val: 'dam-my', label: 'Đam Mỹ' },
+ { type: 'genre', val: 'bach-hop', label: 'Bách Hợp' },
+ { type: 'genre', val: 'linh-di', label: 'Linh Dị' },
+ { type: 'genre', val: 'huyen-huyen', label: 'Huyền Huyễn' },
+ { type: 'genre', val: 'tien-hiep', label: 'Tiên Hiệp' },
+ { type: 'genre', val: 'kiem-hiep', label: 'Kiếm Hiệp' },
+ { type: 'keyword', val: 'mạt thế', label: 'Mạt thế' },
+ { type: 'keyword', val: 'hậu cung', label: 'Hậu cung' }
+ ];
  const ICON_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGF0lEQVR4nO3cO24cRxSF4TsDbYEUBAYyDOcOHMsr0CaYC4KWIhDKtQmuwIodeAkKCEHkIujAbqFFznTX49bz/F8qzkxRPKeruqe7DtaZi8urx9ZjQDkP93eH1mNYazoYwg6ztqWo/sGEHltql6HahxF8xKhVhOIfQvCRo3QRir05wYenUkVwf1OCj5K8i+D6Zl7hf/nqtcfboDPfv311eR/PEri8UU7wCbu2nFJ4FCH7DVLDvxV8ryMF+lLib55bgqwXx4b/3H8AgdfklYecEiS/MCb8p35RQo+13IykliDpRanhJ/QIkZqZlBJEvyA0/E8bTfgRIzU/sSWI+uGU8BN85EjJUkwJjqE/SPjRwjpDoZfMY5boQU2JDT/BRwmx+QqZCXZnAMKPXizZ8pwJgpdAWwg/aoktwZ7NAoQ0iPCjtpgS7GX4bAEIP3rmVYLkJRDhR2sey6GTBdg7+nMHJ3qzl8lzmc46Ceboj9ZyM/isAKFHf8KPXoQuhU5lO2oGYOmD3sVm9KcChH7pxdEfvQnN5NOMB88ALH3Qu5SrQj8KwG4OULHOusutEMCoggrA8gejiF0GHc1Y/kDPkvndGYBLnxhVSHaDzwFY/mAUMVnlJBjSKACkHTkBhqqLy6vHzRmAy58YVejl0Bc1BtPCpw9von7+l19/KzSScb19/7n1EIrjHABn3d5c2+3NdethFDVlAWKP/tg2cwmmKwDhL2PW2WC6AgAxpioAR//yZpsFpioA6pipBBQA0igAkswyC1AASKMAkEYBII0CQBoFgDQKAGkUANIoAKRRAEijAJBGASCNAkAaBYA0CgBpFADSKACkUQBIowCQNu3WiLWMvH3gLI815mAGyDBy+M3GH78HCpBolvDM8nukogCQRgESzbJ+nuX3SEUBMowentHH74GrQJkI0diYASCNAkAaBYA0CgBpFADSKACkUQBI43uATC3upeG7Bz/MABla3UimfgObJwqQqHUIW3/+LCgApFGARK3X4a0/fxYUIEOrEBJ+P1wFykQYx8YMAGkUANIoAKRRAEijAJBGASCNAkAaBYA0CgBpFADSKACkUQBIowCQRgEgjQJAGgWANAoAaRQA0igApFEASKMAkEYBII0CQBoFgDQKAGkUANIoAKRRAEijAJBGASCNAkAaBYA0CgBpFADSKACkUQBIowCQRgEgjQJAGgWANAoAaRQA0igApFEASKMAkEYBII0CQBoFgDQKAGkvWg+gF2/ff249hO7c3ly3HkJx8gV49/FL6yF0azkozFwElkCQJl0Ajv5hZl4eShcAoACQRgEgTf4q0JZ//v6r9RCq+f2PP1sPoQlmAEhjBtigelRUwgwAaRQASWb5bkC6AJ8+vGk9hCFwKwSwMsvR38zscHF59XjuH1++em1mZt+/fa02oFypR3Vui3ju1JF/pPCH5JerQP+beZrHedMV4N3HL6ztCxjpyB9jynMAljO+Zg2/2YQzAPzMHPzFtAWInwWYNRRtLoGWs+flbBoYRegVzOPD/d2hxoCA3jzc3x2mPAkGQlEASAsuAOcBGEVMVncLMNJtEMBaSHaPZv+dDBQfDdCRJfNBSyAuh2IUsTdwchIMaT8KwDIIKtZZD54BWAahdynPr/xUgNBZgBKgN6GZfJrxqHMALomid7EZfVaAvVmApRB6E7r0OZXtrKtAlACt5WbwZAFCZwGgFylHf7OMGYClEFrz2LXkbAFCrghRArQSE/6tLG/OAJQAPfIKv5nTrRCUALV4b9a2W4DQL8coAUqLDX9IdoPv/9naQnFtXQCuFsFDSqZCD9zBS6DYmcCM2QD5SobfLGIGWKTMBGbMBoiTmp/Yu5qTboEOLYEZSyLES81Myi39yc8ApJZgQRmwlpuR1OdZsh6CiSmB2flzAsqgySsPOQ9zZT8FFluCxdYJMoWYU4m/ee6TjC6PQaaWwIwrRepyDnYej/G6PgecU4Q1SjEnr5nd8/l19wfhvUoAnOK9eUOxnSAoAjyV2rWk+FYoFAE5Sm/XU20vIIqAGLX2qaq+GRZFwJbaG7Q13Q2OMsCs7a6E3W2HSCnm1tsWnP8CS4QnK07ug/sAAAAASUVORK5CYII=";
  const FONT_MAP = {
  lora: '"Lora", Georgia, serif',
@@ -1450,7 +1905,20 @@ button, input, textarea, select { font-family: inherit; }
  ONLINE_PROGRESS: 'tt_v7_online_progress',
  ONLINE_BOOKMARKS: 'tt_v8_online_bookmarks',
  ONLINE_HISTORY: 'tt_v8_online_history',
- ONLINE_BROWSE: 'tt_v8_online_browse'
+ ONLINE_BROWSE: 'tt_v8_online_browse',
+ ONLINE_SEARCH_HIST: 'tt_v10_search_hist',
+ ONLINE_VIEW_MODE: 'tt_v10_online_view',
+ TASTE_PROFILE: 'tt_v10_taste'
+ };
+ const DEFAULT_TASTE_PROFILE = {
+ genres: ['ngon-tinh', 'do-thi', 'co-dai'],
+ status: 'full',
+ likeKeywords: [],
+ avoidGenres: [],
+ avoidKeywords: [],
+ autoLearn: true,
+ hideRead: true,
+ dismissedUrls: []
  };
 
  const defaultSettings = {
@@ -1501,11 +1969,43 @@ button, input, textarea, select { font-family: inherit; }
  let onlineChapState = null;
  let onlineChapCache = new Map();
  let onlineDiscoverLoaded = false;
+ let onlineHomeCache = null;
+ let onlineGenres = DEFAULT_GENRES.slice();
+ let onlineSearchHist = loadJSON(LS.ONLINE_SEARCH_HIST, []);
+ if (!Array.isArray(onlineSearchHist)) onlineSearchHist = [];
+ let onlineViewMode = localStorage.getItem(LS.ONLINE_VIEW_MODE) === 'list' ? 'list' : 'grid';
  const savedOnlineBrowse = loadJSON(LS.ONLINE_BROWSE, {});
- let onlineMode = savedOnlineBrowse.mode === 'search' ? 'search' : 'list';
+ let onlineSubTab = savedOnlineBrowse.subTab || 'discover';
+ let onlineMode = savedOnlineBrowse.mode || 'discover';
  let onlineCat = savedOnlineBrowse.cat || 'hot';
+ let onlineGenreSlug = savedOnlineBrowse.genreSlug || 'ngon-tinh';
+ let onlineGenreName = savedOnlineBrowse.genreName || 'Ngôn Tình';
+ let onlineStatusFilter = savedOnlineBrowse.statusFilter || '';
  let onlineQuery = savedOnlineBrowse.query || '';
- let onlinePage = Math.max(1, Number(savedOnlineBrowse.page) || 1);
+ let onlineAuthorName = '';
+ let onlineAuthorUrl = '';
+ let onlinePage = 1;
+ let onlineTotalPages = 1;
+ let onlineHasMore = false;
+ let onlineLoadingPage = false;
+ let onlineCatalogItems = [];
+ let onlineCatalogSeq = 0;
+ let onlineGenrePickerOpen = true;
+ let onlineObserver = null;
+ let detailTocReversed = false;
+ let tocReversed = false;
+ let swRegRef = null;
+ let tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, loadJSON(LS.TASTE_PROFILE, DEFAULT_TASTE_PROFILE));
+ if (!Array.isArray(tasteProfile.genres)) tasteProfile.genres = DEFAULT_TASTE_PROFILE.genres.slice();
+ if (!Array.isArray(tasteProfile.likeKeywords)) tasteProfile.likeKeywords = [];
+ if (!Array.isArray(tasteProfile.avoidGenres)) tasteProfile.avoidGenres = [];
+ if (!Array.isArray(tasteProfile.avoidKeywords)) tasteProfile.avoidKeywords = [];
+ if (!Array.isArray(tasteProfile.dismissedUrls)) tasteProfile.dismissedUrls = [];
+ let tasteDraft = null;
+ let tasteRecItems = [];
+ let tasteRecPage = 1;
+ let tasteRecLoading = false;
+ let tasteRecSeed = 0;
  let lastMirrorHost = '';
  let prefetchedForChap = '';
  let offlineStatsCache = { totalCount: 0, totalBytes: 0, byBook: {} };
@@ -2198,7 +2698,7 @@ button, input, textarea, select { font-family: inherit; }
 
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const onlineCnt = Object.keys(onlineSavedMap).length;
- setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.7 · ${nowStr}`);
+ setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · ${APP_VERSION} · ${nowStr}`);
  if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
  }
 
@@ -2335,13 +2835,70 @@ button, input, textarea, select { font-family: inherit; }
  }
 
  function saveOnlineBrowseState() {
- saveJSON(LS.ONLINE_BROWSE, { mode: onlineMode, cat: onlineCat, query: onlineQuery, page: onlinePage });
+ saveJSON(LS.ONLINE_BROWSE, {
+ subTab: onlineSubTab,
+ mode: onlineMode,
+ cat: onlineCat,
+ genreSlug: onlineGenreSlug,
+ genreName: onlineGenreName,
+ statusFilter: onlineStatusFilter,
+ query: onlineQuery
+ });
  }
 
  function syncOnlineBrowseControls() {
  $('onlineSearchInput').value = onlineMode === 'search' ? onlineQuery : '';
- $('onlineCatRow').querySelectorAll('.pf-pill').forEach(p => {
- p.classList.toggle('active', onlineMode === 'list' && p.dataset.cat === onlineCat);
+ $('onlineSearchClearBtn').classList.toggle('hidden', !$('onlineSearchInput').value.trim());
+ $('tytSubTabs').querySelectorAll('.tyt-subtab').forEach(btn => {
+ btn.classList.toggle('active', btn.dataset.subtab === onlineSubTab && onlineMode !== 'search' && onlineMode !== 'author');
+ });
+ $('tytViewToggle').querySelectorAll('.tyt-view-btn').forEach(btn => {
+ btn.classList.toggle('active', btn.dataset.vmode === onlineViewMode);
+ });
+ renderSearchTray();
+ }
+
+ function addSearchHistory(q) {
+ const clean = String(q || '').trim();
+ if (!clean) return;
+ onlineSearchHist = [clean, ...onlineSearchHist.filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 8);
+ saveJSON(LS.ONLINE_SEARCH_HIST, onlineSearchHist);
+ renderSearchTray();
+ }
+
+ function renderSearchTray() {
+ const rWrap = $('tytRecentSearchWrap');
+ const rChips = $('tytRecentSearchChips');
+ if (onlineSearchHist.length) {
+ rWrap.classList.remove('hidden');
+ rChips.innerHTML = onlineSearchHist.map((term, i) => `
+ <span class="tyt-s-chip" data-sq="${escapeHtml(term)}">
+ <span>${escapeHtml(term)}</span>
+ <span class="tyt-s-chip-x" data-rm-sq="${i}" title="Xóa">✕</span>
+ </span>`).join('');
+ rChips.querySelectorAll('[data-sq]').forEach(el => {
+ el.onclick = (e) => {
+ if (e.target.closest('[data-rm-sq]')) return;
+ runOnlineSearch(el.dataset.sq);
+ };
+ });
+ rChips.querySelectorAll('[data-rm-sq]').forEach(el => {
+ el.onclick = (e) => {
+ e.stopPropagation();
+ onlineSearchHist.splice(Number(el.dataset.rmSq), 1);
+ saveJSON(LS.ONLINE_SEARCH_HIST, onlineSearchHist);
+ renderSearchTray();
+ };
+ });
+ } else {
+ rWrap.classList.add('hidden');
+ rChips.innerHTML = '';
+ }
+
+ const hChips = $('tytHotSuggestChips');
+ hChips.innerHTML = HOT_SEARCH_SUGGESTIONS.map(t => `<button class="tyt-s-chip" data-hq="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('');
+ hChips.querySelectorAll('[data-hq]').forEach(btn => {
+ btn.onclick = () => runOnlineSearch(btn.dataset.hq);
  });
  }
 
@@ -2413,93 +2970,103 @@ button, input, textarea, select { font-family: inherit; }
  syncOnlineBrowseControls();
  if (!onlineDiscoverLoaded) {
  onlineDiscoverLoaded = true;
- loadOnlineDiscover();
+ openOnlineSubTab(onlineSubTab || 'discover', false);
  } else {
  syncOnlineCardsBadges();
  }
  }
  }
 
- // ==================== ONLINE DISCOVER & DETAIL ====================
- let lastOnlineDiscoverItems = [];
-
- function syncOnlineCardsBadges() {
- const grid = $('onlineGrid');
- if (!grid || !lastOnlineDiscoverItems.length) return;
- grid.querySelectorAll('[data-quick-save]').forEach(btn => {
- const it = lastOnlineDiscoverItems[Number(btn.dataset.quickSave)];
- if (!it) return;
- const saved = !!onlineSavedMap[it.url];
- btn.classList.toggle('saved', saved);
- btn.textContent = saved ? '★' : '☆';
- btn.title = saved ? 'Đã nằm trên Kệ của tôi (bấm để bỏ)' : 'Thêm nhanh vào Kệ của tôi';
- });
- grid.querySelectorAll('[data-quick-dl]').forEach(btn => {
- const it = lastOnlineDiscoverItems[Number(btn.dataset.quickDl)];
- if (!it) return;
- const off = offlineStatsCache.byBook[it.url];
- const saved = onlineSavedMap[it.url];
- const isFull = saved && saved.fullDownloaded && off && off.count > 0;
- btn.classList.toggle('dl-done', !!(off && off.count > 0));
- btn.textContent = isFull ? `📥 ${off.count}C` : (off && off.count ? `↓ ${off.count}C` : '↓ Tải');
- btn.title = isFull ? `Đã tải trọn bộ (${off.count} chương) về Kệ` : 'Tải cả bộ truyện về Kệ của tôi';
- });
- }
-
- async function loadOnlineDiscover() {
- saveOnlineBrowseState();
- syncOnlineBrowseControls();
- const grid = $('onlineGrid');
- grid.innerHTML = '<div class="empty-state">Đang tải danh sách truyện từ kho...</div>';
- $('onlinePagerBar').classList.add('hidden');
- try {
- const data = onlineMode === 'search'
- ? await callNovelApi({ action: 'search', q: onlineQuery, page: onlinePage })
- : await callNovelApi({ action: 'list', cat: onlineCat, page: onlinePage });
-
- const items = data.items || [];
- lastOnlineDiscoverItems = items;
- if (!items.length) {
- grid.innerHTML = '<div class="empty-state">Không tìm thấy truyện nào khớp yêu cầu.</div>';
- return;
- }
- grid.innerHTML = items.map((it, idx) => {
+ // ==================== TYT ONLINE DISCOVER, CATALOG & DETAIL (v10.0) ====================
+ function renderTytCoverCardHtml(it, idx, opts = {}) {
  const saved = !!onlineSavedMap[it.url];
  const off = offlineStatsCache.byBook[it.url];
- const isFull = saved && onlineSavedMap[it.url].fullDownloaded && off && off.count > 0;
+ const rank = opts.showRank ? (idx + 1) : 0;
+ let topLeftBadge = '';
+ if (rank > 0) {
+ const rCls = rank === 1 ? 'tyt-rank-1' : (rank === 2 ? 'tyt-rank-2' : (rank === 3 ? 'tyt-rank-3' : 'tyt-rank-n'));
+ topLeftBadge = `<span class="tyt-badge-tl ${rCls}">#${rank}</span>`;
+ } else if (it.full) {
+ topLeftBadge = `<span class="tyt-badge-tl tyt-badge-full">FULL</span>`;
+ } else if (it.hot) {
+ topLeftBadge = `<span class="tyt-badge-tl tyt-badge-hot">HOT</span>`;
+ }
+ const topRightBadge = saved
+ ? `<span class="tyt-badge-tr" data-cover-saved="${escapeHtml(it.url)}">★</span>`
+ : (off && off.count ? `<span class="tyt-badge-tr">📥</span>` : '');
+ const coverInner = it.cover
+ ? `<img class="tyt-cover-img" src="${escapeHtml(it.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'tyt-cover-fb\\'>${escapeHtml((it.title || '?').slice(0, 18))}</div>'">`
+ : `<div class="tyt-cover-fb">${escapeHtml((it.title || '?').slice(0, 22))}</div>`;
+ const cap = it.full ? 'Hoàn thành' : (it.latest || '');
+ const reasonHtml = (opts.showReason && it._reason)
+ ? `<div class="tyt-match-tag">${escapeHtml(it._reason)}</div>`
+ : (it.author ? `<div class="tyt-card-author">${escapeHtml(it.author)}</div>` : '');
+ return `
+ <article class="tyt-cover-card" data-burl="${escapeHtml(it.url)}">
+ <div class="tyt-cover-box">
+ ${topLeftBadge}
+ ${topRightBadge}
+ ${coverInner}
+ ${cap ? `<div class="tyt-cover-cap">${escapeHtml(cap)}</div>` : ''}
+ </div>
+ <div class="tyt-card-title">${escapeHtml(it.title)}</div>
+ ${reasonHtml}
+ </article>`;
+ }
+
+ function renderTytListCardHtml(it, idx, opts = {}) {
+ const saved = !!onlineSavedMap[it.url];
+ const off = offlineStatsCache.byBook[it.url];
+ const isFullDl = saved && onlineSavedMap[it.url].fullDownloaded && off && off.count > 0;
+ const rank = opts.showRank ? (idx + 1) : 0;
+ const rankHtml = rank > 0
+ ? `<span class="online-rank-pill ${rank === 1 ? 'tyt-rank-1' : (rank === 2 ? 'tyt-rank-2' : (rank === 3 ? 'tyt-rank-3' : 'tyt-rank-n'))}">#${rank}</span>`
+ : '';
  const coverHtml = it.cover
  ? `<img class="online-cover" src="${escapeHtml(it.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
  : `<div class="online-cover-fallback">${escapeHtml((it.title || '?').charAt(0).toUpperCase())}</div>`;
+ const statusPill = it.full ? '<span class="status-badge online" style="font-size:10px;padding:1px 6px;">FULL</span>' : (it.hot ? '<span class="status-badge" style="font-size:10px;padding:1px 6px;">HOT</span>' : '');
  return `
- <article class="online-card" data-oidx="${idx}">
+ <article class="online-card" data-oidx="${idx}" data-burl="${escapeHtml(it.url)}">
  ${coverHtml}
  <div class="online-info">
  <div class="online-card-head">
+ <div style="display:flex;align-items:flex-start;min-width:0;flex:1;">
+ ${rankHtml}
  <div class="online-title">${escapeHtml(it.title)}</div>
+ </div>
  <div class="online-card-actions">
  <button class="online-quick-btn ${saved ? 'saved' : ''}" data-quick-save="${idx}" title="${saved ? 'Đã nằm trên Kệ của tôi (bấm để bỏ)' : 'Thêm nhanh vào Kệ của tôi'}">${saved ? '★' : '☆'}</button>
  </div>
  </div>
- ${it.author ? `<div class="online-meta">✍ ${escapeHtml(it.author)}</div>` : ''}
+ <div class="online-meta" style="display:flex;align-items:center;gap:6px;">
+ ${statusPill}
+ <span>${it.author ? '✍ ' + escapeHtml(it.author) : 'Kho truyện Online'}</span>
+ </div>
+ ${(opts.showReason && it._reason) ? `<div class="tyt-match-tag">🎯 ${escapeHtml(it._reason)}</div>` : ''}
  <div class="online-bottom">
  <span class="online-latest">${escapeHtml(it.latest || (it.full ? 'Trọn bộ' : 'Xem mục lục'))}</span>
- <button class="online-quick-btn ${off && off.count ? 'dl-done' : ''}" data-quick-dl="${idx}" title="${isFull ? 'Đã tải trọn bộ về Kệ' : 'Tải cả bộ truyện về Kệ của tôi'}">${isFull ? `📥 ${off.count}C` : (off && off.count ? `↓ ${off.count}C` : '↓ Tải')}</button>
+ <button class="online-quick-btn ${off && off.count ? 'dl-done' : ''}" data-quick-dl="${idx}" title="${isFullDl ? 'Đã tải trọn bộ về Kệ' : 'Tải cả bộ truyện về Kệ của tôi'}">${isFullDl ? `📥 ${off.count}C` : (off && off.count ? `↓ ${off.count}C` : '↓ Tải')}</button>
  </div>
  </div>
  </article>`;
- }).join('');
+ }
 
- grid.querySelectorAll('.online-card').forEach(card => {
+ function bindOnlineListItemEvents(container, itemsArr) {
+ container.querySelectorAll('.tyt-cover-card[data-burl]').forEach(card => {
+ card.onclick = () => openOnlineBookDetail(card.dataset.burl, 1);
+ });
+ container.querySelectorAll('.online-card[data-oidx]').forEach(card => {
  card.onclick = (e) => {
  if (e.target.closest('[data-quick-save]') || e.target.closest('[data-quick-dl]')) return;
- const it = items[Number(card.dataset.oidx)];
+ const it = itemsArr[Number(card.dataset.oidx)];
  if (it) openOnlineBookDetail(it.url, 1);
  };
  });
- grid.querySelectorAll('[data-quick-save]').forEach(btn => {
+ container.querySelectorAll('[data-quick-save]').forEach(btn => {
  btn.onclick = (e) => {
  e.stopPropagation();
- const it = items[Number(btn.dataset.quickSave)];
+ const it = itemsArr[Number(btn.dataset.quickSave)];
  if (!it) return;
  toggleSaveOnlineBook({
  url: it.url,
@@ -2513,10 +3080,10 @@ button, input, textarea, select { font-family: inherit; }
  syncOnlineCardsBadges();
  };
  });
- grid.querySelectorAll('[data-quick-dl]').forEach(btn => {
+ container.querySelectorAll('[data-quick-dl]').forEach(btn => {
  btn.onclick = (e) => {
  e.stopPropagation();
- const it = items[Number(btn.dataset.quickDl)];
+ const it = itemsArr[Number(btn.dataset.quickDl)];
  if (!it) return;
  startFullBookDownload({
  url: it.url,
@@ -2527,64 +3094,970 @@ button, input, textarea, select { font-family: inherit; }
  });
  };
  });
+ }
 
- $('onlinePagerBar').classList.remove('hidden');
- $('onlinePageInfo').textContent = 'Trang ' + onlinePage;
- $('onlinePrevPageBtn').disabled = onlinePage <= 1;
+ function syncOnlineCardsBadges() {
+ const grid = $('onlineGrid');
+ if (grid && onlineCatalogItems.length) {
+ grid.querySelectorAll('[data-quick-save]').forEach(btn => {
+ const it = onlineCatalogItems[Number(btn.dataset.quickSave)];
+ if (!it) return;
+ const saved = !!onlineSavedMap[it.url];
+ btn.classList.toggle('saved', saved);
+ btn.textContent = saved ? '★' : '☆';
+ btn.title = saved ? 'Đã nằm trên Kệ của tôi (bấm để bỏ)' : 'Thêm nhanh vào Kệ của tôi';
+ });
+ grid.querySelectorAll('[data-quick-dl]').forEach(btn => {
+ const it = onlineCatalogItems[Number(btn.dataset.quickDl)];
+ if (!it) return;
+ const off = offlineStatsCache.byBook[it.url];
+ const saved = onlineSavedMap[it.url];
+ const isFull = saved && saved.fullDownloaded && off && off.count > 0;
+ btn.classList.toggle('dl-done', !!(off && off.count > 0));
+ btn.textContent = isFull ? `📥 ${off.count}C` : (off && off.count ? `↓ ${off.count}C` : '↓ Tải');
+ });
+ }
+ // Also refresh home shelves if visible
+ if (onlineHomeCache && !$('onlineDiscoverHome').classList.contains('hidden')) {
+ renderOnlineDiscoverHome(onlineHomeCache);
+ }
+ }
+
+ function renderGenrePickerGrid() {
+ const grid = $('tytGenreGrid');
+ if (!grid) return;
+ grid.innerHTML = onlineGenres.map(g => `
+ <button class="tyt-genre-card ${onlineMode === 'genre' && onlineGenreSlug === g.slug ? 'active' : ''}" data-gslug="${escapeHtml(g.slug)}" data-gname="${escapeHtml(g.name)}">
+ <span>${g.icon || '📖'}</span><span>${escapeHtml(g.name)}</span>
+ </button>`).join('');
+ grid.querySelectorAll('.tyt-genre-card').forEach(btn => {
+ btn.onclick = () => {
+ onlineGenrePickerOpen = false;
+ openGenreCatalog(btn.dataset.gslug, btn.dataset.gname, onlineStatusFilter);
+ };
+ });
+ }
+
+ function openOnlineSubTab(tab, scrollTop = true) {
+ $('onlineSearchTray').classList.add('hidden');
+ onlineSubTab = tab;
+ if (tab === 'discover') {
+ onlineMode = 'discover';
+ $('onlineDiscoverHome').classList.remove('hidden');
+ $('onlineCatalogSection').classList.add('hidden');
+ syncOnlineBrowseControls();
+ saveOnlineBrowseState();
+ loadOnlineDiscoverHome();
+ } else if (tab === 'ranking') {
+ onlineMode = 'ranking';
+ if (!['hot', 'full', 'new'].includes(onlineCat)) onlineCat = 'hot';
+ $('onlineDiscoverHome').classList.add('hidden');
+ $('onlineCatalogSection').classList.remove('hidden');
+ $('tytGenrePickerWrap').classList.add('hidden');
+ syncOnlineBrowseControls();
+ loadOnlineCatalog(true);
+ } else if (tab === 'genres') {
+ onlineMode = 'genre';
+ onlineGenrePickerOpen = true;
+ $('onlineDiscoverHome').classList.add('hidden');
+ $('onlineCatalogSection').classList.remove('hidden');
+ $('tytGenrePickerWrap').classList.remove('hidden');
+ renderGenrePickerGrid();
+ syncOnlineBrowseControls();
+ loadOnlineCatalog(true);
+ } else if (tab === 'full') {
+ onlineMode = 'full';
+ onlineCat = 'full';
+ $('onlineDiscoverHome').classList.add('hidden');
+ $('onlineCatalogSection').classList.remove('hidden');
+ $('tytGenrePickerWrap').classList.add('hidden');
+ syncOnlineBrowseControls();
+ loadOnlineCatalog(true);
+ }
+ if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+
+ function openGenreCatalog(slug, name, status = '') {
+ onlineSubTab = 'genres';
+ onlineMode = 'genre';
+ onlineGenreSlug = slug || 'ngon-tinh';
+ const found = onlineGenres.find(g => g.slug === onlineGenreSlug);
+ onlineGenreName = name || (found ? found.name : slug);
+ onlineStatusFilter = status || '';
+ $('onlineDiscoverHome').classList.add('hidden');
+ $('onlineCatalogSection').classList.remove('hidden');
+ $('tytGenrePickerWrap').classList.toggle('hidden', !onlineGenrePickerOpen);
+ renderGenrePickerGrid();
+ syncOnlineBrowseControls();
+ loadOnlineCatalog(true);
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+
+ function runOnlineSearch(query) {
+ const q = String(query || '').trim();
+ $('onlineSearchTray').classList.add('hidden');
+ if (!q) { openOnlineSubTab('discover', false); return; }
+ addSearchHistory(q);
+ onlineMode = 'search';
+ onlineQuery = q;
+ $('onlineSearchInput').value = q;
+ $('onlineDiscoverHome').classList.add('hidden');
+ $('onlineCatalogSection').classList.remove('hidden');
+ $('tytGenrePickerWrap').classList.add('hidden');
+ syncOnlineBrowseControls();
+ loadOnlineCatalog(true);
+ }
+
+ function openAuthorBooks(authorName, authorUrl = '') {
+ if (!authorName && !authorUrl) return;
+ closeAllModals();
+ switchShelfMode('online');
+ $('onlineSearchTray').classList.add('hidden');
+ onlineMode = 'author';
+ onlineAuthorName = authorName || 'Tác giả';
+ onlineAuthorUrl = authorUrl || '';
+ $('onlineDiscoverHome').classList.add('hidden');
+ $('onlineCatalogSection').classList.remove('hidden');
+ $('tytGenrePickerWrap').classList.add('hidden');
+ syncOnlineBrowseControls();
+ loadOnlineCatalog(true);
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+
+ // ==================== PERSONALIZED TASTE RECOMMENDATION ENGINE (v10.1) ====================
+ function foldVi(s) {
+ return String(s || '')
+ .normalize('NFD')
+ .replace(/[\u0300-\u036f]/g, '')
+ .replace(/đ/g, 'd')
+ .replace(/Đ/g, 'D')
+ .toLowerCase()
+ .trim();
+ }
+
+ function genreSlugFromName(name) {
+ const nf = foldVi(name);
+ if (!nf) return '';
+ const found = onlineGenres.find(g => foldVi(g.name).includes(nf) || nf.includes(foldVi(g.name)) || g.slug === nf.replace(/\s+/g, '-'));
+ return found ? found.slug : '';
+ }
+
+ function getGenreLabelBySlug(slug) {
+ const g = onlineGenres.find(x => x.slug === slug);
+ return g ? g.name : slug;
+ }
+
+ function collectLearnedSignals() {
+ const authorScores = new Map();
+ const genreScores = new Map();
+ const readUrlSet = new Set();
+ const readTitleSet = new Set();
+
+ Object.values(onlineSavedMap).forEach(o => {
+ if (!o) return;
+ if (o.url) readUrlSet.add(normalizeChapPath(o.url));
+ if (o.title) readTitleSet.add(foldVi(o.title));
+ if (o.author) {
+ const a = foldVi(o.author);
+ if (a) authorScores.set(a, (authorScores.get(a) || 0) + 3);
+ }
+ (o.genres || []).forEach(g => {
+ const sl = genreSlugFromName(g);
+ if (sl) genreScores.set(sl, (genreScores.get(sl) || 0) + 2);
+ });
+ });
+
+ onlineHistory.forEach(h => {
+ if (!h) return;
+ if (h.bookUrl) readUrlSet.add(normalizeChapPath(h.bookUrl));
+ if (h.bookTitle) readTitleSet.add(foldVi(h.bookTitle));
+ if (h.author) {
+ const a = foldVi(h.author);
+ if (a) authorScores.set(a, (authorScores.get(a) || 0) + 1.5);
+ }
+ });
+
+ books.forEach(b => {
+ const d = getBookDisplay(b);
+ if (d.title) readTitleSet.add(foldVi(d.title));
+ if (d.author) {
+ const a = foldVi(d.author);
+ if (a) authorScores.set(a, (authorScores.get(a) || 0) + 1);
+ }
+ (d.tags || []).forEach(t => {
+ const sl = genreSlugFromName(t);
+ if (sl) genreScores.set(sl, (genreScores.get(sl) || 0) + 1.5);
+ });
+ });
+
+ const topLearnedGenres = Array.from(genreScores.entries())
+ .sort((a, b) => b[1] - a[1])
+ .map(x => x[0]);
+
+ return { authorScores, genreScores, topLearnedGenres, readUrlSet, readTitleSet };
+ }
+
+ function getEffectiveTasteGenres(learned) {
+ const avoidSet = new Set(tasteProfile.avoidGenres || []);
+ const list = (tasteProfile.genres || []).filter(g => !avoidSet.has(g));
+ if (tasteProfile.autoLearn && learned && learned.topLearnedGenres.length) {
+ learned.topLearnedGenres.forEach(sl => {
+ if (!avoidSet.has(sl) && !list.includes(sl) && list.length < 4) list.push(sl);
+ });
+ }
+ return list.length ? list.slice(0, 4) : ['ngon-tinh', 'do-thi', 'co-dai'];
+ }
+
+ function scoreAndFilterRecommendations(rawItems, learned, seed = 0) {
+ const favGenreSet = new Set(tasteProfile.genres || []);
+ const avoidGenreSet = new Set(tasteProfile.avoidGenres || []);
+ const dismissedSet = new Set((tasteProfile.dismissedUrls || []).map(normalizeChapPath));
+ const likeKws = (tasteProfile.likeKeywords || []).map(k => ({ raw: k, norm: foldVi(k) })).filter(k => k.norm.length >= 2);
+ const avoidKws = (tasteProfile.avoidKeywords || []).map(foldVi).filter(Boolean);
+ const avoidGenreTerms = (tasteProfile.avoidGenres || []).map(sl => foldVi(getGenreLabelBySlug(sl))).filter(Boolean);
+
+ const seen = new Set();
+ const scored = [];
+
+ (rawItems || []).forEach((item, idx) => {
+ if (!item || !item.url || !item.title) return;
+ const pathKey = normalizeChapPath(item.url);
+ if (seen.has(pathKey)) return;
+ seen.add(pathKey);
+
+ if (dismissedSet.has(pathKey)) return;
+
+ const titleNorm = foldVi(item.title);
+ const authNorm = foldVi(item.author || '');
+ const latestNorm = foldVi(item.latest || '');
+ const hay = `${titleNorm} ${authNorm} ${latestNorm}`;
+
+ if (tasteProfile.hideRead && (learned.readUrlSet.has(pathKey) || learned.readTitleSet.has(titleNorm))) {
+ return;
+ }
+
+ const mGenres = Array.isArray(item.matchedGenres) ? item.matchedGenres : [];
+ if (mGenres.some(g => avoidGenreSet.has(g))) return;
+ if (avoidKws.some(kw => hay.includes(kw))) return;
+ if (avoidGenreTerms.some(term => term.length >= 3 && titleNorm.includes(term))) return;
+
+ if (tasteProfile.status === 'full' && item.full === false && !mGenres.length) return;
+
+ let score = 10;
+ const reasons = [];
+
+ const matchedFavGenres = mGenres.filter(g => favGenreSet.has(g));
+ if (matchedFavGenres.length) {
+ score += 30 + matchedFavGenres.length * 8;
+ reasons.push(getGenreLabelBySlug(matchedFavGenres[0]));
+ } else if (mGenres.length) {
+ score += 18;
+ reasons.push(getGenreLabelBySlug(mGenres[0]));
+ }
+
+ const mKws = Array.isArray(item.matchedKeywords) ? item.matchedKeywords : [];
+ const hitLikeKw = mKws[0] || (likeKws.find(k => hay.includes(k.norm)) || {}).raw || '';
+ if (hitLikeKw) {
+ score += 36;
+ reasons.unshift('Khớp: ' + hitLikeKw);
+ }
+
+ if (tasteProfile.autoLearn && authNorm && learned.authorScores.has(authNorm)) {
+ score += 28;
+ reasons.unshift('Cùng tác giả bạn đọc');
+ } else if (tasteProfile.autoLearn) {
+ const learnedHit = mGenres.find(g => learned.genreScores.has(g));
+ if (learnedHit && !matchedFavGenres.length) {
+ score += 16;
+ reasons.push('Từ tủ truyện của bạn');
+ }
+ }
+
+ if (tasteProfile.status === 'full' && item.full) score += 14;
+ else if (tasteProfile.status === 'ongoing' && !item.full) score += 10;
+ if (item.hot) score += 6;
+
+ const hash = ((idx + 1) * 2654435761 + seed * 1013904223) >>> 0;
+ const jitter = (hash % 11);
+
+ const clone = Object.assign({}, item, {
+ _score: score + jitter,
+ _reason: reasons[0] || (item.full ? 'Truyện Full đề cử' : 'Hợp gu của bạn')
+ });
+ scored.push(clone);
+ });
+
+ scored.sort((a, b) => b._score - a._score);
+ return scored;
+ }
+
+ async function fetchTasteRecommendations(page = 1) {
+ const learned = collectLearnedSignals();
+ const effGenres = getEffectiveTasteGenres(learned);
+ const likeKws = (tasteProfile.likeKeywords || []).slice(0, 2);
+ const st = tasteProfile.status === 'full' ? 'full' : '';
+
+ let rawItems = [];
+ let hasMore = false;
+
+ try {
+ const data = await callNovelApi({
+ action: 'recommend',
+ genres: effGenres.join(','),
+ status: st,
+ keywords: likeKws.join(','),
+ page
+ });
+ rawItems = data.items || [];
+ hasMore = !!data.hasMore;
+ } catch (e) {
+ // Fallback if Apps Script hasn't been updated to v10.1 yet
+ const tasks = [];
+ effGenres.slice(0, 2).forEach(sl => {
+ tasks.push(
+ callNovelApi({ action: 'list', genre: sl, status: st, page })
+ .catch(() => {
+ const legacy = sl === 'ngon-tinh' ? (st === 'full' ? 'ngontinh_full' : 'ngontinh') : (st === 'full' ? 'full' : 'hot');
+ return callNovelApi({ action: 'list', cat: legacy, page });
+ })
+ .then(r => (r.items || []).map(it => Object.assign({}, it, { matchedGenres: [sl] })))
+ .catch(() => [])
+ );
+ });
+ if (likeKws[0]) {
+ tasks.push(
+ callNovelApi({ action: 'search', q: likeKws[0], page })
+ .then(r => (r.items || []).map(it => Object.assign({}, it, { matchedKeywords: [likeKws[0]] })))
+ .catch(() => [])
+ );
+ }
+ const results = await Promise.all(tasks);
+ results.forEach(arr => { rawItems = rawItems.concat(arr); });
+ hasMore = rawItems.length >= 15;
+ }
+
+ const ranked = scoreAndFilterRecommendations(rawItems, learned, tasteRecSeed + page);
+ return { items: ranked, hasMore };
+ }
+
+ function renderTasteShelf() {
+ const slot = $('tytTasteSlot');
+ if (!slot) return;
+
+ const favLabels = (tasteProfile.genres || []).slice(0, 3).map(getGenreLabelBySlug);
+ const kwLabels = (tasteProfile.likeKeywords || []).slice(0, 2);
+ const statusTag = tasteProfile.status === 'full' ? 'Chỉ Full' : (tasteProfile.status === 'ongoing' ? 'Đang ra' : '');
+ const summaryPills = [
+ ...favLabels.map(t => `<span class="tyt-taste-pill">${escapeHtml(t)}</span>`),
+ ...kwLabels.map(t => `<span class="tyt-taste-pill">#${escapeHtml(t)}</span>`),
+ statusTag ? `<span class="tyt-taste-pill muted">${statusTag}</span>` : '',
+ tasteProfile.autoLearn ? `<span class="tyt-taste-pill muted">🧠 Tự học</span>` : ''
+ ].filter(Boolean).join('');
+
+ let bodyHtml = '';
+ if (tasteRecLoading && !tasteRecItems.length) {
+ bodyHtml = '<div class="empty-state" style="padding:20px 10px;">Đang chọn truyện hợp gu cho bạn...</div>';
+ } else if (!tasteRecItems.length) {
+ bodyHtml = '<div class="empty-state" style="padding:18px 10px;">Chưa có truyện khớp bộ lọc hiện tại.<br><button class="btn btn-sm btn-primary" id="tasteEmptyEditBtn" style="margin-top:8px;">⚙ Chỉnh lại gu</button></div>';
+ } else {
+ bodyHtml = `<div class="tyt-hscroll">${tasteRecItems.slice(0, 12).map((it, i) => renderTytCoverCardHtml(it, i, { showReason: true })).join('')}</div>`;
+ }
+
+ slot.innerHTML = `
+ <section class="tyt-taste-box">
+ <div class="tyt-taste-head">
+ <div class="tyt-shelf-title">🎯 Đề xuất theo gu</div>
+ <div class="tyt-taste-actions">
+ <button class="btn btn-sm" id="tasteShuffleBtn" title="Đổi loạt truyện gợi ý khác">${tasteRecLoading ? '…' : '🎲 Đổi'}</button>
+ <button class="btn btn-sm btn-primary" id="tasteOpenModalBtn">⚙ Chỉnh gu</button>
+ <button class="tyt-shelf-more" id="tasteMoreBtn">Xem hết ›</button>
+ </div>
+ </div>
+ <div class="tyt-taste-tags">${summaryPills || '<span class="tyt-taste-pill muted">Bấm Chỉnh gu để chọn sở thích</span>'}</div>
+ ${bodyHtml}
+ </section>`;
+
+ slot.querySelectorAll('.tyt-cover-card[data-burl]').forEach(card => {
+ card.onclick = () => openOnlineBookDetail(card.dataset.burl, 1);
+ });
+ if ($('tasteOpenModalBtn')) $('tasteOpenModalBtn').onclick = openTasteModal;
+ if ($('tasteEmptyEditBtn')) $('tasteEmptyEditBtn').onclick = openTasteModal;
+ if ($('tasteShuffleBtn')) {
+ $('tasteShuffleBtn').onclick = () => {
+ tasteRecSeed++;
+ tasteRecPage = (tasteRecPage % 5) + 1;
+ loadTasteShelf(true);
+ };
+ }
+ if ($('tasteMoreBtn')) $('tasteMoreBtn').onclick = openRecommendCatalog;
+ }
+
+ async function loadTasteShelf(forceRefresh = false) {
+ if (tasteRecItems.length && !forceRefresh) {
+ renderTasteShelf();
+ return;
+ }
+ tasteRecLoading = true;
+ renderTasteShelf();
+ try {
+ const res = await fetchTasteRecommendations(tasteRecPage);
+ tasteRecItems = res.items || [];
+ } catch {
+ // Keep existing if transient error
+ }
+ tasteRecLoading = false;
+ renderTasteShelf();
+ }
+
+ function openRecommendCatalog() {
+ $('onlineSearchTray').classList.add('hidden');
+ onlineMode = 'recommend';
+ $('onlineDiscoverHome').classList.add('hidden');
+ $('onlineCatalogSection').classList.remove('hidden');
+ $('tytGenrePickerWrap').classList.add('hidden');
+ syncOnlineBrowseControls();
+ loadOnlineCatalog(true);
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+
+ function isBookDismissed(url) {
+ const key = normalizeChapPath(url);
+ return (tasteProfile.dismissedUrls || []).some(u => normalizeChapPath(u) === key);
+ }
+
+ function toggleDismissBook(url) {
+ if (!url) return false;
+ const key = normalizeChapPath(url);
+ const idx = (tasteProfile.dismissedUrls || []).findIndex(u => normalizeChapPath(u) === key);
+ let dismissedNow = false;
+ if (idx >= 0) {
+ tasteProfile.dismissedUrls.splice(idx, 1);
+ showToast('Đã bỏ ẩn — truyện có thể xuất hiện lại trong đề xuất');
+ } else {
+ tasteProfile.dismissedUrls.unshift(url);
+ tasteProfile.dismissedUrls = tasteProfile.dismissedUrls.slice(0, 100);
+ dismissedNow = true;
+ showToast('👎 Đã ẩn khỏi Đề xuất theo gu');
+ }
+ saveJSON(LS.TASTE_PROFILE, tasteProfile);
+ tasteRecItems = tasteRecItems.filter(it => normalizeChapPath(it.url) !== key);
+ renderTasteShelf();
+ if (onlineMode === 'recommend') {
+ onlineCatalogItems = onlineCatalogItems.filter(it => normalizeChapPath(it.url) !== key);
+ renderCatalogGridItems();
+ }
+ return dismissedNow;
+ }
+
+ function openTasteModal() {
+ tasteDraft = {
+ genres: (tasteProfile.genres || []).slice(),
+ status: tasteProfile.status || '',
+ likeKeywords: (tasteProfile.likeKeywords || []).slice(),
+ avoidGenres: (tasteProfile.avoidGenres || []).slice(),
+ avoidKeywords: (tasteProfile.avoidKeywords || []).slice(),
+ autoLearn: tasteProfile.autoLearn !== false,
+ hideRead: tasteProfile.hideRead !== false,
+ dismissedUrls: (tasteProfile.dismissedUrls || []).slice()
+ };
+ renderTasteModal();
+ openModal('tasteModal');
+ }
+
+ function renderTasteModal() {
+ if (!tasteDraft) return;
+ $('tasteGenreCountLbl').textContent = `Đã chọn ${tasteDraft.genres.length}`;
+ const gBox = $('tasteFavGenreGrid');
+ gBox.innerHTML = onlineGenres.map(g => `
+ <button class="taste-g-btn ${tasteDraft.genres.includes(g.slug) ? 'active' : ''}" data-tfg="${escapeHtml(g.slug)}">
+ <span>${g.icon || '📖'}</span><span>${escapeHtml(g.name)}</span>
+ </button>`).join('');
+ gBox.querySelectorAll('[data-tfg]').forEach(btn => {
+ btn.onclick = () => {
+ const sl = btn.dataset.tfg;
+ if (tasteDraft.genres.includes(sl)) {
+ tasteDraft.genres = tasteDraft.genres.filter(x => x !== sl);
+ } else {
+ tasteDraft.genres.push(sl);
+ tasteDraft.avoidGenres = tasteDraft.avoidGenres.filter(x => x !== sl);
+ }
+ renderTasteModal();
+ };
+ });
+
+ $('tasteStatusGroup').querySelectorAll('[data-ts]').forEach(btn => {
+ btn.classList.toggle('active', btn.dataset.ts === tasteDraft.status);
+ btn.onclick = () => { tasteDraft.status = btn.dataset.ts; renderTasteModal(); };
+ });
+
+ const lpBox = $('tasteLikePresetChips');
+ lpBox.innerHTML = TASTE_LIKE_PRESETS.map(kw => {
+ const active = tasteDraft.likeKeywords.some(x => foldVi(x) === foldVi(kw));
+ return `<button class="taste-chip ${active ? 'active' : ''}" data-tlp="${escapeHtml(kw)}">${active ? '✓ ' : '+ '}${escapeHtml(kw)}</button>`;
+ }).join('');
+ lpBox.querySelectorAll('[data-tlp]').forEach(btn => {
+ btn.onclick = () => {
+ const kw = btn.dataset.tlp;
+ const idx = tasteDraft.likeKeywords.findIndex(x => foldVi(x) === foldVi(kw));
+ if (idx >= 0) tasteDraft.likeKeywords.splice(idx, 1);
+ else tasteDraft.likeKeywords.push(kw);
+ renderTasteModal();
+ };
+ });
+
+ const presetNorms = new Set(TASTE_LIKE_PRESETS.map(foldVi));
+ const customLikes = tasteDraft.likeKeywords.filter(k => !presetNorms.has(foldVi(k)));
+ $('tasteLikeCustomChips').innerHTML = customLikes.map(kw =>
+ `<button class="taste-chip active" data-rm-tlk="${escapeHtml(kw)}">${escapeHtml(kw)} ✕</button>`
+ ).join('');
+ $('tasteLikeCustomChips').querySelectorAll('[data-rm-tlk]').forEach(btn => {
+ btn.onclick = () => {
+ tasteDraft.likeKeywords = tasteDraft.likeKeywords.filter(x => x !== btn.dataset.rmTlk);
+ renderTasteModal();
+ };
+ });
+
+ const apBox = $('tasteAvoidPresetChips');
+ apBox.innerHTML = TASTE_AVOID_PRESETS.map(p => {
+ const active = p.type === 'genre'
+ ? tasteDraft.avoidGenres.includes(p.val)
+ : tasteDraft.avoidKeywords.some(x => foldVi(x) === foldVi(p.val));
+ return `<button class="taste-chip avoid ${active ? 'active' : ''}" data-tap-type="${p.type}" data-tap-val="${escapeHtml(p.val)}">${active ? '✕ ' : ''}${escapeHtml(p.label)}</button>`;
+ }).join('');
+ apBox.querySelectorAll('[data-tap-val]').forEach(btn => {
+ btn.onclick = () => {
+ const tp = btn.dataset.tapType;
+ const v = btn.dataset.tapVal;
+ if (tp === 'genre') {
+ if (tasteDraft.avoidGenres.includes(v)) tasteDraft.avoidGenres = tasteDraft.avoidGenres.filter(x => x !== v);
+ else {
+ tasteDraft.avoidGenres.push(v);
+ tasteDraft.genres = tasteDraft.genres.filter(x => x !== v);
+ }
+ } else {
+ const idx = tasteDraft.avoidKeywords.findIndex(x => foldVi(x) === foldVi(v));
+ if (idx >= 0) tasteDraft.avoidKeywords.splice(idx, 1);
+ else tasteDraft.avoidKeywords.push(v);
+ }
+ renderTasteModal();
+ };
+ });
+
+ const avoidPresetKwNorms = new Set(TASTE_AVOID_PRESETS.filter(p => p.type === 'keyword').map(p => foldVi(p.val)));
+ const customAvoids = tasteDraft.avoidKeywords.filter(k => !avoidPresetKwNorms.has(foldVi(k)));
+ $('tasteAvoidCustomChips').innerHTML = customAvoids.map(kw =>
+ `<button class="taste-chip avoid active" data-rm-tak="${escapeHtml(kw)}">${escapeHtml(kw)} ✕</button>`
+ ).join('');
+ $('tasteAvoidCustomChips').querySelectorAll('[data-rm-tak]').forEach(btn => {
+ btn.onclick = () => {
+ tasteDraft.avoidKeywords = tasteDraft.avoidKeywords.filter(x => x !== btn.dataset.rmTak);
+ renderTasteModal();
+ };
+ });
+
+ $('tasteAutoLearnBtn').textContent = tasteDraft.autoLearn ? 'Đang bật' : 'Đang tắt';
+ $('tasteAutoLearnBtn').classList.toggle('btn-primary', tasteDraft.autoLearn);
+ $('tasteHideReadBtn').textContent = tasteDraft.hideRead ? 'Đang bật' : 'Đang tắt';
+ $('tasteHideReadBtn').classList.toggle('btn-primary', tasteDraft.hideRead);
+
+ const dCnt = tasteDraft.dismissedUrls.length;
+ $('tasteDismissedRow').classList.toggle('hidden', dCnt === 0);
+ $('tasteDismissedLbl').textContent = `Đã ẩn ${dCnt} truyện không hợp gu`;
+ }
+
+ async function loadOnlineDiscoverHome(forceRefresh = false) {
+ loadTasteShelf(forceRefresh);
+ const box = $('tytHomeShelves');
+ if (onlineHomeCache && !forceRefresh) {
+ renderOnlineDiscoverHome(onlineHomeCache);
+ return;
+ }
+ box.innerHTML = '<div class="empty-state">Đang tải kệ truyện đề cử kiểu TYT...</div>';
+ try {
+ let data = null;
+ try {
+ data = await callNovelApi({ action: 'home' });
+ if (Array.isArray(data.genres) && data.genres.length) onlineGenres = data.genres;
+ } catch (e) {
+ // Graceful fallback if user has not updated Apps Script to v10 yet
+ const [hotR, ntR, fullR, newR] = await Promise.all([
+ callNovelApi({ action: 'list', cat: 'hot', page: 1 }).catch(() => ({ items: [] })),
+ callNovelApi({ action: 'list', cat: 'ngontinh_full', page: 1 }).catch(() => ({ items: [] })),
+ callNovelApi({ action: 'list', cat: 'full', page: 1 }).catch(() => ({ items: [] })),
+ callNovelApi({ action: 'list', cat: 'new', page: 1 }).catch(() => ({ items: [] }))
+ ]);
+ data = {
+ ok: true,
+ shelves: {
+ topHot: (hotR.items || []).slice(0, 12),
+ ngonTinhFull: (ntR.items || []).slice(0, 12),
+ fullPick: (fullR.items || []).slice(0, 12),
+ newUpdate: (newR.items || []).slice(0, 10)
+ }
+ };
+ }
+ onlineHomeCache = data;
+ renderOnlineDiscoverHome(data);
  } catch (err) {
- grid.innerHTML = `<div class="empty-state">Không tải được kho truyện.<br><small>${escapeHtml(err.message)}</small><br><br><button class="btn btn-sm btn-primary" id="retryOnlineBtn">Thử lại</button></div>`;
- const rb = $('retryOnlineBtn');
- if (rb) rb.onclick = loadOnlineDiscover;
+ box.innerHTML = `<div class="empty-state">Không tải được kho truyện.<br><small>${escapeHtml(err.message)}</small><br><br><button class="btn btn-sm btn-primary" id="retryHomeBtn">Thử lại</button></div>`;
+ const rb = $('retryHomeBtn');
+ if (rb) rb.onclick = () => loadOnlineDiscoverHome(true);
  }
  }
 
- async function openOnlineBookDetail(bookUrl, tocPage = 1) {
- $('detailModalTitle').textContent = 'Đang tải thông tin truyện...';
- $('detailModalBody').innerHTML = '<div class="bm-empty">Đang kéo mục lục từ kho...</div>';
+ function renderOnlineDiscoverHome(data) {
+ const box = $('tytHomeShelves');
+ const sh = (data && data.shelves) || {};
+ const topHot = sh.topHot || [];
+ const ntFull = sh.ngonTinhFull || [];
+ const fullPick = sh.fullPick || [];
+ const newUp = sh.newUpdate || [];
+
+ const quickGenres = onlineGenres.slice(0, 12);
+
+ box.innerHTML = `
+ ${topHot.length ? `
+ <section class="tyt-shelf">
+ <div class="tyt-shelf-head">
+ <div class="tyt-shelf-title">🔥 Bảng Xếp Hạng Hot</div>
+ <button class="tyt-shelf-more" id="homeMoreHot">Xem BXH ›</button>
+ </div>
+ <div class="tyt-hscroll">${topHot.map((it, i) => renderTytCoverCardHtml(it, i, { showRank: true })).join('')}</div>
+ </section>` : ''}
+
+ ${ntFull.length ? `
+ <section class="tyt-shelf">
+ <div class="tyt-shelf-head">
+ <div class="tyt-shelf-title">💕 Ngôn Tình Full Chọn Lọc</div>
+ <button class="tyt-shelf-more" id="homeMoreNtFull">Xem thêm ›</button>
+ </div>
+ <div class="tyt-hscroll">${ntFull.map((it, i) => renderTytCoverCardHtml(it, i)).join('')}</div>
+ </section>` : ''}
+
+ <section class="tyt-shelf">
+ <div class="tyt-shelf-head">
+ <div class="tyt-shelf-title">🗂 Khám Phá Thể Loại</div>
+ <button class="tyt-shelf-more" id="homeMoreGenres">Tất cả (${onlineGenres.length}) ›</button>
+ </div>
+ <div class="tyt-genre-grid">
+ ${quickGenres.map(g => `<button class="tyt-genre-card" data-hgslug="${escapeHtml(g.slug)}" data-hgname="${escapeHtml(g.name)}"><span>${g.icon || '📖'}</span><span>${escapeHtml(g.name)}</span></button>`).join('')}
+ </div>
+ </section>
+
+ ${fullPick.length ? `
+ <section class="tyt-shelf">
+ <div class="tyt-shelf-head">
+ <div class="tyt-shelf-title">✅ Truyện Full Đáng Đọc</div>
+ <button class="tyt-shelf-more" id="homeMoreFull">Xem thêm ›</button>
+ </div>
+ <div class="tyt-hscroll">${fullPick.map((it, i) => renderTytCoverCardHtml(it, i)).join('')}</div>
+ </section>` : ''}
+
+ ${newUp.length ? `
+ <section class="tyt-shelf">
+ <div class="tyt-shelf-head">
+ <div class="tyt-shelf-title">✨ Mới Cập Nhật</div>
+ <button class="tyt-shelf-more" id="homeMoreNew">Xem tất cả ›</button>
+ </div>
+ <div class="book-grid" id="homeNewGrid">${newUp.map((it, i) => renderTytListCardHtml(it, i)).join('')}</div>
+ </section>` : ''}
+ `;
+
+ box.querySelectorAll('.tyt-cover-card[data-burl]').forEach(card => {
+ card.onclick = () => openOnlineBookDetail(card.dataset.burl, 1);
+ });
+ box.querySelectorAll('[data-hgslug]').forEach(btn => {
+ btn.onclick = () => {
+ onlineGenrePickerOpen = false;
+ openGenreCatalog(btn.dataset.hgslug, btn.dataset.hgname, '');
+ };
+ });
+ const homeNewGrid = $('homeNewGrid');
+ if (homeNewGrid) bindOnlineListItemEvents(homeNewGrid, newUp);
+
+ if ($('homeMoreHot')) $('homeMoreHot').onclick = () => { onlineCat = 'hot'; openOnlineSubTab('ranking'); };
+ if ($('homeMoreNtFull')) $('homeMoreNtFull').onclick = () => { onlineGenrePickerOpen = false; openGenreCatalog('ngon-tinh', 'Ngôn Tình', 'full'); };
+ if ($('homeMoreGenres')) $('homeMoreGenres').onclick = () => openOnlineSubTab('genres');
+ if ($('homeMoreFull')) $('homeMoreFull').onclick = () => openOnlineSubTab('full');
+ if ($('homeMoreNew')) $('homeMoreNew').onclick = () => { onlineCat = 'new'; openOnlineSubTab('ranking'); };
+ }
+
+ function renderCatalogToolbar() {
+ const titleEl = $('tytCatalogTitle');
+ const backBtn = $('tytCatalogBackBtn');
+ const filterRow = $('tytSubFilterRow');
+
+ const showBack = (onlineMode === 'search' || onlineMode === 'author' || onlineMode === 'recommend');
+ backBtn.classList.toggle('hidden', !showBack);
+
+ if (onlineMode === 'ranking') {
+ const labels = { hot: '🏆 Bảng Xếp Hạng Hot', full: '🏆 Top Truyện Full', new: '✨ Mới Cập Nhật' };
+ titleEl.textContent = labels[onlineCat] || '🏆 Bảng Xếp Hạng';
+ filterRow.innerHTML = `
+ <button class="pf-pill ${onlineCat === 'hot' ? 'active' : ''}" data-rcat="hot">🔥 Hot</button>
+ <button class="pf-pill ${onlineCat === 'full' ? 'active' : ''}" data-rcat="full">✅ Full</button>
+ <button class="pf-pill ${onlineCat === 'new' ? 'active' : ''}" data-rcat="new">✨ Mới</button>`;
+ filterRow.querySelectorAll('[data-rcat]').forEach(b => {
+ b.onclick = () => { onlineCat = b.dataset.rcat; loadOnlineCatalog(true); };
+ });
+ } else if (onlineMode === 'genre') {
+ titleEl.textContent = `🗂 ${onlineGenreName}`;
+ filterRow.innerHTML = `
+ <button class="pf-pill ${onlineGenrePickerOpen ? 'active' : ''}" id="toggleGenreListBtn">${onlineGenrePickerOpen ? 'Ẩn thể loại ▴' : 'Đổi thể loại ▾'}</button>
+ <button class="pf-pill ${onlineStatusFilter === '' ? 'active' : ''}" data-gst="">Tất cả</button>
+ <button class="pf-pill ${onlineStatusFilter === 'full' ? 'active' : ''}" data-gst="full">✅ Đã Hoàn</button>`;
+ $('toggleGenreListBtn').onclick = () => {
+ onlineGenrePickerOpen = !onlineGenrePickerOpen;
+ $('tytGenrePickerWrap').classList.toggle('hidden', !onlineGenrePickerOpen);
+ renderCatalogToolbar();
+ };
+ filterRow.querySelectorAll('[data-gst]').forEach(b => {
+ b.onclick = () => { onlineStatusFilter = b.dataset.gst; loadOnlineCatalog(true); };
+ });
+ } else if (onlineMode === 'full') {
+ titleEl.textContent = '✅ Truyện Full Chọn Lọc';
+ filterRow.innerHTML = `
+ <button class="pf-pill ${onlineCat === 'full' ? 'active' : ''}" data-fcat="full">Tất cả Full</button>
+ <button class="pf-pill ${onlineCat === 'ngontinh_full' ? 'active' : ''}" data-fcat="ngontinh_full">💕 Ngôn tình Full</button>`;
+ filterRow.querySelectorAll('[data-fcat]').forEach(b => {
+ b.onclick = () => { onlineCat = b.dataset.fcat; loadOnlineCatalog(true); };
+ });
+ } else if (onlineMode === 'search') {
+ titleEl.textContent = `🔍 "${onlineQuery}"`;
+ filterRow.innerHTML = '';
+ } else if (onlineMode === 'author') {
+ titleEl.textContent = `✍ Tác giả: ${onlineAuthorName}`;
+ filterRow.innerHTML = '';
+ } else if (onlineMode === 'recommend') {
+ titleEl.textContent = '🎯 Đề xuất theo gu của bạn';
+ filterRow.innerHTML = `
+ <button class="pf-pill active" id="catEditTasteBtn">⚙ Chỉnh gu</button>
+ <button class="pf-pill" id="catShuffleTasteBtn">🎲 Đổi gợi ý</button>`;
+ $('catEditTasteBtn').onclick = openTasteModal;
+ $('catShuffleTasteBtn').onclick = () => {
+ tasteRecSeed++;
+ loadOnlineCatalog(true);
+ };
+ }
+ }
+
+ function renderCatalogGridItems() {
+ const grid = $('onlineGrid');
+ const isGrid = onlineViewMode === 'grid';
+ const isRank = onlineMode === 'ranking' && onlineCat === 'hot';
+ const isRec = onlineMode === 'recommend';
+ grid.className = isGrid ? 'tyt-cover-grid' : 'book-grid';
+ if (!onlineCatalogItems.length) {
+ grid.innerHTML = '<div class="empty-state">Không tìm thấy truyện nào khớp yêu cầu.</div>';
+ return;
+ }
+ grid.innerHTML = onlineCatalogItems.map((it, idx) =>
+ isGrid ? renderTytCoverCardHtml(it, idx, { showRank: isRank, showReason: isRec }) : renderTytListCardHtml(it, idx, { showRank: isRank, showReason: isRec })
+ ).join('');
+ bindOnlineListItemEvents(grid, onlineCatalogItems);
+ }
+
+ function setupInfiniteScrollObserver() {
+ if (onlineObserver) { try { onlineObserver.disconnect(); } catch {} }
+ if (!('IntersectionObserver' in window)) return;
+ const wrap = $('onlineLoadMoreWrap');
+ if (!wrap) return;
+ onlineObserver = new IntersectionObserver((entries) => {
+ if (entries.some(en => en.isIntersecting)) {
+ if (!$('onlinePanel').classList.contains('hidden') && !$('onlineCatalogSection').classList.contains('hidden') && onlineHasMore && !onlineLoadingPage) {
+ loadOnlineCatalog(false);
+ }
+ }
+ }, { rootMargin: '260px' });
+ onlineObserver.observe(wrap);
+ }
+
+ async function loadOnlineCatalog(reset = true) {
+ if (onlineLoadingPage && !reset) return;
+ const seq = ++onlineCatalogSeq;
+ onlineLoadingPage = true;
+ if (reset) {
+ onlinePage = 1;
+ onlineTotalPages = 1;
+ onlineHasMore = false;
+ onlineCatalogItems = [];
+ } else {
+ onlinePage++;
+ }
+ saveOnlineBrowseState();
+ renderCatalogToolbar();
+
+ const grid = $('onlineGrid');
+ const lmWrap = $('onlineLoadMoreWrap');
+ const lmStatus = $('onlineLoadMoreStatus');
+ const lmBtn = $('onlineLoadMoreBtn');
+
+ if (reset) {
+ grid.className = 'book-grid';
+ grid.innerHTML = '<div class="empty-state">Đang tải danh sách truyện...</div>';
+ lmWrap.classList.add('hidden');
+ } else {
+ lmWrap.classList.remove('hidden');
+ lmStatus.textContent = `Đang tải thêm trang ${onlinePage}...`;
+ lmBtn.classList.add('hidden');
+ }
+
+ try {
+ let data;
+ if (onlineMode === 'recommend') {
+ const r = await fetchTasteRecommendations(onlinePage);
+ data = { ok: true, items: r.items, hasMore: r.hasMore, totalPages: r.hasMore ? onlinePage + 1 : onlinePage };
+ } else if (onlineMode === 'search') {
+ data = await callNovelApi({ action: 'search', q: onlineQuery, page: onlinePage });
+ } else if (onlineMode === 'author') {
+ try {
+ data = await callNovelApi({ action: 'author', author: onlineAuthorName, url: onlineAuthorUrl, page: onlinePage });
+ } catch {
+ data = await callNovelApi({ action: 'search', q: onlineAuthorName, page: onlinePage });
+ }
+ } else if (onlineMode === 'genre') {
+ try {
+ data = await callNovelApi({ action: 'list', genre: onlineGenreSlug, status: onlineStatusFilter, page: onlinePage });
+ } catch {
+ // Fallback if user's Apps Script isn't updated yet
+ const legacyCat = onlineGenreSlug === 'ngon-tinh' ? (onlineStatusFilter === 'full' ? 'ngontinh_full' : 'ngontinh') : (onlineGenreSlug === 'sac' ? 'sac' : 'hot');
+ data = await callNovelApi({ action: 'list', cat: legacyCat, page: onlinePage });
+ }
+ } else {
+ data = await callNovelApi({ action: 'list', cat: onlineCat, page: onlinePage });
+ }
+
+ if (seq !== onlineCatalogSeq) return;
+ onlineLoadingPage = false;
+
+ const incoming = data.items || [];
+ const existingUrls = new Set(onlineCatalogItems.map(x => x.url));
+ incoming.forEach(it => {
+ if (it && it.url && !existingUrls.has(it.url)) {
+ existingUrls.add(it.url);
+ onlineCatalogItems.push(it);
+ }
+ });
+
+ onlineTotalPages = Math.max(onlinePage, Number(data.totalPages) || (incoming.length >= 15 ? onlinePage + 1 : onlinePage));
+ onlineHasMore = typeof data.hasMore === 'boolean' ? data.hasMore : (incoming.length >= 15);
+
+ renderCatalogGridItems();
+
+ if (onlineCatalogItems.length) {
+ lmWrap.classList.remove('hidden');
+ if (onlineHasMore) {
+ lmStatus.textContent = `Đang hiển thị ${onlineCatalogItems.length} truyện (Trang ${onlinePage}${onlineTotalPages > onlinePage ? '/' + onlineTotalPages : ''})`;
+ lmBtn.classList.remove('hidden');
+ setupInfiniteScrollObserver();
+ } else {
+ lmStatus.textContent = `Đã hiển thị hết ${onlineCatalogItems.length} truyện`;
+ lmBtn.classList.add('hidden');
+ }
+ } else {
+ lmWrap.classList.add('hidden');
+ }
+ } catch (err) {
+ if (seq !== onlineCatalogSeq) return;
+ onlineLoadingPage = false;
+ if (!reset && onlinePage > 1) onlinePage--;
+ if (reset) {
+ grid.className = 'book-grid';
+ grid.innerHTML = `<div class="empty-state">Không tải được danh sách truyện.<br><small>${escapeHtml(err.message)}</small><br><br><button class="btn btn-sm btn-primary" id="retryCatalogBtn">Thử lại</button></div>`;
+ const rb = $('retryCatalogBtn');
+ if (rb) rb.onclick = () => loadOnlineCatalog(true);
+ } else {
+ lmStatus.textContent = 'Lỗi tải thêm: ' + err.message;
+ lmBtn.classList.remove('hidden');
+ }
+ }
+ }
+
+ // Alias kept for compatibility with any older caller
+ function loadOnlineDiscover() {
+ if (onlineMode === 'discover') loadOnlineDiscoverHome(true);
+ else loadOnlineCatalog(true);
+ }
+
+ async function openOnlineBookDetail(bookUrl, tocPage = 1, opts = {}) {
+ $('detailModalTitle').textContent = 'Đang tải thông tin...';
+ $('detailModalBody').innerHTML = '<div class="bm-empty">Đang kéo thông tin & mục lục truyện...</div>';
  openModal('onlineDetailModal');
+
+ if (opts.resetReverse !== false && tocPage === 1 && !opts.keepReverse) {
+ detailTocReversed = false;
+ }
 
  try {
  const data = await callNovelApi({ action: 'book', url: bookUrl, page: tocPage });
  const savedRec = onlineSavedMap[data.url];
  const offStat = offlineStatsCache.byBook[data.url];
  const offUrls = offStat ? offStat.urls : new Set();
+ const readSet = getOnlineReadSet(data.url);
  $('detailModalTitle').textContent = data.title;
 
+ const coverBg = data.cover ? `style="background-image:url('${escapeHtml(data.cover)}')"` : '';
  const coverHtml = data.cover
- ? `<img class="detail-cover" src="${escapeHtml(data.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
- : '';
- const genresHtml = (data.genres || []).slice(0, 6).map(g => `<span class="mini-tag">${escapeHtml(g)}</span>`).join('');
+ ? `<img class="detail-hero-cover" src="${escapeHtml(data.cover)}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
+ : `<div class="detail-hero-fb">${escapeHtml((data.title || '?').charAt(0).toUpperCase())}</div>`;
+
+ const genrePairs = Array.isArray(data.genreItems) && data.genreItems.length
+ ? data.genreItems
+ : (data.genres || []).map(g => ({ name: g, slug: g.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
+
+ const genresHtml = genrePairs.slice(0, 8).map(g =>
+ `<button class="detail-genre-chip" data-dgslug="${escapeHtml(g.slug)}" data-dgname="${escapeHtml(g.name)}">${escapeHtml(g.name)}</button>`
+ ).join('');
+
  const resumeInfo = getOnlineResumeInfo(data.url);
  const hasResume = !!(resumeInfo && resumeInfo.chapUrl);
  const resumeSub = hasResume
- ? `${resumeInfo.chapTitle || 'Chương dở'}${resumeInfo.paraIdx > 0 ? ` · Đoạn ${resumeInfo.paraIdx + 1}` : ''}`
+ ? `${shortChapterLabel(resumeInfo.chapTitle || 'Đọc tiếp', 0)}${resumeInfo.paraIdx > 0 ? ` · Đ.${resumeInfo.paraIdx + 1}` : ''}`
  : '';
  const firstChap = data.chapters && data.chapters[0];
  const isThisDl = dlState.active && dlState.bookUrl === data.url;
  const isFull = savedRec && savedRec.fullDownloaded && offStat && offStat.count > 0;
  const totalHint = (savedRec && savedRec.totalChapters) ? `/${savedRec.totalChapters}` : '';
+ const cleanedSyn = data.synopsis ? cleanNovelText(data.synopsis) : '';
+ const isLongSyn = cleanedSyn.length > 220;
+
+ const rawChaps = data.chapters || [];
+ const shownChaps = detailTocReversed ? rawChaps.slice().reverse() : rawChaps;
+ const totalP = Math.max(1, Number(data.totalPages) || 1);
+ const pageOpts = Array.from({ length: totalP }, (_, i) => `<option value="${i + 1}" ${i + 1 === data.page ? 'selected' : ''}>Trang ${i + 1}/${totalP}</option>`).join('');
 
  $('detailModalBody').innerHTML = `
- <div class="detail-top">
+ <div class="detail-hero">
+ ${data.cover ? `<div class="detail-hero-bg" ${coverBg}></div>` : ''}
+ <div class="detail-hero-scrim"></div>
+ <div class="detail-hero-content">
  ${coverHtml}
- <div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:5px;">
- <div class="online-meta">✍ ${escapeHtml(data.author || 'Đang cập nhật')}</div>
- <div class="online-meta">Trạng thái: <strong style="color:var(--accent)">${escapeHtml(data.status || 'Online')}</strong></div>
+ <div class="detail-hero-info">
+ <div class="detail-hero-title">${escapeHtml(data.title)}</div>
+ ${data.author ? `<button class="detail-author-btn" id="detailAuthorBtn" title="Xem các truyện cùng tác giả">✍ ${escapeHtml(data.author)} ›</button>` : ''}
+ <div class="detail-meta-row">
+ <span class="status-badge ${/hoàn|full/i.test(data.status || '') ? 'online' : ''}">${escapeHtml(data.status || 'Online')}</span>
+ ${data.rating ? `<span>⭐ ${escapeHtml(data.rating)}</span>` : ''}
+ </div>
  <div class="book-tags">${genresHtml}</div>
  </div>
  </div>
- ${data.synopsis ? `<div class="detail-synopsis">${escapeHtml(cleanNovelText(data.synopsis))}</div>` : ''}
- <div class="modal-row">
- ${hasResume
- ? `<button class="btn btn-primary btn-sm" id="detailResumeBtn">📖 Đọc tiếp (${escapeHtml(resumeSub)})</button>`
- : (firstChap ? `<button class="btn btn-primary btn-sm" id="detailReadFirstBtn">📖 Đọc từ đầu</button>` : '')
- }
- <button class="btn btn-sm" id="detailToggleSaveBtn">${savedRec ? '★ Đã lưu trên kệ' : '☆ Thêm vào kệ'}</button>
  </div>
+
+ <div class="detail-body-pad">
+ <div class="detail-cta-row">
+ ${hasResume
+ ? `<button class="btn btn-primary" id="detailResumeBtn">📖 Đọc tiếp (${escapeHtml(resumeSub)})</button>`
+ : (firstChap ? `<button class="btn btn-primary" id="detailReadFirstBtn">📖 Đọc từ Chương 1</button>` : '')
+ }
+ <button class="btn" id="detailToggleSaveBtn">${savedRec ? '★ Đã lưu' : '☆ Lưu kệ'}</button>
+ <button class="btn ${isBookDismissed(data.url) ? 'btn-danger' : ''}" id="detailDismissBtn" title="Ẩn truyện này khỏi Đề xuất theo gu">👎</button>
+ </div>
+
  <div class="dl-box">
  <div class="modal-row-between">
- <span style="font-size:12px; color:var(--text-muted)">${offStat && offStat.count ? `📥 Đã tải offline: <strong style="color:var(--success)">${offStat.count}${totalHint} chương</strong> (${formatBytes(offStat.bytes)})` : '📥 Tải trọn bộ về Kệ của tôi để đọc không cần mạng'}</span>
- ${offStat && offStat.count ? '<button class="btn btn-sm btn-danger" id="detailClearOffBtn">🗑 Xóa tải</button>' : ''}
+ <span style="font-size:12px; color:var(--text-muted)">${offStat && offStat.count ? `📥 Đã tải offline: <strong style="color:var(--success)">${offStat.count}${totalHint} chương</strong> (${formatBytes(offStat.bytes)})` : '📥 Tải trọn bộ về Kệ để đọc & nghe mượt không cần mạng'}</span>
+ ${offStat && offStat.count ? '<button class="btn btn-sm btn-danger" id="detailClearOffBtn">🗑 Xóa</button>' : ''}
  </div>
  <div class="modal-row ${isThisDl ? 'hidden' : ''}" id="detailDlBtns">
  <button class="btn btn-sm btn-primary" id="detailDlFullBtn" style="width:100%" ${!firstChap ? 'disabled' : ''}>${isFull ? '↻ Kiểm tra & Tải chương mới' : (offStat && offStat.count ? '↓ Tải tiếp cả bộ về Kệ' : '↓ Tải cả bộ truyện về Kệ')}</button>
@@ -2597,16 +4070,36 @@ button, input, textarea, select { font-family: inherit; }
  <div class="dl-bar-track"><div class="dl-bar-fill" id="detailDlProgFill"></div></div>
  </div>
  </div>
- <div class="modal-section">
+
+ ${cleanedSyn ? `
+ <div class="detail-syn-box">
  <div class="modal-row-between">
- <h4>Mục lục (Trang ${data.page} / ${data.totalPages})</h4>
- <div class="modal-row">
+ <h4>Giới thiệu</h4>
+ ${isLongSyn ? '<button class="storage-link" id="detailToggleSynBtn">Xem thêm ▾</button>' : ''}
+ </div>
+ <div class="detail-syn-text ${isLongSyn ? 'clamped' : ''}" id="detailSynText">${escapeHtml(cleanedSyn)}</div>
+ </div>` : ''}
+
+ <div class="modal-section">
+ <div class="modal-row-between" style="flex-wrap:wrap;">
+ <h4>Mục lục (${rawChaps.length} chương · Tr.${data.page}/${totalP})</h4>
+ <button class="btn btn-sm" id="detailReverseTocBtn" title="Đảo thứ tự danh sách chương">${detailTocReversed ? '↕ Mới → Cũ' : '↕ Cũ → Mới'}</button>
+ </div>
+ <div class="detail-toc-tools">
  <button class="btn btn-sm" id="detailPrevToc" ${data.page <= 1 ? 'disabled' : ''}>‹</button>
- <button class="btn btn-sm" id="detailNextToc" ${data.page >= data.totalPages ? 'disabled' : ''}>›</button>
+ <select class="detail-page-select" id="detailPageSelect">${pageOpts}</select>
+ <button class="btn btn-sm" id="detailNextToc" ${data.page >= totalP ? 'disabled' : ''}>›</button>
+ <input type="number" min="1" class="detail-jump-input" id="detailJumpChapInput" placeholder="Số C." style="margin-left:auto;">
+ <button class="btn btn-sm btn-primary" id="detailJumpChapBtn">Đi</button>
  </div>
+ <div class="detail-toc-list" id="detailTocList">
+ ${shownChaps.map((c, i) => {
+ const isRead = readSet.has(c.url) || Array.from(readSet).some(u => sameChapUrl(u, c.url));
+ const isOff = offUrls.has(c.url);
+ const isHighlight = opts.highlightChapNum && extractChapNumber(c.title, c.url) === opts.highlightChapNum;
+ return `<button class="online-toc-btn" data-dcurl="${escapeHtml(c.url)}" ${isHighlight ? 'style="background:var(--accent-soft);color:var(--accent);font-weight:600;"' : ''}><span>${escapeHtml(c.title)}</span><span class="read-check">${isRead ? '✓' : ''}${isOff ? ' 📥' : ''}</span></button>`;
+ }).join('') || '<div class="bm-empty">Chưa có danh sách chương.</div>'}
  </div>
- <div class="online-toc-list" id="detailTocList">
- ${(data.chapters || []).map((c, i) => `<button class="online-toc-btn" data-dci="${i}"><span>${escapeHtml(c.title)}</span>${offUrls.has(c.url) ? '<span class="read-check">📥</span>' : ''}</button>`).join('') || '<div class="bm-empty">Chưa có danh sách chương.</div>'}
  </div>
  </div>
  `;
@@ -2614,12 +4107,34 @@ button, input, textarea, select { font-family: inherit; }
  const startReading = (chapUrl) => { closeAllModals(); openOnlineReader(data, chapUrl); };
  if ($('detailResumeBtn')) $('detailResumeBtn').onclick = () => startReading(resumeInfo.chapUrl);
  if ($('detailReadFirstBtn')) $('detailReadFirstBtn').onclick = () => startReading(firstChap.url);
+ if ($('detailAuthorBtn')) $('detailAuthorBtn').onclick = () => openAuthorBooks(data.author, data.authorUrl || '');
+ $('detailModalBody').querySelectorAll('[data-dgslug]').forEach(btn => {
+ btn.onclick = () => {
+ closeAllModals();
+ switchShelfMode('online');
+ onlineGenrePickerOpen = false;
+ openGenreCatalog(btn.dataset.dgslug, btn.dataset.dgname, '');
+ };
+ });
+ if ($('detailToggleSynBtn')) {
+ $('detailToggleSynBtn').onclick = () => {
+ const txt = $('detailSynText');
+ const isClamped = txt.classList.toggle('clamped');
+ $('detailToggleSynBtn').textContent = isClamped ? 'Xem thêm ▾' : 'Thu gọn ▴';
+ };
+ }
  $('detailToggleSaveBtn').onclick = () => {
  toggleSaveOnlineBook(data);
  const nowSaved = !!onlineSavedMap[data.url];
- $('detailToggleSaveBtn').textContent = nowSaved ? '★ Đã lưu trên kệ' : '☆ Thêm vào kệ';
+ $('detailToggleSaveBtn').textContent = nowSaved ? '★ Đã lưu' : '☆ Lưu kệ';
  syncOnlineCardsBadges();
  };
+ if ($('detailDismissBtn')) {
+ $('detailDismissBtn').onclick = () => {
+ const hiddenNow = toggleDismissBook(data.url);
+ $('detailDismissBtn').classList.toggle('btn-danger', hiddenNow);
+ };
+ }
  if ($('detailDlFullBtn')) $('detailDlFullBtn').onclick = () => startFullBookDownload(data);
  if ($('detailCancelDlBtn')) $('detailCancelDlBtn').onclick = cancelBatchDownload;
  if ($('detailClearOffBtn')) $('detailClearOffBtn').onclick = async () => {
@@ -2632,16 +4147,43 @@ button, input, textarea, select { font-family: inherit; }
  renderShelf();
  syncOnlineCardsBadges();
  showToast('Đã xóa bộ nhớ offline của truyện này');
- openOnlineBookDetail(data.url, tocPage);
+ openOnlineBookDetail(data.url, tocPage, { keepReverse: true });
  };
- $('detailPrevToc').onclick = () => { if (data.page > 1) openOnlineBookDetail(data.url, data.page - 1); };
- $('detailNextToc').onclick = () => { if (data.page < data.totalPages) openOnlineBookDetail(data.url, data.page + 1); };
- $('detailTocList').querySelectorAll('[data-dci]').forEach(btn => {
- btn.onclick = () => startReading(data.chapters[Number(btn.dataset.dci)].url);
+ $('detailReverseTocBtn').onclick = () => {
+ detailTocReversed = !detailTocReversed;
+ const targetP = (detailTocReversed && data.page === 1 && totalP > 1) ? totalP : ( !detailTocReversed && data.page === totalP && totalP > 1 ? 1 : data.page );
+ openOnlineBookDetail(data.url, targetP, { keepReverse: true });
+ };
+ $('detailPrevToc').onclick = () => { if (data.page > 1) openOnlineBookDetail(data.url, data.page - 1, { keepReverse: true }); };
+ $('detailNextToc').onclick = () => { if (data.page < totalP) openOnlineBookDetail(data.url, data.page + 1, { keepReverse: true }); };
+ $('detailPageSelect').onchange = (e) => openOnlineBookDetail(data.url, Number(e.target.value), { keepReverse: true });
+ const doJumpDetailChap = () => {
+ const num = parseInt($('detailJumpChapInput').value, 10);
+ if (!num || num < 1) { showToast('Nhập số chương muốn nhảy tới'); return; }
+ const pageSize = rawChaps.length >= 20 ? rawChaps.length : 50;
+ const targetP = Math.max(1, Math.min(totalP, Math.ceil(num / pageSize)));
+ if (targetP === data.page) {
+ const found = rawChaps.find(c => extractChapNumber(c.title, c.url) === num);
+ if (found) startReading(found.url);
+ else showToast(`Không thấy Chương ${num} ở trang ${data.page}`);
+ } else {
+ openOnlineBookDetail(data.url, targetP, { keepReverse: true, highlightChapNum: num });
+ }
+ };
+ $('detailJumpChapBtn').onclick = doJumpDetailChap;
+ $('detailJumpChapInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doJumpDetailChap(); });
+
+ $('detailTocList').querySelectorAll('[data-dcurl]').forEach(btn => {
+ btn.onclick = () => startReading(btn.dataset.dcurl);
  });
+ if (opts.highlightChapNum) {
+ const hiBtn = $('detailTocList').querySelector('[style*="accent-soft"]');
+ if (hiBtn) hiBtn.scrollIntoView({ block: 'center', behavior: 'smooth' });
+ }
  } catch (err) {
  $('detailModalTitle').textContent = 'Lỗi tải truyện';
- $('detailModalBody').innerHTML = `<div class="bm-empty">${escapeHtml(err.message)}</div>`;
+ $('detailModalBody').innerHTML = `<div class="bm-empty">${escapeHtml(err.message)}<br><br><button class="btn btn-sm btn-primary" id="retryDetailBtn">Thử lại</button></div>`;
+ if ($('retryDetailBtn')) $('retryDetailBtn').onclick = () => openOnlineBookDetail(bookUrl, tocPage, opts);
  }
  }
 
@@ -3252,7 +4794,9 @@ button, input, textarea, select { font-family: inherit; }
 
  const q = $('chapterSearch').value.trim().toLowerCase();
  const curUrl = onlineChapState ? onlineChapState.url : '';
- const html = (onlineBookState.chapters || []).map((c, idx) => {
+ const srcChaps = (onlineBookState.chapters || []).map((c, idx) => ({ c, idx }));
+ if (tocReversed) srcChaps.reverse();
+ const html = srcChaps.map(({ c, idx }) => {
  if (q && !c.title.toLowerCase().includes(q)) return '';
  const active = curUrl && sameChapUrl(c.url, curUrl);
  const isOff = offUrls.has(c.url);
@@ -3668,7 +5212,9 @@ button, input, textarea, select { font-family: inherit; }
  if (!currentBook) return;
  const q = $('chapterSearch').value.trim().toLowerCase();
  const pr = getBookProgress(currentBook);
- const html = currentBook.chapters.map((c, idx) => {
+ const srcChaps = currentBook.chapters.map((c, idx) => ({ c, idx }));
+ if (tocReversed) srcChaps.reverse();
+ const html = srcChaps.map(({ c, idx }) => {
  if (q && !c.title.toLowerCase().includes(q) && !c.tab.toLowerCase().includes(q)) return '';
  const isRead = pr.readSet.has(idx);
  return `
@@ -5324,7 +6870,7 @@ button, input, textarea, select { font-family: inherit; }
  $('readerView').classList.toggle('flip-hidden', flipHidden);
  }
 
- const MODAL_IDS = ['onlineDetailModal', 'appearanceModal', 'sleepModal', 'voiceModal', 'editBookModal', 'settingsModal'];
+ const MODAL_IDS = ['onlineDetailModal', 'tasteModal', 'appearanceModal', 'sleepModal', 'voiceModal', 'editBookModal', 'settingsModal'];
  function openSidebar() { $('sidebar').classList.add('open'); $('overlay').classList.add('show'); }
  function closeSidebar() { $('sidebar').classList.remove('open'); if (!anyModalOpen()) $('overlay').classList.remove('show'); }
  function anyModalOpen() { return MODAL_IDS.some(id => !$(id).classList.contains('hidden')); }
@@ -5438,24 +6984,142 @@ button, input, textarea, select { font-family: inherit; }
  showToast('Đã xóa lịch sử đọc Online');
  };
 
- $('onlineSearchBtn').onclick = () => {
- const q = $('onlineSearchInput').value.trim();
- if (!q) { onlineMode = 'list'; onlinePage = 1; loadOnlineDiscover(); return; }
- onlineMode = 'search'; onlineQuery = q; onlinePage = 1;
- $('onlineCatRow').querySelectorAll('.pf-pill').forEach(p => p.classList.remove('active'));
- loadOnlineDiscover();
- };
+ $('onlineSearchBtn').onclick = () => runOnlineSearch($('onlineSearchInput').value);
  $('onlineSearchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('onlineSearchBtn').click(); });
- $('onlineCatRow').querySelectorAll('.pf-pill').forEach(btn => {
- btn.onclick = () => {
- onlineMode = 'list'; onlineCat = btn.dataset.cat; onlinePage = 1;
+ $('onlineSearchInput').addEventListener('input', () => {
+ $('onlineSearchClearBtn').classList.toggle('hidden', !$('onlineSearchInput').value.trim());
+ });
+ $('onlineSearchInput').addEventListener('focus', () => {
+ renderSearchTray();
+ $('onlineSearchTray').classList.remove('hidden');
+ });
+ $('onlineSearchClearBtn').onclick = () => {
  $('onlineSearchInput').value = '';
- $('onlineCatRow').querySelectorAll('.pf-pill').forEach(p => p.classList.toggle('active', p === btn));
- loadOnlineDiscover();
+ $('onlineSearchClearBtn').classList.add('hidden');
+ if (onlineMode === 'search') openOnlineSubTab(onlineSubTab || 'discover', false);
+ $('onlineSearchInput').focus();
+ };
+ $('closeSearchTrayBtn').onclick = () => $('onlineSearchTray').classList.add('hidden');
+ $('clearSearchHistBtn').onclick = () => {
+ onlineSearchHist = [];
+ saveJSON(LS.ONLINE_SEARCH_HIST, onlineSearchHist);
+ renderSearchTray();
+ };
+ $('tytSubTabs').querySelectorAll('.tyt-subtab').forEach(btn => {
+ btn.onclick = () => openOnlineSubTab(btn.dataset.subtab);
+ });
+ $('tytCatalogBackBtn').onclick = () => openOnlineSubTab(onlineSubTab || 'discover', false);
+ $('tytViewToggle').querySelectorAll('.tyt-view-btn').forEach(btn => {
+ btn.onclick = () => {
+ onlineViewMode = btn.dataset.vmode;
+ localStorage.setItem(LS.ONLINE_VIEW_MODE, onlineViewMode);
+ syncOnlineBrowseControls();
+ renderCatalogGridItems();
  };
  });
- $('onlinePrevPageBtn').onclick = () => { if (onlinePage > 1) { onlinePage--; loadOnlineDiscover(); window.scrollTo(0, 0); } };
- $('onlineNextPageBtn').onclick = () => { onlinePage++; loadOnlineDiscover(); window.scrollTo(0, 0); };
+ $('onlineLoadMoreBtn').onclick = () => loadOnlineCatalog(false);
+ $('closeDetailBackBtn').onclick = closeAllModals;
+
+ const addDraftLikeKw = () => {
+ if (!tasteDraft) return;
+ const raw = $('tasteLikeInput').value.trim();
+ if (!raw) return;
+ raw.split(',').map(s => s.trim()).filter(Boolean).forEach(kw => {
+ if (!tasteDraft.likeKeywords.some(x => foldVi(x) === foldVi(kw))) {
+ tasteDraft.likeKeywords.push(kw);
+ }
+ });
+ $('tasteLikeInput').value = '';
+ renderTasteModal();
+ };
+ $('tasteAddLikeBtn').onclick = addDraftLikeKw;
+ $('tasteLikeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDraftLikeKw(); } });
+
+ const addDraftAvoidKw = () => {
+ if (!tasteDraft) return;
+ const raw = $('tasteAvoidInput').value.trim();
+ if (!raw) return;
+ raw.split(',').map(s => s.trim()).filter(Boolean).forEach(kw => {
+ if (!tasteDraft.avoidKeywords.some(x => foldVi(x) === foldVi(kw))) {
+ tasteDraft.avoidKeywords.push(kw);
+ }
+ });
+ $('tasteAvoidInput').value = '';
+ renderTasteModal();
+ };
+ $('tasteAddAvoidBtn').onclick = addDraftAvoidKw;
+ $('tasteAvoidInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDraftAvoidKw(); } });
+
+ $('tasteAutoLearnBtn').onclick = () => { if (tasteDraft) { tasteDraft.autoLearn = !tasteDraft.autoLearn; renderTasteModal(); } };
+ $('tasteHideReadBtn').onclick = () => { if (tasteDraft) { tasteDraft.hideRead = !tasteDraft.hideRead; renderTasteModal(); } };
+ $('tasteResetDismissedBtn').onclick = () => { if (tasteDraft) { tasteDraft.dismissedUrls = []; renderTasteModal(); showToast('Đã khôi phục danh sách truyện ẩn'); } };
+ $('tasteResetDefaultBtn').onclick = () => {
+ tasteDraft = Object.assign({}, DEFAULT_TASTE_PROFILE, {
+ genres: DEFAULT_TASTE_PROFILE.genres.slice(),
+ likeKeywords: [],
+ avoidGenres: [],
+ avoidKeywords: [],
+ dismissedUrls: []
+ });
+ renderTasteModal();
+ showToast('Đã đặt lại gu mặc định');
+ };
+ $('tasteSaveApplyBtn').onclick = () => {
+ if (!tasteDraft) return;
+ tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, tasteDraft);
+ saveJSON(LS.TASTE_PROFILE, tasteProfile);
+ closeAllModals();
+ tasteRecPage = 1;
+ tasteRecSeed++;
+ tasteRecItems = [];
+ showToast('🎯 Đã lưu Gu đọc — đang làm mới đề xuất!');
+ if (onlineMode === 'recommend') loadOnlineCatalog(true);
+ else loadTasteShelf(true);
+ };
+
+ $('tocReverseBtn').onclick = async () => {
+ tocReversed = !tocReversed;
+ $('tocReverseBtn').textContent = tocReversed ? '↕ Mới→Cũ' : '↕ Cũ→Mới';
+ if (isOnlineReader && onlineBookState && onlineBookState.totalPages > 1) {
+ const targetP = (tocReversed && onlineBookState.page === 1) ? onlineBookState.totalPages : (!tocReversed && onlineBookState.page === onlineBookState.totalPages ? 1 : onlineBookState.page);
+ if (targetP !== onlineBookState.page) {
+ await loadOnlineSidebarToc(onlineBookState.url, targetP);
+ return;
+ }
+ }
+ renderToc();
+ };
+ const doSidebarJumpChapter = async () => {
+ const num = parseInt($('tocJumpNumInput').value, 10);
+ if (!num || num < 1) { showToast('Nhập số chương muốn nhảy tới'); return; }
+ if (isOnlineReader && onlineBookState) {
+ const curList = onlineBookState.chapters || [];
+ const pageSize = curList.length >= 20 ? curList.length : 50;
+ const totalP = Math.max(1, Number(onlineBookState.totalPages) || 1);
+ const targetP = Math.max(1, Math.min(totalP, Math.ceil(num / pageSize)));
+ if (targetP !== onlineBookState.page) {
+ await loadOnlineSidebarToc(onlineBookState.url, targetP);
+ }
+ const list = onlineBookState.chapters || [];
+ const match = list.find(c => extractChapNumber(c.title, c.url) === num);
+ if (match) {
+ closeSidebar();
+ flushCurrentScrollPosition();
+ loadOnlineChapter(match.url, ttsPlaying, { forceTop: true });
+ $('tocJumpNumInput').value = '';
+ } else {
+ showToast(`Đã mở mục lục trang ${targetP} gần Chương ${num}`);
+ }
+ } else if (currentBook) {
+ const idx = Math.max(0, Math.min(num - 1, currentBook.chapters.length - 1));
+ closeSidebar();
+ flushCurrentScrollPosition();
+ loadChapter(idx, 0, ttsPlaying, { forceTop: true });
+ $('tocJumpNumInput').value = '';
+ }
+ };
+ $('tocJumpGoBtn').onclick = doSidebarJumpChapter;
+ $('tocJumpNumInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doSidebarJumpChapter(); });
 
  $('sidePrevTocBtn').onclick = () => { if (onlineBookState && onlineBookState.page > 1) loadOnlineSidebarToc(onlineBookState.url, onlineBookState.page - 1); };
  $('sideNextTocBtn').onclick = () => { if (onlineBookState && onlineBookState.page < onlineBookState.totalPages) loadOnlineSidebarToc(onlineBookState.url, onlineBookState.page + 1); };
@@ -5505,7 +7169,36 @@ button, input, textarea, select { font-family: inherit; }
  };
  $('openStorageMgrBtn').onclick = () => { renderManageModalContent(); openModal('settingsModal'); };
 
- $('syncWebBtn').onclick = () => syncBooks(true);
+ async function checkAppUpdate(manual = false) {
+ try {
+ const res = await fetch('./index.html?t=' + Date.now(), { cache: 'no-store' });
+ if (!res.ok) return false;
+ const txt = await res.text();
+ const m = txt.match(/const\s+APP_VERSION\s*=\s*['"](v[0-9.]+)['"]/);
+ const remoteVer = m ? m[1] : '';
+ if (remoteVer && remoteVer !== APP_VERSION) {
+ if (manual) {
+ showToast(`✨ Có bản mới ${remoteVer}, đang cập nhật...`);
+ if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+ navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_SHELL_CACHE' });
+ }
+ if (swRegRef) { try { await swRegRef.update(); } catch {} }
+ setTimeout(() => {
+ const base = location.origin + location.pathname;
+ location.replace(base + '?v=' + remoteVer.replace(/[^0-9a-z]/gi, ''));
+ }, 450);
+ } else {
+ showToast(`✨ Đã có bản web mới ${remoteVer} — bấm nút ↻ để cập nhật ngay!`);
+ }
+ return true;
+ }
+ } catch {}
+ return false;
+ }
+ $('syncWebBtn').onclick = async () => {
+ const updated = await checkAppUpdate(true);
+ if (!updated) syncBooks(true);
+ };
  $('importBtn').onclick = () => $('fileInput').click();
  $('settingsBtn').onclick = () => { renderManageModalContent(); openModal('settingsModal'); };
  $('shelfSearch').oninput = renderShelf;
@@ -5547,7 +7240,8 @@ button, input, textarea, select { font-family: inherit; }
  onlineHistory,
  metaOverrides,
  pinned: Array.from(pinnedSet),
- onlineSavedMap
+ onlineSavedMap,
+ tasteProfile
  }, 'tu-truyen-backup.json');
  showToast('Đã tải tệp sao lưu');
  };
@@ -5566,6 +7260,7 @@ button, input, textarea, select { font-family: inherit; }
  if (d.metaOverrides) { metaOverrides = d.metaOverrides; saveJSON(LS.META_OVERRIDES, metaOverrides); }
  if (d.pinned) { pinnedSet = new Set(d.pinned); saveJSON(LS.PINNED, d.pinned); }
  if (d.onlineSavedMap) { onlineSavedMap = d.onlineSavedMap; saveJSON(LS.ONLINE_SAVED, onlineSavedMap); }
+ if (d.tasteProfile) { tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, d.tasteProfile); saveJSON(LS.TASTE_PROFILE, tasteProfile); }
  renderOnlineHistory();
  renderShelf();
  showToast('Đã khôi phục sao lưu thành công');
@@ -5593,7 +7288,7 @@ button, input, textarea, select { font-family: inherit; }
  showToast('Đã lưu thay đổi');
  };
 
- ['cancelEditBtn', 'closeEditXBtn', 'closeSetXBtn', 'closeSettingsBtn', 'closeAppXBtn', 'closeAppearanceBtn', 'closeSleepXBtn', 'closeVoiceBtn', 'closeVoiceXBtn', 'closeDetailXBtn', 'overlay'].forEach(id => {
+ ['cancelEditBtn', 'closeEditXBtn', 'closeSetXBtn', 'closeSettingsBtn', 'closeAppXBtn', 'closeAppearanceBtn', 'closeSleepXBtn', 'closeVoiceBtn', 'closeVoiceXBtn', 'closeDetailXBtn', 'closeTasteXBtn', 'overlay'].forEach(id => {
  $(id).onclick = closeAllModals;
  });
 
@@ -5766,8 +7461,12 @@ button, input, textarea, select { font-family: inherit; }
  });
 
  if ('serviceWorker' in navigator) {
- navigator.serviceWorker.register('./sw.js').catch(() => {});
+ navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+ swRegRef = reg;
+ if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+ }).catch(() => {});
  }
+ setTimeout(() => { checkAppUpdate(false); }, 2800);
 
  applySettings();
  renderOnlineContinue();
