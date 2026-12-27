@@ -1160,7 +1160,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v9.5)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v9.6)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -1385,7 +1385,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v9.5)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v9.6)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -1547,6 +1547,9 @@ button, input, textarea, select { font-family: inherit; }
  let asResumeTimer = null;
  let asLastTs = 0;
  let countdownTimer = null;
+ let chapLoadSeq = 0;
+ let isLoadingChapter = false;
+ let readerUserInteracted = false;
 
  const $ = (id) => document.getElementById(id);
  function loadJSON(key, fallback) {
@@ -2195,7 +2198,7 @@ button, input, textarea, select { font-family: inherit; }
 
  const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
  const onlineCnt = Object.keys(onlineSavedMap).length;
- setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.5 · ${nowStr}`);
+ setSyncState(false, `${books.length + onlineCnt} bộ trên kệ · v9.6 · ${nowStr}`);
  if (manual) showToast(`Đã đồng bộ xong (${books.length + onlineCnt} bộ trên kệ)`);
  }
 
@@ -2907,7 +2910,7 @@ button, input, textarea, select { font-family: inherit; }
  return Math.max(0, ttsParas.length - 1);
  }
 
- function saveExactPosition(scrollPct, paraIdx, ttsIdx) {
+ function saveExactPosition(scrollPct, paraIdx, ttsIdx, scrollRatio = null) {
  const now = Date.now();
  if (isOnlineReader && onlineBookState && onlineChapState) {
  const bKey = onlineBookState.url;
@@ -2920,12 +2923,15 @@ button, input, textarea, select { font-family: inherit; }
  rec.scrollPct = scrollPct != null ? scrollPct : (prev.scrollPct || 0);
  rec.paraIdx = paraIdx != null ? paraIdx : (prev.paraIdx || 0);
  rec.ttsParaIdx = ttsIdx != null ? ttsIdx : (prev.ttsParaIdx != null ? prev.ttsParaIdx : rec.paraIdx);
+ const nextRatio = scrollRatio != null ? scrollRatio : (typeof prev.scrollRatio === 'number' ? prev.scrollRatio : null);
  rec.updatedAt = now;
- rec.perChap[cKey] = { scrollPct: rec.scrollPct, paraIdx: rec.paraIdx, ttsParaIdx: rec.ttsParaIdx, ts: now };
+ const entry = { scrollPct: rec.scrollPct, paraIdx: rec.paraIdx, ttsParaIdx: rec.ttsParaIdx, ts: now };
+ if (nextRatio != null) entry.scrollRatio = nextRatio;
+ rec.perChap[cKey] = entry;
  const keys = Object.keys(rec.perChap);
- if (keys.length > 30) {
+ if (keys.length > 50) {
  keys.sort((a, b) => (rec.perChap[a].ts || 0) - (rec.perChap[b].ts || 0));
- keys.slice(0, keys.length - 30).forEach(k => delete rec.perChap[k]);
+ keys.slice(0, keys.length - 50).forEach(k => delete rec.perChap[k]);
  }
  onlineProgressMap[bKey] = rec;
  saveJSON(LS.ONLINE_PROGRESS, onlineProgressMap);
@@ -2937,18 +2943,38 @@ button, input, textarea, select { font-family: inherit; }
  rec.scrollPct = scrollPct != null ? scrollPct : (prev.scrollPct || 0);
  rec.paraIdx = paraIdx != null ? paraIdx : (prev.paraIdx || 0);
  rec.ttsParaIdx = ttsIdx != null ? ttsIdx : (prev.ttsParaIdx != null ? prev.ttsParaIdx : rec.paraIdx);
+ const nextRatio = scrollRatio != null ? scrollRatio : (typeof prev.scrollRatio === 'number' ? prev.scrollRatio : null);
  rec.updatedAt = now;
- rec.perChap[currentChapIdx] = { scrollPct: rec.scrollPct, paraIdx: rec.paraIdx, ttsParaIdx: rec.ttsParaIdx, ts: now };
+ const entry = { scrollPct: rec.scrollPct, paraIdx: rec.paraIdx, ttsParaIdx: rec.ttsParaIdx, ts: now };
+ if (nextRatio != null) entry.scrollRatio = nextRatio;
+ rec.perChap[currentChapIdx] = entry;
  progressMap[currentBook.id] = rec;
  saveJSON(LS.PROGRESS, progressMap);
  }
  }
 
+ function flushCurrentScrollPosition() {
+ clearTimeout(updateScrollStats._t);
+ if (isLoadingChapter) return;
+ const sc = $('readerScroll');
+ if (!sc || $('readerView').classList.contains('hidden')) return;
+ if (!ttsParas.length) return;
+ if (isOnlineReader && (!onlineBookState || !onlineChapState)) return;
+ if (!isOnlineReader && !currentBook) return;
+ const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
+ const ratio = maxS > 0 ? Math.min(1, Math.max(0, Math.round((sc.scrollTop / maxS) * 10000) / 10000)) : 0;
+ const pct = Math.min(100, Math.max(0, Math.round(ratio * 100)));
+ const pIdx = detectTopVisibleParaIdx();
+ saveExactPosition(pct, pIdx, null, ratio);
+ }
+
  function getSavedChapterPos(bookKey, chapKey, isOnline) {
  if (isOnline) {
  const rec = onlineProgressMap[bookKey];
- if (!rec || !rec.perChap || !rec.perChap[chapKey]) return null;
- return rec.perChap[chapKey];
+ if (!rec || !rec.perChap) return null;
+ if (rec.perChap[chapKey]) return rec.perChap[chapKey];
+ const matchKey = Object.keys(rec.perChap).find(k => sameChapUrl(k, chapKey));
+ return matchKey ? rec.perChap[matchKey] : null;
  } else {
  const rec = progressMap[bookKey];
  if (!rec) return null;
@@ -3145,7 +3171,7 @@ button, input, textarea, select { font-family: inherit; }
  }
  $('tabStrip').innerHTML = html;
  $('tabStrip').querySelectorAll('[data-ocurl]').forEach(btn => {
- btn.onclick = () => loadOnlineChapter(btn.dataset.ocurl, ttsPlaying);
+ btn.onclick = () => { flushCurrentScrollPosition(); loadOnlineChapter(btn.dataset.ocurl, ttsPlaying); };
  });
  $('tabStrip').querySelectorAll('[data-otoc-page]').forEach(btn => {
  btn.onclick = () => loadOnlineSidebarToc(onlineBookState.url, Number(btn.dataset.otocPage));
@@ -3243,7 +3269,7 @@ button, input, textarea, select { font-family: inherit; }
  }).join('');
  $('sidebarTabs').innerHTML = html || '<div class="bm-empty">Bấm Sau/Trước để tải danh sách chương.</div>';
  $('sidebarTabs').querySelectorAll('[data-ocurl]').forEach(btn => {
- btn.onclick = () => { closeSidebar(); loadOnlineChapter(btn.dataset.ocurl, ttsPlaying); };
+ btn.onclick = () => { closeSidebar(); flushCurrentScrollPosition(); loadOnlineChapter(btn.dataset.ocurl, ttsPlaying); };
  });
  }
 
@@ -3279,20 +3305,64 @@ button, input, textarea, select { font-family: inherit; }
  }
  }
 
- function forceScrollReaderToTop() {
+ function forceScrollReaderTo(targetY) {
  clearTimeout(updateScrollStats._t);
  const sc = $('readerScroll');
  if (!sc) return;
+ const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
+ const clamped = Math.max(0, Math.min(Math.round(targetY || 0), maxS));
  // Temporarily toggle overflowY to cancel residual mobile inertial scroll momentum
  sc.style.overflowY = 'hidden';
- sc.scrollTop = 0;
+ sc.scrollTop = clamped;
  void sc.offsetHeight;
  sc.style.overflowY = 'auto';
- sc.scrollTop = 0;
+ sc.scrollTop = clamped;
+ }
+
+ function forceScrollReaderToTop() {
+ forceScrollReaderTo(0);
+ }
+
+ function restoreChapterScrollPosition(savedPos, fallbackScrollPct = 0, opts = {}) {
+ const sc = $('readerScroll');
+ if (!sc) return;
+ const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
+ if (savedPos) {
+ if (savedPos.scrollPct >= 98 || (typeof savedPos.scrollRatio === 'number' && savedPos.scrollRatio >= 0.985)) {
+ forceScrollReaderTo(maxS);
+ return;
+ }
+ if (typeof savedPos.scrollRatio === 'number' && savedPos.scrollRatio >= 0) {
+ forceScrollReaderTo(Math.round(maxS * savedPos.scrollRatio));
+ return;
+ }
+ if (savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
+ ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
+ return;
+ }
+ if (savedPos.scrollPct > 0) {
+ forceScrollReaderTo(Math.round(maxS * (savedPos.scrollPct / 100)));
+ return;
+ }
+ forceScrollReaderTo(0);
+ return;
+ }
+ if (opts && opts.fallbackBottom) {
+ forceScrollReaderTo(maxS);
+ return;
+ }
+ if (fallbackScrollPct > 0) {
+ forceScrollReaderTo(Math.round(maxS * (fallbackScrollPct / 100)));
+ return;
+ }
+ forceScrollReaderTo(0);
  }
 
  async function loadOnlineChapter(chapUrl, continueTTS = false, opts = {}) {
  if (!chapUrl) return;
+ const seq = ++chapLoadSeq;
+ isLoadingChapter = true;
+ readerUserInteracted = false;
  clearTimeout(updateScrollStats._t);
  stopAutoScroll(false);
  cancelCountdown();
@@ -3306,7 +3376,10 @@ button, input, textarea, select { font-family: inherit; }
 
  try {
  const data = await fetchOnlineChapterCached(chapUrl);
- if (!isOnlineReader) return;
+ if (!isOnlineReader || seq !== chapLoadSeq) {
+ if (seq === chapLoadSeq) isLoadingChapter = false;
+ return;
+ }
  const chapKey = chapUrl;
  onlineChapState = Object.assign({}, data, { url: chapKey });
  if (onlineBookState && !onlineBookState.title && data.bookTitle) onlineBookState.title = data.bookTitle;
@@ -3398,6 +3471,7 @@ button, input, textarea, select { font-family: inherit; }
  ensureOnlineTocPageForChapter(chapKey, data.title);
 
  const forceTop = !!(opts && opts.forceTop);
+ const fallbackBottom = !!(opts && opts.fallbackBottom);
  const jumpParaIdx = opts && opts.jumpParaIdx != null ? opts.jumpParaIdx : null;
  const savedPos = (continueTTS || forceTop || jumpParaIdx != null) ? null : getSavedChapterPos(onlineBookState.url, chapKey, true);
  const sc = $('readerScroll');
@@ -3405,42 +3479,55 @@ button, input, textarea, select { font-family: inherit; }
  forceScrollReaderToTop();
  }
  if (continueTTS) {
+ isLoadingChapter = false;
  ttsParaIdx = 0;
  speakFromPara(0);
  }
  requestAnimationFrame(() => {
+ if (seq !== chapLoadSeq) return;
  if (!continueTTS) {
  if (forceTop) {
  forceScrollReaderToTop();
- saveExactPosition(0, 0, 0);
- setTimeout(() => { sc.scrollTop = 0; scheduleAutoScrollResume(20); }, 60);
+ saveExactPosition(0, 0, 0, 0);
+ setTimeout(() => {
+ if (seq !== chapLoadSeq) return;
+ if (!readerUserInteracted) forceScrollReaderToTop();
+ scheduleAutoScrollResume(20);
+ }, 60);
  } else {
  if (jumpParaIdx != null && ttsParas[jumpParaIdx] && ttsParas[jumpParaIdx].el) {
  const targetEl = ttsParas[jumpParaIdx].el;
  targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
  targetEl.classList.add('bm-flash');
  setTimeout(() => targetEl.classList.remove('bm-flash'), 2300);
- } else if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
- ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
- } else if (savedPos && savedPos.scrollPct > 0) {
- const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
- sc.scrollTop = Math.round(maxS * (savedPos.scrollPct / 100));
  } else {
- sc.scrollTop = 0;
+ restoreChapterScrollPosition(savedPos, 0, { fallbackBottom });
+ setTimeout(() => {
+ if (seq !== chapLoadSeq) return;
+ if (!readerUserInteracted) {
+ restoreChapterScrollPosition(savedPos, 0, { fallbackBottom });
+ updateScrollStats();
  }
- scheduleAutoScrollResume(80);
+ scheduleAutoScrollResume(20);
+ }, 60);
+ }
+ if (jumpParaIdx != null) scheduleAutoScrollResume(80);
  }
  const targetTts = forceTop
  ? 0
  : (jumpParaIdx != null
  ? Math.min(jumpParaIdx, Math.max(0, ttsParas.length - 1))
- : (savedPos ? Math.min(savedPos.ttsParaIdx || savedPos.paraIdx || 0, Math.max(0, ttsParas.length - 1)) : 0));
+ : (savedPos
+ ? Math.min(savedPos.ttsParaIdx || savedPos.paraIdx || 0, Math.max(0, ttsParas.length - 1))
+ : (fallbackBottom ? Math.max(0, ttsParas.length - 1) : 0)));
  ttsParaIdx = targetTts;
  if (ttsOpen) $('ttsStatusLabel').textContent = `Đoạn ${ttsParaIdx + 1}/${ttsParas.length}`;
  }
+ isLoadingChapter = false;
  updateScrollStats();
  });
  } catch (err) {
+ if (seq === chapLoadSeq) isLoadingChapter = false;
  $('chapterTitle').textContent = 'Không tải được chương';
  $('chapterBody').innerHTML = `<div class="bm-empty">${escapeHtml(err.message)}<br><br><button class="btn btn-sm btn-primary" id="retryChapBtn">Tải lại chương</button></div>`;
  const rb = $('retryChapBtn');
@@ -3528,12 +3615,16 @@ button, input, textarea, select { font-family: inherit; }
  }
 
  function closeReader(fromPopState = false) {
+ flushCurrentScrollPosition();
+ chapLoadSeq++;
+ isLoadingChapter = false;
  clearTimeout(tapFsTimer);
  tapFsTimer = null;
  stopTTS(true);
  closeAutoScroll();
  cancelCountdown();
  closeQuickChapBar();
+ ttsParas = [];
  setFullscreen(false);
  setFlipHidden(false);
  exitPocketMode();
@@ -3581,7 +3672,7 @@ button, input, textarea, select { font-family: inherit; }
  }).join('');
  $('sidebarTabs').innerHTML = html || '<div class="bm-empty">Không tìm thấy chương nào.</div>';
  $('sidebarTabs').querySelectorAll('.side-tab').forEach(btn => {
- btn.onclick = () => { closeSidebar(); loadChapter(Number(btn.dataset.cidx), 0, ttsPlaying); };
+ btn.onclick = () => { closeSidebar(); flushCurrentScrollPosition(); loadChapter(Number(btn.dataset.cidx), 0, ttsPlaying); };
  });
  }
 
@@ -3592,7 +3683,7 @@ button, input, textarea, select { font-family: inherit; }
  <button class="pill-tab ${idx === currentChapIdx ? 'active' : ''} ${pr.readSet.has(idx) ? 'is-read' : ''}" data-cidx="${idx}">${escapeHtml(c.tab)}</button>
  `).join('');
  $('tabStrip').querySelectorAll('.pill-tab').forEach(btn => {
- btn.onclick = () => loadChapter(Number(btn.dataset.cidx), 0, ttsPlaying);
+ btn.onclick = () => { flushCurrentScrollPosition(); loadChapter(Number(btn.dataset.cidx), 0, ttsPlaying); };
  });
  const activePill = $('tabStrip').querySelector('.pill-tab.active');
  if (activePill) activePill.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' });
@@ -3600,10 +3691,14 @@ button, input, textarea, select { font-family: inherit; }
 
  function loadChapter(idx, scrollPct = 0, continueTTS = false, opts = {}) {
  if (!currentBook) return;
+ const seq = ++chapLoadSeq;
+ isLoadingChapter = true;
+ readerUserInteracted = false;
  clearTimeout(updateScrollStats._t);
  stopAutoScroll(false);
  cancelCountdown();
  const forceTop = !!(opts && opts.forceTop);
+ const fallbackBottom = !!(opts && opts.fallbackBottom);
  if (forceTop) forceScrollReaderToTop();
  currentChapIdx = Math.max(0, Math.min(idx, currentBook.chapters.length - 1));
  const chap = currentBook.chapters[currentChapIdx];
@@ -3674,41 +3769,55 @@ button, input, textarea, select { font-family: inherit; }
  forceScrollReaderToTop();
  }
  if (continueTTS) {
+ isLoadingChapter = false;
  ttsParaIdx = 0;
  speakFromPara(0);
  }
  requestAnimationFrame(() => {
+ if (seq !== chapLoadSeq) return;
  if (!continueTTS) {
  if (forceTop) {
  forceScrollReaderToTop();
- saveExactPosition(0, 0, 0);
- setTimeout(() => { sc.scrollTop = 0; scheduleAutoScrollResume(20); }, 60);
+ saveExactPosition(0, 0, 0, 0);
+ setTimeout(() => {
+ if (seq !== chapLoadSeq) return;
+ if (!readerUserInteracted) forceScrollReaderToTop();
+ scheduleAutoScrollResume(20);
+ }, 60);
  } else {
- if (savedPos && savedPos.paraIdx > 0 && ttsParas[savedPos.paraIdx] && ttsParas[savedPos.paraIdx].el) {
- ttsParas[savedPos.paraIdx].el.scrollIntoView({ behavior: 'auto', block: 'start' });
- } else {
- const targetPct = scrollPct || (savedPos ? savedPos.scrollPct : 0) || 0;
- const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
- sc.scrollTop = Math.round(maxS * (targetPct / 100));
+ restoreChapterScrollPosition(savedPos, scrollPct, { fallbackBottom });
+ setTimeout(() => {
+ if (seq !== chapLoadSeq) return;
+ if (!readerUserInteracted) {
+ restoreChapterScrollPosition(savedPos, scrollPct, { fallbackBottom });
+ updateScrollStats();
  }
- scheduleAutoScrollResume(80);
+ scheduleAutoScrollResume(20);
+ }, 60);
  }
- const tIdx = forceTop ? 0 : (savedPos ? (savedPos.ttsParaIdx || savedPos.paraIdx || 0) : 0);
+ const tIdx = forceTop
+ ? 0
+ : (savedPos
+ ? (savedPos.ttsParaIdx || savedPos.paraIdx || 0)
+ : (fallbackBottom ? Math.max(0, ttsParas.length - 1) : 0));
  ttsParaIdx = Math.min(tIdx, Math.max(0, ttsParas.length - 1));
  if (ttsOpen) $('ttsStatusLabel').textContent = `Đoạn ${ttsParaIdx + 1}/${ttsParas.length}`;
  }
+ isLoadingChapter = false;
  updateScrollStats();
  });
  }
 
  function goPrevChapter(continueTTS = false) {
+ flushCurrentScrollPosition();
  if (isOnlineReader) {
- if (onlineChapState && onlineChapState.prevUrl) loadOnlineChapter(onlineChapState.prevUrl, continueTTS, { forceTop: true });
+ if (onlineChapState && onlineChapState.prevUrl) loadOnlineChapter(onlineChapState.prevUrl, continueTTS, { fallbackBottom: true });
  } else if (currentChapIdx > 0) {
- loadChapter(currentChapIdx - 1, 0, continueTTS, { forceTop: true });
+ loadChapter(currentChapIdx - 1, 0, continueTTS, { fallbackBottom: true });
  }
  }
  function goNextChapter(continueTTS = false) {
+ flushCurrentScrollPosition();
  if (isOnlineReader) {
  if (onlineChapState && onlineChapState.nextUrl) loadOnlineChapter(onlineChapState.nextUrl, continueTTS, { forceTop: true });
  else { showToast('Đã đến chương mới nhất'); stopTTS(false); }
@@ -3784,6 +3893,7 @@ button, input, textarea, select { font-family: inherit; }
  function jumpToQuickChap() {
  const list = getQuickChapList();
  if (!list.length || !list[qcPendingIdx]) return;
+ flushCurrentScrollPosition();
  closeQuickChapBar();
  if (isOnlineReader) loadOnlineChapter(list[qcPendingIdx].url, ttsPlaying);
  else loadChapter(qcPendingIdx, 0, ttsPlaying);
@@ -3791,9 +3901,11 @@ button, input, textarea, select { font-family: inherit; }
 
  // ==================== SCROLL STATS + SMART 70% PREFETCH ====================
  function updateScrollStats() {
+ if (isLoadingChapter) return;
  const sc = $('readerScroll');
- const maxS = Math.max(1, sc.scrollHeight - sc.clientHeight);
- const pct = Math.min(100, Math.max(0, Math.round((sc.scrollTop / maxS) * 100)));
+ const maxS = Math.max(0, sc.scrollHeight - sc.clientHeight);
+ const ratio = maxS > 0 ? Math.min(1, Math.max(0, Math.round((sc.scrollTop / maxS) * 10000) / 10000)) : 0;
+ const pct = Math.min(100, Math.max(0, Math.round(ratio * 100)));
  $('scrollProgBar').style.width = pct + '%';
 
  if (isOnlineReader) {
@@ -3814,11 +3926,15 @@ button, input, textarea, select { font-family: inherit; }
 
  clearTimeout(updateScrollStats._t);
  updateScrollStats._t = setTimeout(() => {
+ if (isLoadingChapter) return;
  const pIdx = detectTopVisibleParaIdx();
- saveExactPosition(pct, pIdx, null);
+ saveExactPosition(pct, pIdx, null, ratio);
  }, 350);
  }
  $('readerScroll').addEventListener('scroll', updateScrollStats, { passive: true });
+ ['touchstart', 'wheel', 'pointerdown'].forEach(ev => {
+ $('readerScroll').addEventListener(ev, () => { readerUserInteracted = true; }, { passive: true });
+ });
 
  $('readerScroll').addEventListener('click', (e) => {
  if (Date.now() - lastGestureTs < 380) return;
@@ -4925,7 +5041,7 @@ button, input, textarea, select { font-family: inherit; }
  if (!asOpen || asPausedByUser || ttsPlaying) return;
  if ($('readerView').classList.contains('hidden')) return;
  const sc = $('readerScroll');
- if (sc && sc.scrollHeight > sc.clientHeight + 4) {
+ if (sc && sc.scrollHeight > sc.clientHeight + 4 && (sc.scrollTop + sc.clientHeight < sc.scrollHeight - 20)) {
  startAutoScroll();
  }
  }, delayMs);
