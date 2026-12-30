@@ -1598,7 +1598,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
-  <h3><span>Hiển thị & Phông chữ (v10.2)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+  <h3><span>Hiển thị & Phông chữ (v10.3)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
   <div class="modal-section">
     <div class="modal-row-between">
@@ -1823,7 +1823,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
-  <h3><span>Quản lý Tủ Truyện (v10.2)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+  <h3><span>Quản lý Tủ Truyện (v10.3)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
   <div class="modal-section">
     <div class="modal-row-between">
       <div>
@@ -1860,7 +1860,7 @@ button, input, textarea, select { font-family: inherit; }
 
 <script>
 (() => {
-  const APP_VERSION = 'v10.2';
+  const APP_VERSION = 'v10.3';
   const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2Hf4S1QdwdKz3QkTPbzaP162e50cWUuOGM2yHLjsSG7qHeDs0-r7UWgcxWjO5HkPMIg/exec";
   const DEFAULT_GENRES = [
     { slug: 'ngon-tinh', name: 'Ngôn Tình', icon: '💕' },
@@ -4114,7 +4114,7 @@ button, input, textarea, select { font-family: inherit; }
         </div>
       `;
 
-      const startReading = (chapUrl) => { closeAllModals(); openOnlineReader(data, chapUrl); };
+      const startReading = (chapUrl) => { closeAllModals(true); openOnlineReader(data, chapUrl); };
       if ($('detailResumeBtn')) $('detailResumeBtn').onclick = () => startReading(resumeInfo.chapUrl);
       if ($('detailReadFirstBtn')) $('detailReadFirstBtn').onclick = () => startReading(firstChap.url);
       if ($('detailAuthorBtn')) $('detailAuthorBtn').onclick = () => openAuthorBooks(data.author, data.authorUrl || '');
@@ -4702,7 +4702,7 @@ button, input, textarea, select { font-family: inherit; }
   function openOnlineReader(bookMeta, chapUrl) {
     stopTTS(false);
     closeAutoScroll();
-    closeQuickChapBar();
+    closeQuickChapBar(true);
     isOnlineReader = true;
     currentBook = null;
     onlineBookState = {
@@ -5154,54 +5154,140 @@ button, input, textarea, select { font-family: inherit; }
     }
   }
 
-  // ==================== HARDWARE BACK NAVIGATION (ANDROID / PWA) ====================
-  let readerHistoryPushed = false;
-  let ignoreNextPopState = false;
+  // ==================== HARDWARE BACK NAVIGATION (ANDROID / PWA v10.3) ====================
+  const NAV_SESSION = 'tt_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
 
-  function pushReaderHistory() {
-    if (readerHistoryPushed) return;
+  function getNavBaseUrl() {
+    return location.pathname + location.search;
+  }
+
+  function getNavState() {
+    const st = window.history.state;
+    if (st && st.ttNav === NAV_SESSION && typeof st.depth === 'number') return st;
+    return null;
+  }
+
+  function getNavDepth() {
+    const st = getNavState();
+    if (st) return st.depth;
+    if (location.hash === '#panel') return 2;
+    if (location.hash === '#reader' || location.hash === '#modal') return 1;
+    return 0;
+  }
+
+  function hasReaderOverlayOpen() {
+    return anyModalOpen()
+      || $('sidebar').classList.contains('open')
+      || quickChapOpen
+      || !$('pocketOverlay').classList.contains('hidden');
+  }
+
+  function initNavHistory() {
     try {
-      window.history.pushState({ ttView: 'reader' }, '');
-      readerHistoryPushed = true;
+      window.history.replaceState(
+        { ttNav: NAV_SESSION, layer: 'shelf', depth: 0 },
+        '',
+        getNavBaseUrl() + '#shelf'
+      );
     } catch {}
   }
 
-  window.addEventListener('popstate', () => {
-    if (ignoreNextPopState) {
-      ignoreNextPopState = false;
-      return;
-    }
+  function pushReaderHistory() {
+    try {
+      const st = getNavState();
+      if (st && st.depth === 1 && st.layer === 'reader') return;
+      if (st && st.depth >= 1) {
+        window.history.replaceState(
+          { ttNav: NAV_SESSION, layer: 'reader', depth: 1 },
+          '',
+          getNavBaseUrl() + '#reader'
+        );
+        return;
+      }
+      window.history.pushState(
+        { ttNav: NAV_SESSION, layer: 'reader', depth: 1 },
+        '',
+        getNavBaseUrl() + '#reader'
+      );
+    } catch {}
+  }
+
+  function pushOverlayHistory() {
+    try {
+      const inReader = !$('readerView').classList.contains('hidden');
+      const st = getNavState();
+      const curDepth = st ? st.depth : 0;
+      if (inReader) {
+        if (curDepth < 1) {
+          window.history.pushState(
+            { ttNav: NAV_SESSION, layer: 'reader', depth: 1 },
+            '',
+            getNavBaseUrl() + '#reader'
+          );
+        }
+        if (getNavDepth() < 2) {
+          window.history.pushState(
+            { ttNav: NAV_SESSION, layer: 'reader-overlay', depth: 2 },
+            '',
+            getNavBaseUrl() + '#panel'
+          );
+        }
+      } else {
+        if (curDepth < 1) {
+          window.history.pushState(
+            { ttNav: NAV_SESSION, layer: 'shelf-modal', depth: 1 },
+            '',
+            getNavBaseUrl() + '#modal'
+          );
+        }
+      }
+    } catch {}
+  }
+
+  function popOverlayHistoryIfIdle() {
     const inReader = !$('readerView').classList.contains('hidden');
+    const st = getNavState();
+    if (!st) return;
+    if (inReader) {
+      if (st.depth === 2 && !hasReaderOverlayOpen()) {
+        try { window.history.back(); } catch {}
+      }
+    } else {
+      if (st.depth === 1 && st.layer === 'shelf-modal' && !anyModalOpen() && !$('sidebar').classList.contains('open')) {
+        try { window.history.back(); } catch {}
+      }
+    }
+  }
+
+  function syncUiFromHistory() {
+    const st = getNavState();
+    const targetDepth = st
+      ? st.depth
+      : (location.hash === '#panel' ? 2 : (location.hash === '#reader' || location.hash === '#modal' ? 1 : 0));
+    const inReader = !$('readerView').classList.contains('hidden');
+
     if (!inReader) {
-      if (anyModalOpen()) {
-        closeAllModals();
-        try { window.history.pushState({ ttView: 'shelf' }, ''); } catch {}
+      if (targetDepth <= 0 && (anyModalOpen() || $('sidebar').classList.contains('open'))) {
+        closeAllModals(true);
       }
       return;
     }
-    if (!$('pocketOverlay').classList.contains('hidden')) {
-      exitPocketMode();
-      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
+
+    if (targetDepth === 1) {
+      if (!$('pocketOverlay').classList.contains('hidden')) exitPocketMode(true);
+      if (anyModalOpen() || $('sidebar').classList.contains('open')) closeAllModals(true);
+      if (quickChapOpen) closeQuickChapBar(true);
       return;
     }
-    if (anyModalOpen() || $('sidebar').classList.contains('open')) {
-      closeAllModals();
-      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
-      return;
+
+    if (targetDepth <= 0) {
+      closeReader(true);
     }
-    if (quickChapOpen) {
-      closeQuickChapBar();
-      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
-      return;
-    }
-    if (flipHidden) {
-      setFlipHidden(false);
-      try { window.history.pushState({ ttView: 'reader' }, ''); readerHistoryPushed = true; } catch {}
-      return;
-    }
-    readerHistoryPushed = false;
-    closeReader(true);
-  });
+  }
+
+  window.addEventListener('popstate', syncUiFromHistory);
+  window.addEventListener('hashchange', syncUiFromHistory);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) syncUiFromHistory(); });
 
   // ==================== LOCAL READER ENGINE ====================
   function openBook(bookId, chapIdx = 0, restoreScrollPct = 0) {
@@ -5209,7 +5295,7 @@ button, input, textarea, select { font-family: inherit; }
     if (!b || !b.chapters.length) return;
     stopTTS(false);
     closeAutoScroll();
-    closeQuickChapBar();
+    closeQuickChapBar(true);
     isOnlineReader = false;
     onlineBookState = null;
     onlineChapState = null;
@@ -5243,20 +5329,22 @@ button, input, textarea, select { font-family: inherit; }
     stopTTS(true);
     closeAutoScroll();
     cancelCountdown();
-    closeQuickChapBar();
+    closeQuickChapBar(true);
+    closeAllModals(true);
     ttsParas = [];
     setFullscreen(false);
     setFlipHidden(false);
-    exitPocketMode();
+    exitPocketMode(true);
     uiHiddenByTap = false;
     $('readerView').classList.remove('ui-hidden');
     isOnlineReader = false;
     $('readerView').classList.add('hidden');
     $('shelfView').classList.remove('hidden');
-    if (!fromPopState && readerHistoryPushed) {
-      readerHistoryPushed = false;
-      ignoreNextPopState = true;
-      try { window.history.back(); } catch { ignoreNextPopState = false; }
+    if (!fromPopState) {
+      const d = getNavDepth();
+      if (d > 0) {
+        try { window.history.go(-d); } catch {}
+      }
     }
     renderShelf();
     renderOnlineContinue();
@@ -5460,10 +5548,13 @@ button, input, textarea, select { font-family: inherit; }
     quickChapOpen = true;
     $('quickChapBar').classList.remove('hidden');
     syncQuickChapBar();
+    pushOverlayHistory();
   }
-  function closeQuickChapBar() {
+  function closeQuickChapBar(skipHistory) {
+    const wasOpen = quickChapOpen;
     quickChapOpen = false;
     $('quickChapBar').classList.add('hidden');
+    if (wasOpen && skipHistory !== true) popOverlayHistoryIfIdle();
   }
   function toggleQuickChapBar() {
     if (quickChapOpen) closeQuickChapBar(); else openQuickChapBar();
@@ -6823,9 +6914,15 @@ button, input, textarea, select { font-family: inherit; }
     $('pocketBookTitle').textContent = t;
     $('pocketOverlay').classList.remove('hidden');
     acquireWakeLock();
+    pushOverlayHistory();
     if (!ttsPlaying && ttsOpen) { unlockTtsAudioElements(); speakFromPara(ttsParaIdx); }
   }
-  function exitPocketMode() { $('pocketOverlay').classList.add('hidden'); releaseWakeLock(); }
+  function exitPocketMode(skipHistory) {
+    const wasOpen = !$('pocketOverlay').classList.contains('hidden');
+    $('pocketOverlay').classList.add('hidden');
+    releaseWakeLock();
+    if (wasOpen && skipHistory !== true) popOverlayHistoryIfIdle();
+  }
   (() => {
     let lastTap = 0;
     $('pocketOverlay').addEventListener('click', () => {
@@ -6928,11 +7025,31 @@ button, input, textarea, select { font-family: inherit; }
   }
 
   const MODAL_IDS = ['onlineDetailModal', 'tasteModal', 'appearanceModal', 'sleepModal', 'voiceModal', 'editBookModal', 'settingsModal'];
-  function openSidebar() { $('sidebar').classList.add('open'); $('overlay').classList.add('show'); }
-  function closeSidebar() { $('sidebar').classList.remove('open'); if (!anyModalOpen()) $('overlay').classList.remove('show'); }
+  function openSidebar() {
+    $('sidebar').classList.add('open');
+    $('overlay').classList.add('show');
+    pushOverlayHistory();
+  }
+  function closeSidebar(skipHistory) {
+    const wasOpen = $('sidebar').classList.contains('open');
+    $('sidebar').classList.remove('open');
+    if (!anyModalOpen()) $('overlay').classList.remove('show');
+    if (wasOpen && skipHistory !== true) popOverlayHistoryIfIdle();
+  }
   function anyModalOpen() { return MODAL_IDS.some(id => !$(id).classList.contains('hidden')); }
-  function openModal(id) { MODAL_IDS.forEach(m => $(m).classList.add('hidden')); $(id).classList.remove('hidden'); $('overlay').classList.add('show'); }
-  function closeAllModals() { MODAL_IDS.forEach(m => $(m).classList.add('hidden')); $('sidebar').classList.remove('open'); $('overlay').classList.remove('show'); }
+  function openModal(id) {
+    MODAL_IDS.forEach(m => $(m).classList.add('hidden'));
+    $(id).classList.remove('hidden');
+    $('overlay').classList.add('show');
+    pushOverlayHistory();
+  }
+  function closeAllModals(skipHistory) {
+    const hadOpen = anyModalOpen() || $('sidebar').classList.contains('open');
+    MODAL_IDS.forEach(m => $(m).classList.add('hidden'));
+    $('sidebar').classList.remove('open');
+    $('overlay').classList.remove('show');
+    if (hadOpen && skipHistory !== true) popOverlayHistoryIfIdle();
+  }
 
   function openEditModal(bookId) {
     const b = books.find(x => x.id === bookId);
@@ -7536,6 +7653,7 @@ button, input, textarea, select { font-family: inherit; }
     }).catch(() => {});
   }
 
+  initNavHistory();
   applySettings();
   syncBooks(false);
   setTimeout(() => checkAppUpdate(false), 2500);
