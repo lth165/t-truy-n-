@@ -874,6 +874,70 @@ button, input, textarea, select { font-family: inherit; }
  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 
+
+/* ==================== v11.1 QUICK SPINE MENU, CUSTOM TIERS & CLOUD SYNC ==================== */
+.cloud-sync-chip {
+ border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+ padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+ cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+ transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cloud-sync-chip:hover { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.cloud-sync-chip.syncing { color: var(--accent); border-color: var(--accent); }
+.cloud-sync-chip.synced { color: var(--success); }
+
+.wood-shelf-foot {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+ margin-top: 10px; padding: 2px 4px; font-size: 11.5px; color: var(--text-subtle);
+}
+.wood-empty-bay {
+ flex: 1; min-height: 110px; margin-bottom: 14px;
+ border: 1.5px dashed rgba(255, 240, 214, 0.34); border-radius: 12px;
+ background: rgba(0, 0, 0, 0.12); color: rgba(255, 246, 230, 0.85);
+ display: flex; align-items: center; justify-content: center; text-align: center;
+ padding: 12px; font-size: 12px; line-height: 1.45;
+}
+.sq-head-box {
+ display: flex; gap: 13px; align-items: flex-start;
+}
+.sq-mini-spine {
+ position: relative; width: 48px; height: 116px; flex-shrink: 0;
+ border-radius: 5px 5px 2px 2px; overflow: hidden;
+ display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+ text-align: center;
+ box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 2px 0 4px rgba(255, 255, 255, 0.42), inset -2px 0 4px rgba(46, 22, 6, 0.24);
+}
+.sq-mini-spine .wood-spine-title-wrap { padding: 8px 3px 2px; }
+.sq-mini-spine .wood-spine-title { font-size: 8.5px; -webkit-line-clamp: 4; }
+.sq-mini-spine .wood-spine-badge { font-size: 8px; min-width: 28px; margin-bottom: 5px; padding: 1px 3px; }
+.sq-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.sq-title { font-family: var(--font-reading); font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.sq-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sq-syn {
+ font-size: 12.5px; line-height: 1.55; color: var(--text-muted);
+ display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sq-pal-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sq-pal-dot {
+ width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border);
+ cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+ font-size: 10px; font-weight: 700; color: var(--text); background: var(--surface);
+ transition: transform 0.14s, border-color 0.14s;
+}
+.sq-pal-dot.active { border-color: var(--accent); transform: scale(1.16); box-shadow: 0 0 0 2px var(--accent-soft); }
+.tier-item-row {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ background: var(--surface); border-radius: 11px; padding: 9px 11px;
+}
+.tier-item-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.tier-item-title { font-weight: 600; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tier-item-sub { font-size: 11px; color: var(--text-muted); }
+.tier-item-btns { display: flex; gap: 4px; flex-shrink: 0; }
+.cloud-status-pill {
+ font-size: 11.5px; color: var(--text-muted); background: var(--surface);
+ border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; line-height: 1.45;
+}
+
 /* Online Recent History Strip */
 .history-section { margin-bottom: 18px; }
 .history-head {
@@ -1868,9 +1932,9 @@ button, input, textarea, select { font-family: inherit; }
  </svg>
  </span>
  <h1>Tủ Truyện</h1>
- <span class="ver-pill" id="headerVerPill">v11.0</span>
+ <span class="ver-pill" id="headerVerPill">v11.1</span>
  </div>
- <div class="sync-status"><span class="sync-dot" id="syncDot"></span><span id="syncText">Đang đồng bộ...</span></div>
+ <div class="sync-status"><span class="sync-dot" id="syncDot"></span><span id="syncText">Đang đồng bộ...</span><button class="cloud-sync-chip" id="headerCloudSyncBtn" title="Đồng bộ tiến độ đọc & kệ sách qua Cloud">☁ Đồng bộ</button></div>
  </div>
  <div class="shelf-actions">
  <button class="header-ico-btn" id="syncWebBtn" title="Cập nhật & đồng bộ web">
@@ -1954,6 +2018,7 @@ button, input, textarea, select { font-family: inherit; }
  <button class="shelf-view-btn" data-sview="cards">☰ Thẻ chi tiết</button>
  </div>
  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+ <button class="btn btn-sm" id="shelfTierMgrBtn" title="Tạo & quản lý các tầng kệ gỗ riêng">🪵 Tầng kệ</button>
  <button class="btn btn-sm" id="shelfReorderBtn" title="Kéo thả hoặc bấm ↑ ↓ để tự xếp thứ tự truyện">↕ Tự xếp</button>
  <button class="storage-link" id="openStorageMgrBtn">Bộ nhớ ⚙</button>
  </div>
@@ -2356,7 +2421,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v11.0)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v11.1)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -2581,7 +2646,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v11.0)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v11.1)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -2589,6 +2654,30 @@ button, input, textarea, select { font-family: inherit; }
  <p style="font-size:11.5px;">Chạm màn hình đọc để ẩn sạch toàn bộ nút (kể cả Nghe, Cuộn và Toàn màn hình) — dùng được trên mọi máy.</p>
  </div>
  <button class="btn btn-sm" id="setFlipModeBtn">Đang tắt</button>
+ </div>
+ </div>
+ <div class="modal-section">
+ <div class="modal-row-between">
+ <div>
+ <h4>☁ Đồng bộ tiến độ giữa các máy</h4>
+ <p style="font-size:11.5px;">Tự lưu tiến độ đọc, trích dẫn ★, truyện đã lưu, gu đọc và các tầng kệ gỗ lên Google Drive qua Apps Script.</p>
+ </div>
+ <button class="btn btn-sm" id="setAutoCloudBtn">Đang bật</button>
+ </div>
+ <div class="cloud-status-pill" id="cloudSyncStatusText">Chưa đồng bộ trên phiên này.</div>
+ <div class="modal-row">
+ <button class="btn btn-primary btn-sm" id="cloudSyncNowBtn">☁ Đồng bộ ngay</button>
+ <button class="btn btn-sm" id="cloudPushBtn" title="Đẩy dữ liệu máy này lên Cloud">↑ Đẩy lên</button>
+ <button class="btn btn-sm" id="cloudPullBtn" title="Kéo & gộp dữ liệu từ Cloud về máy này">↓ Kéo về</button>
+ </div>
+ </div>
+ <div class="modal-section">
+ <div class="modal-row-between">
+ <div>
+ <h4>🪵 Tầng kệ gỗ riêng của tôi</h4>
+ <p style="font-size:11.5px;">Tự đặt tên các tầng kệ (VD: Đang cày, Đọc lại nhiều lần...) và phân loại truyện theo ý thích.</p>
+ </div>
+ <button class="btn btn-sm" id="openTierMgrFromSetBtn">Quản lý ›</button>
  </div>
  </div>
  <div class="modal-section">
@@ -2616,9 +2705,83 @@ button, input, textarea, select { font-family: inherit; }
  </div>
 </div>
 
+<div class="modal hidden" id="spineQuickModal">
+ <h3><span>📖 Menu nhanh gáy sách</span><button class="mini-close" id="closeSqXBtn">✕</button></h3>
+ <div class="sq-head-box">
+ <div class="sq-mini-spine" id="sqMiniSpinePreview"></div>
+ <div class="sq-info">
+ <div class="sq-title" id="sqBookTitle">Tên truyện</div>
+ <div class="sq-meta" id="sqBookMeta"></div>
+ <div class="prog-track" id="sqProgWrap"><div class="prog-fill" id="sqProgFill" style="width:0%"></div></div>
+ <div class="sq-syn" id="sqBookSyn"></div>
+ </div>
+ </div>
+ <div class="modal-row">
+ <button class="btn btn-primary" id="sqReadBtn" style="flex:1">📖 Đọc ngay</button>
+ <button class="btn" id="sqPinBtn">📌 Ghim</button>
+ <button class="btn" id="sqEditBtn">✎ Sửa</button>
+ <button class="btn btn-danger hidden" id="sqUnsaveBtn" title="Bỏ lưu truyện Online khỏi kệ">✕</button>
+ </div>
+ <div class="modal-section">
+ <div class="modal-row-between">
+ <h4>🪵 Xếp vào tầng kệ</h4>
+ <button class="storage-link" id="sqManageTiersBtn">+ Tạo tầng mới</button>
+ </div>
+ <select class="field-input" id="sqTierSelect"></select>
+ </div>
+ <div class="modal-section">
+ <h4>🎨 Họa tiết &amp; màu gáy sách</h4>
+ <div class="seg-group" id="sqStyleGroup">
+ <button class="seg-btn" data-sq-style="auto">Tự động</button>
+ <button class="seg-btn" data-sq-style="city">🏙 Phố thị</button>
+ <button class="seg-btn" data-sq-style="ancient">🏯 Cổ phong</button>
+ <button class="seg-btn" data-sq-style="nature">🌿 Sơn thủy</button>
+ <button class="seg-btn" data-sq-style="twilight">🌅 Hoàng hôn</button>
+ </div>
+ <div class="sq-pal-row" id="sqPalRow"></div>
+ </div>
+</div>
+
+<div class="modal hidden" id="tierManagerModal">
+ <h3><span>🪵 Quản lý Tầng Kệ Gỗ</span><button class="mini-close" id="closeTierMgrXBtn">✕</button></h3>
+ <p>Tạo các tầng kệ riêng theo gu của bạn (VD: <em>Đang cày</em>, <em>Đọc lại nhiều lần</em>, <em>Chậm nhiệt</em>). Truyện chưa gán sẽ tự xếp theo thể loại như mặc định.</p>
+ <div class="modal-section">
+ <h4>+ Tạo tầng kệ mới</h4>
+ <div class="field-group">
+ <input type="text" class="field-input" id="newTierTitleInput" placeholder="Nhập tên tầng kệ (VD: Đang cày, Chậm nhiệt)...">
+ </div>
+ <div class="modal-row" style="gap:6px;">
+ <select class="field-input" id="newTierStyleSelect" style="flex:1;min-width:110px;padding:7px 9px;font-size:12.5px;">
+ <option value="city">🏙 Họa tiết Phố thị</option>
+ <option value="ancient">🏯 Họa tiết Cổ phong</option>
+ <option value="nature">🌿 Họa tiết Sơn thủy</option>
+ <option value="twilight">🌅 Họa tiết Hoàng hôn</option>
+ </select>
+ <select class="field-input" id="newTierDecoSelect" style="flex:1;min-width:105px;padding:7px 9px;font-size:12.5px;">
+ <option value="ribbon">🎀 Nơ hồng</option>
+ <option value="blossom">🌸 Hoa đào</option>
+ <option value="hourglass">⏳ Đồng hồ cát</option>
+ </select>
+ <select class="field-input" id="newTierPropSelect" style="flex:1;min-width:105px;padding:7px 9px;font-size:12.5px;">
+ <option value="lantern">🏮 Đèn lồng</option>
+ <option value="couple">🎎 Cổ trang</option>
+ <option value="vase">💐 Bình hoa</option>
+ </select>
+ </div>
+ <button class="btn btn-primary btn-sm" id="addCustomTierBtn" style="align-self:flex-start;">+ Thêm tầng kệ</button>
+ </div>
+ <div class="modal-section">
+ <h4>Các tầng kệ riêng của tôi</h4>
+ <div class="manage-list" id="customTiersList"></div>
+ </div>
+ <div class="modal-actions">
+ <button class="btn btn-primary" id="closeTierMgrBtn">Xong</button>
+ </div>
+</div>
+
 <script>
 (() => {
- const APP_VERSION = 'v11.0';
+ const APP_VERSION = 'v11.1';
  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2Hf4S1QdwdKz3QkTPbzaP162e50cWUuOGM2yHLjsSG7qHeDs0-r7UWgcxWjO5HkPMIg/exec";
  const DEFAULT_GENRES = [
  { slug: 'ngon-tinh', name: 'Ngôn Tình', icon: '💕' },
@@ -2695,7 +2858,11 @@ button, input, textarea, select { font-family: inherit; }
  TASTE_PROFILE: 'tt_v10_taste',
  SHELF_SORT: 'tt_v10_shelf_sort',
  SHELF_ORDER: 'tt_v10_shelf_order',
- SHELF_VIEW: 'tt_v11_shelf_view'
+ SHELF_VIEW: 'tt_v11_shelf_view',
+ CUSTOM_TIERS: 'tt_v11_custom_tiers',
+ BOOK_TIERS: 'tt_v11_book_tiers',
+ BOOK_SPINES: 'tt_v11_book_spines',
+ CLOUD_SYNC_META: 'tt_v11_cloud_sync_meta'
  };
  const DEFAULT_TASTE_PROFILE = {
  genres: ['ngon-tinh', 'do-thi', 'co-dai'],
@@ -2727,6 +2894,7 @@ button, input, textarea, select { font-family: inherit; }
  ttsEngine: 'auto',
  ttsVoiceURI: '',
  asSpeed: 4,
+ autoCloudSync: true,
  apiUrl: DEFAULT_API_URL
  };
 
@@ -2807,6 +2975,19 @@ button, input, textarea, select { font-family: inherit; }
  let shelfViewMode = localStorage.getItem(LS.SHELF_VIEW) === 'cards' ? 'cards' : 'wood';
  let activeTierGroup = null;
  let currentShelfTab = 'shelf';
+ let customTiers = loadJSON(LS.CUSTOM_TIERS, []);
+ if (!Array.isArray(customTiers)) customTiers = [];
+ let bookTierMap = loadJSON(LS.BOOK_TIERS, {});
+ let bookSpineMap = loadJSON(LS.BOOK_SPINES, {});
+ let sqCurrentKey = '';
+ let cloudSyncMeta = loadJSON(LS.CLOUD_SYNC_META, {});
+ if (!cloudSyncMeta.deviceId) {
+ cloudSyncMeta.deviceId = 'dev_' + Math.random().toString(36).slice(2, 10);
+ saveJSON(LS.CLOUD_SYNC_META, cloudSyncMeta);
+ }
+ let cloudSyncInFlight = false;
+ let cloudSyncUnsupported = false;
+ let cloudAutoPushTimer = null;
  let editingBookId = null;
  let editStatusVal = 'Hoàn thành';
  let editColorVal = '#c9a87c';
@@ -3556,6 +3737,11 @@ button, input, textarea, select { font-family: inherit; }
  $('ttsRateBtn').textContent = settings.ttsRate + 'x';
  $('fsTtsRateBtn').textContent = settings.ttsRate + 'x';
  $('asSpeedLabel').textContent = settings.asSpeed;
+ const acb = $('setAutoCloudBtn');
+ if (acb) {
+ acb.textContent = settings.autoCloudSync ? 'Đang bật' : 'Đang tắt';
+ acb.classList.toggle('btn-primary', !!settings.autoCloudSync);
+ }
 
  saveJSON(LS.SETTINGS, settings);
  }
@@ -4998,6 +5184,7 @@ button, input, textarea, select { font-family: inherit; }
  updatedAt: Date.now()
  };
  saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+ markLocalDataDirty();
  if (!silent) showToast('★ Đã lưu vào Kệ của tôi');
  }
  updateReaderOnlineSaveBtn();
@@ -5159,6 +5346,7 @@ button, input, textarea, select { font-family: inherit; }
  shelfSort = 'custom';
  localStorage.setItem(LS.SHELF_SORT, shelfSort);
  saveJSON(LS.SHELF_ORDER, shelfOrder);
+ markLocalDataDirty();
  }
 
  function bindShelfReorderDrag(grid, visibleKeys) {
@@ -5356,6 +5544,18 @@ button, input, textarea, select { font-family: inherit; }
  return tiers;
  }
 
+ const validCustomIds = new Set(customTiers.map(t => t.id));
+ const customBuckets = customTiers.map(t => ({
+ id: t.id,
+ title: t.title,
+ style: t.style || 'city',
+ deco: t.deco || 'ribbon',
+ prop: t.prop || 'lantern',
+ isCustom: true,
+ items: []
+ }));
+ const customById = new Map(customBuckets.map(b => [b.id, b]));
+
  const buckets = {
  modern: { id: 'modern', title: 'Hiện đại\nNgôn tình', style: 'city', deco: 'ribbon', prop: 'lantern', items: [] },
  ancient: { id: 'ancient', title: 'Cổ đại\nNgôn tình', style: 'ancient', deco: 'blossom', prop: 'couple', items: [] },
@@ -5364,32 +5564,35 @@ button, input, textarea, select { font-family: inherit; }
  };
 
  sortedItems.forEach(it => {
+ const assignedId = bookTierMap[it.key];
+ if (assignedId && validCustomIds.has(assignedId)) {
+ customById.get(assignedId).items.push(it);
+ return;
+ }
  const key = classifyBookTier(it);
  buckets[key].items.push(it);
  });
 
- let tiers = Object.values(buckets).filter(b => b.items.length > 0);
-
- // If all books fall into 1 tier and there are 7+ books, split into 2 cozy shelves (e.g. local & online or Shelf 1 & 2)
- if (tiers.length === 1 && tiers[0].items.length >= 7) {
- const only = tiers[0];
+ let autoTiers = Object.values(buckets).filter(b => b.items.length > 0);
+ if (!customBuckets.length && autoTiers.length === 1 && autoTiers[0].items.length >= 7) {
+ const only = autoTiers[0];
  const loc = only.items.filter(x => x.type === 'local');
  const onl = only.items.filter(x => x.type === 'online');
  if (loc.length && onl.length) {
- tiers = [
+ autoTiers = [
  { id: 'modern_loc', title: only.title, style: only.style, deco: 'ribbon', prop: 'lantern', items: loc },
  { id: 'modern_onl', title: 'Truyện Online\nĐã lưu', style: 'ancient', deco: 'blossom', prop: 'vase', items: onl }
  ];
  } else {
  const mid = Math.ceil(only.items.length / 2);
- tiers = [
+ autoTiers = [
  { id: 'tier_1', title: only.title, style: 'city', deco: 'ribbon', prop: 'lantern', items: only.items.slice(0, mid) },
  { id: 'tier_2', title: 'Kệ yêu thích\nTủ truyện', style: 'nature', deco: 'blossom', prop: 'vase', items: only.items.slice(mid) }
  ];
  }
  }
 
- return tiers;
+ return [...customBuckets, ...autoTiers];
  }
 
  function getPlaqueDecoSvg(type) {
@@ -5470,6 +5673,16 @@ button, input, textarea, select { font-family: inherit; }
  </svg>`;
  }
 
+ function getSpineVisualConfig(it, tierStyle, tIdx) {
+ const seed = hashBookSeed(it.key);
+ const pref = bookSpineMap[it.key] || {};
+ const style = (pref.style && pref.style !== 'auto') ? pref.style : (tierStyle || 'city');
+ const palIdx = (typeof pref.palIdx === 'number' && pref.palIdx >= 0 && pref.palIdx < SPINE_PALETTES.length)
+ ? pref.palIdx
+ : ((seed + (tIdx || 0)) % SPINE_PALETTES.length);
+ return { seed, style, palIdx, pal: SPINE_PALETTES[palIdx] };
+ }
+
  function renderWoodenBookcase(sortedItems) {
  const slot = $('woodBookcaseSlot');
  if (!slot) return;
@@ -5496,12 +5709,11 @@ button, input, textarea, select { font-family: inherit; }
 
  const tiersHtml = tiers.map((tier, tIdx) => {
  const tierChapters = tier.items.reduce((s, it) => s + (it.chaptersCount || 0), 0);
- const chapLabel = tierChapters > 0 ? `${tierChapters} chương` : `${tier.items.length} quyển`;
+ const chapLabel = tierChapters > 0 ? `${tierChapters} chương` : `${tier.items.length} bộ`;
  const isLast = tIdx === tiers.length - 1;
- const spinesHtml = tier.items.map((it, bIdx) => {
- const seed = hashBookSeed(it.key);
- const pal = SPINE_PALETTES[(seed + tIdx) % SPINE_PALETTES.length];
- const artSvg = buildSpineArtSvg(tier.style, pal, seed + tIdx * 31 + bIdx);
+ const spinesHtml = tier.items.length ? tier.items.map((it, bIdx) => {
+ const vis = getSpineVisualConfig(it, tier.style, tIdx);
+ const artSvg = buildSpineArtSvg(vis.style, vis.pal, vis.seed + tIdx * 31 + bIdx);
  const titleStr = it.title || 'Không tên';
  const isLong = titleStr.length > 22;
  let badgeText = it.chaptersCount > 0 ? `1–${it.chaptersCount}` : 'Online';
@@ -5514,7 +5726,7 @@ button, input, textarea, select { font-family: inherit; }
  ? (it.display.status === 'Hoàn thành' ? '(Full)' : '')
  : 'Online';
  return `
- <button class="wood-spine" type="button" data-wood-key="${escapeHtml(it.key)}" title="${escapeHtml(titleStr)}">
+ <button class="wood-spine" type="button" data-wood-key="${escapeHtml(it.key)}" data-tier-style="${escapeHtml(tier.style)}" data-tier-idx="${tIdx}" title="${escapeHtml(titleStr)} (Chạm giữ để mở menu nhanh)">
  ${artSvg}
  ${it.pinned ? '<span class="wood-spine-pin">📌</span>' : ''}
  ${it.type === 'online' ? '<span class="wood-spine-online-dot" title="Truyện Online"></span>' : ''}
@@ -5527,7 +5739,7 @@ button, input, textarea, select { font-family: inherit; }
  ${it.pct > 0 ? `<span class="wood-spine-prog"><span class="wood-spine-prog-fill" style="width:${it.pct}%"></span></span>` : ''}
  </span>
  </button>`;
- }).join('');
+ }).join('') : `<div class="wood-empty-bay">Tầng kệ trống · Chạm giữ gáy sách bất kỳ để chuyển vào đây</div>`;
 
  return `
  <div class="wood-tier">
@@ -5551,11 +5763,52 @@ button, input, textarea, select { font-family: inherit; }
  ${vineTopRight}
  ${vineBottomLeft}
  <div class="wood-cabinet-inner">${tiersHtml}</div>
+ </div>
+ <div class="wood-shelf-foot">
+ <span>💡 Chạm gáy sách để đọc · <strong>Chạm giữ</strong> để mở menu nhanh &amp; chuyển tầng</span>
+ <button class="storage-link" id="woodManageTiersFootBtn">🪵 Tầng kệ (${customTiers.length})</button>
  </div>`;
+
+ const footMgrBtn = $('woodManageTiersFootBtn');
+ if (footMgrBtn) footMgrBtn.onclick = openTierManagerModal;
 
  const itemByKey = new Map(sortedItems.map(it => [it.key, it]));
  slot.querySelectorAll('[data-wood-key]').forEach(btn => {
- btn.onclick = () => {
+ let lpTimer = null;
+ let lpFired = false;
+ let startX = 0, startY = 0;
+
+ const cancelLp = () => {
+ if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; }
+ };
+
+ btn.addEventListener('pointerdown', (e) => {
+ if (e.button && e.button !== 0) return;
+ lpFired = false;
+ startX = e.clientX;
+ startY = e.clientY;
+ cancelLp();
+ lpTimer = setTimeout(() => {
+ lpTimer = null;
+ lpFired = true;
+ if (navigator.vibrate) { try { navigator.vibrate(18); } catch {} }
+ openSpineQuickMenu(btn.dataset.woodKey, btn.dataset.tierStyle, Number(btn.dataset.tierIdx) || 0);
+ }, 460);
+ });
+ btn.addEventListener('pointermove', (e) => {
+ if (!lpTimer) return;
+ if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) cancelLp();
+ });
+ btn.addEventListener('pointerup', cancelLp);
+ btn.addEventListener('pointercancel', cancelLp);
+ btn.addEventListener('contextmenu', (e) => {
+ e.preventDefault();
+ cancelLp();
+ openSpineQuickMenu(btn.dataset.woodKey, btn.dataset.tierStyle, Number(btn.dataset.tierIdx) || 0);
+ });
+
+ btn.onclick = (e) => {
+ if (lpFired) { lpFired = false; e.preventDefault(); return; }
  const it = itemByKey.get(btn.dataset.woodKey);
  if (!it) return;
  if (it.type === 'local') {
@@ -5578,6 +5831,545 @@ button, input, textarea, select { font-family: inherit; }
  renderShelf();
  };
  });
+ }
+
+ // ==================== SPINE QUICK MENU & CUSTOM TIER MANAGER (v11.1) ====================
+ function findShelfItemByKey(key) {
+ return buildAllShelfItems().find(it => it.key === key) || null;
+ }
+
+ function renderSpineQuickModal(fallbackTierStyle = 'city', fallbackTierIdx = 0) {
+ const it = findShelfItemByKey(sqCurrentKey);
+ if (!it) { closeAllModals(); return; }
+
+ const vis = getSpineVisualConfig(it, fallbackTierStyle, fallbackTierIdx);
+ const pref = bookSpineMap[it.key] || {};
+ const activeStyle = pref.style || 'auto';
+ const activePal = (typeof pref.palIdx === 'number' && pref.palIdx >= 0) ? pref.palIdx : -1;
+
+ const preview = $('sqMiniSpinePreview');
+ const badgeText = it.chaptersCount > 0 ? `1–${it.chaptersCount}` : 'Online';
+ preview.innerHTML = `
+ ${buildSpineArtSvg(vis.style, vis.pal, vis.seed + 99)}
+ <div class="wood-spine-title-wrap"><span class="wood-spine-title">${escapeHtml(it.title)}</span></div>
+ <span class="wood-spine-badge">${escapeHtml(badgeText)}</span>`;
+
+ $('sqBookTitle').textContent = it.title;
+ const statusStr = it.type === 'local' ? it.display.status : (it.data.fullDownloaded ? 'Đã tải trọn bộ' : 'Online');
+ const progStr = it.type === 'local'
+ ? (it.started ? `C.${it.progress.chapIdx + 1}/${it.chaptersCount} (${it.pct}%)` : `${it.chaptersCount} chương`)
+ : (it.data.lastChapTitle || (it.chaptersCount ? `${it.chaptersCount} chương` : 'Mở đọc ngay'));
+ $('sqBookMeta').innerHTML = `<span>${escapeHtml(statusStr)}</span>${it.coupleOrAuthor ? `<span>·</span><span style="color:var(--accent)">${escapeHtml(it.coupleOrAuthor)}</span>` : ''}<span>·</span><span>${escapeHtml(progStr)}</span>`;
+ $('sqProgWrap').classList.toggle('hidden', it.type !== 'local');
+ $('sqProgFill').style.width = (it.pct || 0) + '%';
+ $('sqBookSyn').textContent = it.synopsis || 'Chưa có mô tả ngắn cho truyện này.';
+
+ $('sqReadBtn').textContent = it.started ? '📖 Đọc tiếp' : '📖 Đọc ngay';
+ $('sqPinBtn').textContent = it.pinned ? '📌 Bỏ ghim' : '📌 Ghim';
+ $('sqPinBtn').classList.toggle('btn-primary', it.pinned);
+ $('sqEditBtn').textContent = it.type === 'local' ? '✎ Sửa' : '📋 Chi tiết';
+ $('sqUnsaveBtn').classList.toggle('hidden', it.type !== 'online');
+
+ const sel = $('sqTierSelect');
+ const curTier = bookTierMap[it.key] || '';
+ sel.innerHTML = `<option value="">✨ Tự động (theo thể loại)</option>` +
+ customTiers.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === curTier ? 'selected' : ''}>🪵 ${escapeHtml(t.title)}</option>`).join('');
+ sel.value = (curTier && customTiers.some(t => t.id === curTier)) ? curTier : '';
+
+ $('sqStyleGroup').querySelectorAll('[data-sq-style]').forEach(b => {
+ b.classList.toggle('active', b.dataset.sqStyle === activeStyle);
+ b.onclick = () => {
+ const next = Object.assign({}, bookSpineMap[it.key] || {}, { style: b.dataset.sqStyle });
+ if (next.style === 'auto' && (next.palIdx == null || next.palIdx < 0)) delete bookSpineMap[it.key];
+ else bookSpineMap[it.key] = next;
+ saveJSON(LS.BOOK_SPINES, bookSpineMap);
+ markLocalDataDirty();
+ renderShelf();
+ renderSpineQuickModal(fallbackTierStyle, fallbackTierIdx);
+ };
+ });
+
+ const palRow = $('sqPalRow');
+ palRow.innerHTML = `<button class="sq-pal-dot ${activePal === -1 ? 'active' : ''}" data-sq-pal="-1" title="Màu tự động">Tự</button>` +
+ SPINE_PALETTES.map((p, idx) =>
+ `<button class="sq-pal-dot ${activePal === idx ? 'active' : ''}" data-sq-pal="${idx}" style="background:linear-gradient(180deg, ${p.mid} 0%, ${p.bot} 100%)" title="Tông màu ${idx + 1}"></button>`
+ ).join('');
+ palRow.querySelectorAll('[data-sq-pal]').forEach(b => {
+ b.onclick = () => {
+ const val = Number(b.dataset.sqPal);
+ const next = Object.assign({}, bookSpineMap[it.key] || {}, { palIdx: val });
+ if ((next.style || 'auto') === 'auto' && val < 0) delete bookSpineMap[it.key];
+ else bookSpineMap[it.key] = next;
+ saveJSON(LS.BOOK_SPINES, bookSpineMap);
+ markLocalDataDirty();
+ renderShelf();
+ renderSpineQuickModal(fallbackTierStyle, fallbackTierIdx);
+ };
+ });
+
+ $('sqReadBtn').onclick = () => {
+ closeAllModals(true);
+ if (it.type === 'local') {
+ const pr = getBookProgress(it.data);
+ openBook(it.data.id, pr.chapIdx, pr.scrollPct);
+ } else {
+ const o = it.data;
+ if (o.lastChapUrl) resumeSavedOnlineBook(o.url, o.lastChapUrl, o.title);
+ else openOnlineBookDetail(o.url, o.lastTocPage || 1);
+ }
+ };
+ $('sqPinBtn').onclick = () => {
+ if (pinnedSet.has(it.key)) pinnedSet.delete(it.key); else pinnedSet.add(it.key);
+ saveJSON(LS.PINNED, Array.from(pinnedSet));
+ markLocalDataDirty();
+ renderShelf();
+ renderSpineQuickModal(fallbackTierStyle, fallbackTierIdx);
+ showToast(pinnedSet.has(it.key) ? '📌 Đã ghim lên đầu' : 'Đã bỏ ghim');
+ };
+ $('sqEditBtn').onclick = () => {
+ if (it.type === 'local') openEditModal(it.id);
+ else openOnlineBookDetail(it.url, it.data.lastTocPage || 1);
+ };
+ $('sqUnsaveBtn').onclick = () => {
+ if (it.type !== 'online') return;
+ delete onlineSavedMap[it.url];
+ pinnedSet.delete(it.key);
+ delete bookTierMap[it.key];
+ saveJSON(LS.PINNED, Array.from(pinnedSet));
+ saveJSON(LS.BOOK_TIERS, bookTierMap);
+ saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+ markLocalDataDirty();
+ closeAllModals();
+ renderShelf();
+ showToast('Đã bỏ lưu truyện Online khỏi kệ');
+ };
+ sel.onchange = (e) => {
+ const v = e.target.value;
+ if (v) bookTierMap[it.key] = v; else delete bookTierMap[it.key];
+ saveJSON(LS.BOOK_TIERS, bookTierMap);
+ markLocalDataDirty();
+ renderShelf();
+ const tObj = customTiers.find(x => x.id === v);
+ showToast(tObj ? `🪵 Đã chuyển vào tầng "${tObj.title}"` : '✨ Đã trả về phân tầng tự động');
+ };
+ }
+
+ function openSpineQuickMenu(key, tierStyle = 'city', tierIdx = 0) {
+ sqCurrentKey = key;
+ renderSpineQuickModal(tierStyle, tierIdx);
+ openModal('spineQuickModal');
+ }
+
+ function openTierManagerModal() {
+ renderTierManagerList();
+ openModal('tierManagerModal');
+ }
+
+ function renderTierManagerList() {
+ const box = $('customTiersList');
+ if (!box) return;
+ if (!customTiers.length) {
+ box.innerHTML = '<div class="bm-empty" style="padding:14px;">Chưa có tầng kệ riêng nào — nhập tên ở trên để tạo tầng đầu tiên!</div>';
+ return;
+ }
+ const styleNames = { city: 'Phố thị', ancient: 'Cổ phong', nature: 'Sơn thủy', twilight: 'Hoàng hôn' };
+ const allKeys = new Set(buildAllShelfItems().map(x => x.key));
+ box.innerHTML = customTiers.map((t, idx) => {
+ const cnt = Object.entries(bookTierMap).filter(([k, tid]) => tid === t.id && allKeys.has(k)).length;
+ return `
+ <div class="tier-item-row">
+ <div class="tier-item-info">
+ <div class="tier-item-title">🪵 ${escapeHtml(t.title)}</div>
+ <div class="tier-item-sub">${cnt} bộ truyện · ${styleNames[t.style] || 'Phố thị'}</div>
+ </div>
+ <div class="tier-item-btns">
+ <button class="btn btn-sm" data-tm-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Đưa lên">↑</button>
+ <button class="btn btn-sm" data-tm-dn="${idx}" ${idx === customTiers.length - 1 ? 'disabled' : ''} title="Đưa xuống">↓</button>
+ <button class="btn btn-sm" data-tm-ren="${idx}" title="Đổi tên tầng">✎</button>
+ <button class="btn btn-sm btn-danger" data-tm-del="${idx}" title="Xóa tầng">✕</button>
+ </div>
+ </div>`;
+ }).join('');
+
+ box.querySelectorAll('[data-tm-up]').forEach(b => {
+ b.onclick = () => {
+ const i = Number(b.dataset.tmUp);
+ if (i <= 0) return;
+ const tmp = customTiers[i - 1]; customTiers[i - 1] = customTiers[i]; customTiers[i] = tmp;
+ saveJSON(LS.CUSTOM_TIERS, customTiers);
+ markLocalDataDirty();
+ renderTierManagerList();
+ renderShelf();
+ };
+ });
+ box.querySelectorAll('[data-tm-dn]').forEach(b => {
+ b.onclick = () => {
+ const i = Number(b.dataset.tmDn);
+ if (i >= customTiers.length - 1) return;
+ const tmp = customTiers[i + 1]; customTiers[i + 1] = customTiers[i]; customTiers[i] = tmp;
+ saveJSON(LS.CUSTOM_TIERS, customTiers);
+ markLocalDataDirty();
+ renderTierManagerList();
+ renderShelf();
+ };
+ });
+ box.querySelectorAll('[data-tm-ren]').forEach(b => {
+ b.onclick = () => {
+ const i = Number(b.dataset.tmRen);
+ const t = customTiers[i];
+ if (!t) return;
+ const nextName = prompt('Đổi tên tầng kệ:', t.title);
+ if (nextName && nextName.trim()) {
+ t.title = nextName.trim().slice(0, 40);
+ saveJSON(LS.CUSTOM_TIERS, customTiers);
+ markLocalDataDirty();
+ renderTierManagerList();
+ renderShelf();
+ }
+ };
+ });
+ box.querySelectorAll('[data-tm-del]').forEach(b => {
+ b.onclick = () => {
+ const i = Number(b.dataset.tmDel);
+ const t = customTiers[i];
+ if (!t || !confirm(`Xóa tầng "${t.title}"? (Truyện bên trong không bị mất, chỉ quay về phân loại tự động)`)) return;
+ customTiers.splice(i, 1);
+ Object.keys(bookTierMap).forEach(k => { if (bookTierMap[k] === t.id) delete bookTierMap[k]; });
+ saveJSON(LS.CUSTOM_TIERS, customTiers);
+ saveJSON(LS.BOOK_TIERS, bookTierMap);
+ markLocalDataDirty();
+ renderTierManagerList();
+ renderShelf();
+ showToast(`Đã xóa tầng "${t.title}"`);
+ };
+ });
+ }
+
+ // ==================== CLOUD PROGRESS SYNC ENGINE (v11.1) ====================
+ function updateCloudSyncUI(state, msg) {
+ const chip = $('headerCloudSyncBtn');
+ const box = $('cloudSyncStatusText');
+ if (chip) {
+ chip.classList.toggle('syncing', state === 'syncing');
+ chip.classList.toggle('synced', state === 'ok');
+ if (state === 'syncing') chip.textContent = '☁ Đang đồng bộ...';
+ else if (state === 'ok') {
+ const tStr = cloudSyncMeta.lastSyncAt ? new Date(cloudSyncMeta.lastSyncAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+ chip.textContent = tStr ? `☁ ${tStr}` : '☁ Đã đồng bộ';
+ } else if (state === 'unsupported') chip.textContent = '☁ Chưa cài';
+ else chip.textContent = '☁ Đồng bộ';
+ }
+ if (box) {
+ if (msg) box.textContent = msg;
+ else if (cloudSyncMeta.lastSyncAt) {
+ const dt = new Date(cloudSyncMeta.lastSyncAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+ box.textContent = `✅ Đã đồng bộ gần nhất lúc ${dt}`;
+ } else {
+ box.textContent = 'Chưa đồng bộ tiến độ với Cloud.';
+ }
+ }
+ }
+
+ function markLocalDataDirty() {
+ cloudSyncMeta.localDirtyAt = Date.now();
+ saveJSON(LS.CLOUD_SYNC_META, cloudSyncMeta);
+ if (settings.autoCloudSync && !cloudSyncUnsupported) {
+ clearTimeout(cloudAutoPushTimer);
+ cloudAutoPushTimer = setTimeout(() => {
+ cloudPush(true);
+ }, 12000);
+ }
+ }
+
+ function buildCloudPayload() {
+ return {
+ version: 1,
+ updatedAt: Math.max(Date.now(), cloudSyncMeta.localDirtyAt || 0),
+ deviceId: cloudSyncMeta.deviceId,
+ lastLocalBook: localStorage.getItem(LS.LAST_BOOK) || '',
+ lastOnlineBook: loadJSON(LS.ONLINE_LAST, null),
+ progressMap,
+ onlineProgressMap,
+ bookmarksMap,
+ onlineBookmarksMap,
+ onlineHistory,
+ metaOverrides,
+ pinned: Array.from(pinnedSet),
+ onlineSavedMap,
+ tasteProfile,
+ shelfSort,
+ shelfOrder,
+ customTiers,
+ bookTierMap,
+ bookSpineMap
+ };
+ }
+
+ function mergeCloudPayload(remote) {
+ if (!remote || typeof remote !== 'object') return false;
+ let changed = false;
+
+ if (remote.progressMap && typeof remote.progressMap === 'object') {
+ Object.entries(remote.progressMap).forEach(([bid, rRec]) => {
+ if (!rRec) return;
+ const lRec = progressMap[bid];
+ if (!lRec) { progressMap[bid] = rRec; changed = true; return; }
+ const mergedRead = Array.from(new Set([...(lRec.read || []), ...(rRec.read || [])]));
+ const mergedPerChap = Object.assign({}, lRec.perChap || {});
+ Object.entries(rRec.perChap || {}).forEach(([ci, rc]) => {
+ const lc = mergedPerChap[ci];
+ if (!lc || (rc.ts || 0) > (lc.ts || 0)) mergedPerChap[ci] = rc;
+ });
+ const rNewer = (rRec.updatedAt || 0) > (lRec.updatedAt || 0);
+ const base = rNewer ? rRec : lRec;
+ progressMap[bid] = Object.assign({}, base, {
+ read: mergedRead,
+ perChap: mergedPerChap,
+ updatedAt: Math.max(lRec.updatedAt || 0, rRec.updatedAt || 0)
+ });
+ if (rNewer || mergedRead.length > (lRec.read || []).length) changed = true;
+ });
+ saveJSON(LS.PROGRESS, progressMap);
+ }
+
+ if (remote.onlineProgressMap && typeof remote.onlineProgressMap === 'object') {
+ Object.entries(remote.onlineProgressMap).forEach(([url, rRec]) => {
+ if (!rRec) return;
+ const lRec = onlineProgressMap[url];
+ if (!lRec) { onlineProgressMap[url] = rRec; changed = true; return; }
+ const mergedRead = Array.from(new Set([...(lRec.readUrls || []), ...(rRec.readUrls || [])]));
+ const mergedPerChap = Object.assign({}, lRec.perChap || {});
+ Object.entries(rRec.perChap || {}).forEach(([cu, rc]) => {
+ const lc = mergedPerChap[cu];
+ if (!lc || (rc.ts || 0) > (lc.ts || 0)) mergedPerChap[cu] = rc;
+ });
+ const rNewer = (rRec.updatedAt || 0) > (lRec.updatedAt || 0);
+ const base = rNewer ? rRec : lRec;
+ onlineProgressMap[url] = Object.assign({}, base, {
+ readUrls: mergedRead,
+ perChap: mergedPerChap,
+ updatedAt: Math.max(lRec.updatedAt || 0, rRec.updatedAt || 0)
+ });
+ if (rNewer || mergedRead.length > (lRec.readUrls || []).length) changed = true;
+ });
+ saveJSON(LS.ONLINE_PROGRESS, onlineProgressMap);
+ }
+
+ if (remote.bookmarksMap && typeof remote.bookmarksMap === 'object') {
+ Object.entries(remote.bookmarksMap).forEach(([bid, rList]) => {
+ if (!Array.isArray(rList)) return;
+ const map = new Map();
+ (bookmarksMap[bid] || []).forEach(b => map.set(`${b.chapIdx}:${b.paraIdx}`, b));
+ rList.forEach(b => {
+ const k = `${b.chapIdx}:${b.paraIdx}`;
+ const ex = map.get(k);
+ if (!ex || (b.ts || 0) > (ex.ts || 0)) { map.set(k, b); changed = true; }
+ });
+ bookmarksMap[bid] = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+ });
+ saveJSON(LS.BOOKMARKS, bookmarksMap);
+ }
+ if (remote.onlineBookmarksMap && typeof remote.onlineBookmarksMap === 'object') {
+ Object.entries(remote.onlineBookmarksMap).forEach(([url, rList]) => {
+ if (!Array.isArray(rList)) return;
+ const map = new Map();
+ (onlineBookmarksMap[url] || []).forEach(b => map.set(`${b.chapUrl}:${b.paraIdx}`, b));
+ rList.forEach(b => {
+ const k = `${b.chapUrl}:${b.paraIdx}`;
+ const ex = map.get(k);
+ if (!ex || (b.ts || 0) > (ex.ts || 0)) { map.set(k, b); changed = true; }
+ });
+ onlineBookmarksMap[url] = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+ });
+ saveJSON(LS.ONLINE_BOOKMARKS, onlineBookmarksMap);
+ }
+
+ if (Array.isArray(remote.onlineHistory)) {
+ const map = new Map();
+ onlineHistory.forEach(h => { if (h && h.bookUrl) map.set(h.bookUrl, h); });
+ remote.onlineHistory.forEach(h => {
+ if (!h || !h.bookUrl) return;
+ const ex = map.get(h.bookUrl);
+ if (!ex || (h.updatedAt || 0) > (ex.updatedAt || 0)) { map.set(h.bookUrl, h); changed = true; }
+ });
+ onlineHistory = Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 20);
+ saveJSON(LS.ONLINE_HISTORY, onlineHistory);
+ }
+ if (remote.onlineSavedMap && typeof remote.onlineSavedMap === 'object') {
+ Object.entries(remote.onlineSavedMap).forEach(([url, rObj]) => {
+ if (!rObj || !rObj.url) return;
+ const lObj = onlineSavedMap[url];
+ if (!lObj || (rObj.updatedAt || 0) > (lObj.updatedAt || 0)) {
+ onlineSavedMap[url] = Object.assign({}, lObj || {}, rObj);
+ changed = true;
+ }
+ });
+ saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
+ }
+
+ if (remote.lastOnlineBook && remote.lastOnlineBook.updatedAt) {
+ const curLast = loadJSON(LS.ONLINE_LAST, null);
+ if (!curLast || (remote.lastOnlineBook.updatedAt || 0) > (curLast.updatedAt || 0)) {
+ saveJSON(LS.ONLINE_LAST, remote.lastOnlineBook);
+ changed = true;
+ }
+ }
+ if (remote.lastLocalBook) {
+ const curId = localStorage.getItem(LS.LAST_BOOK);
+ const curTs = (curId && progressMap[curId] && progressMap[curId].updatedAt) || 0;
+ const remTs = (progressMap[remote.lastLocalBook] && progressMap[remote.lastLocalBook].updatedAt) || 0;
+ if (!curId || remTs > curTs) {
+ localStorage.setItem(LS.LAST_BOOK, remote.lastLocalBook);
+ changed = true;
+ }
+ }
+
+ const remoteIsNewer = (remote.updatedAt || 0) > (cloudSyncMeta.localDirtyAt || 0);
+ if (remote.metaOverrides && typeof remote.metaOverrides === 'object') {
+ metaOverrides = remoteIsNewer
+ ? Object.assign({}, metaOverrides, remote.metaOverrides)
+ : Object.assign({}, remote.metaOverrides, metaOverrides);
+ saveJSON(LS.META_OVERRIDES, metaOverrides);
+ }
+ if (Array.isArray(remote.pinned) && (remoteIsNewer || pinnedSet.size === 0)) {
+ pinnedSet = new Set(remote.pinned);
+ saveJSON(LS.PINNED, Array.from(pinnedSet));
+ changed = true;
+ }
+ if (remote.tasteProfile && (remoteIsNewer || !localStorage.getItem(LS.TASTE_PROFILE))) {
+ tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, remote.tasteProfile);
+ saveJSON(LS.TASTE_PROFILE, tasteProfile);
+ changed = true;
+ }
+ if (remote.shelfSort && remoteIsNewer) {
+ shelfSort = remote.shelfSort;
+ localStorage.setItem(LS.SHELF_SORT, shelfSort);
+ changed = true;
+ }
+ if (Array.isArray(remote.shelfOrder) && (remoteIsNewer || !shelfOrder.length)) {
+ shelfOrder = remote.shelfOrder;
+ saveJSON(LS.SHELF_ORDER, shelfOrder);
+ changed = true;
+ }
+ if (Array.isArray(remote.customTiers) && (remoteIsNewer || !customTiers.length)) {
+ customTiers = remote.customTiers;
+ saveJSON(LS.CUSTOM_TIERS, customTiers);
+ changed = true;
+ }
+ if (remote.bookTierMap && typeof remote.bookTierMap === 'object' && (remoteIsNewer || !Object.keys(bookTierMap).length)) {
+ bookTierMap = remote.bookTierMap;
+ saveJSON(LS.BOOK_TIERS, bookTierMap);
+ changed = true;
+ }
+ if (remote.bookSpineMap && typeof remote.bookSpineMap === 'object' && (remoteIsNewer || !Object.keys(bookSpineMap).length)) {
+ bookSpineMap = remote.bookSpineMap;
+ saveJSON(LS.BOOK_SPINES, bookSpineMap);
+ changed = true;
+ }
+
+ return changed;
+ }
+
+ async function cloudPull(silent = false) {
+ if (cloudSyncInFlight) return null;
+ cloudSyncInFlight = true;
+ updateCloudSyncUI('syncing', 'Đang kéo tiến độ từ Cloud...');
+ try {
+ const data = await callNovelApi({ action: 'sync_get', t: Date.now() });
+ cloudSyncUnsupported = false;
+ cloudSyncInFlight = false;
+ if (data.payload) {
+ const changed = mergeCloudPayload(data.payload);
+ cloudSyncMeta.lastSyncAt = Date.now();
+ saveJSON(LS.CLOUD_SYNC_META, cloudSyncMeta);
+ updateCloudSyncUI('ok');
+ if (changed) {
+ renderShelf();
+ renderOnlineContinue();
+ renderOnlineHistory();
+ if (currentShelfTab === 'reading') renderReadingList();
+ }
+ if (!silent) showToast(changed ? '☁ Đã kéo & cập nhật tiến độ từ Cloud' : '☁ Tiến độ trên máy đã là mới nhất');
+ return { ok: true, remote: data.payload, changed };
+ } else {
+ updateCloudSyncUI('ok', 'Cloud chưa có dữ liệu — bấm Đẩy lên để lưu máy này.');
+ if (!silent) showToast('Cloud chưa có bản lưu nào — sẽ đẩy máy này lên');
+ return { ok: true, remote: null, changed: false };
+ }
+ } catch (err) {
+ cloudSyncInFlight = false;
+ const msg = String(err && err.message || '');
+ const isUnsupported = /không hợp lệ|invalid|unsupported|action/i.test(msg);
+ if (isUnsupported) {
+ cloudSyncUnsupported = true;
+ updateCloudSyncUI('unsupported', '⚠ Apps Script chưa bật hàm sync_get / sync_save. Hãy dán đoạn mã bổ sung vào CauNoi_TuTruyen rồi Triển khai phiên bản mới.');
+ if (!silent) showToast('Cần cập nhật thêm đoạn đồng bộ vào Apps Script trước nhé');
+ } else {
+ updateCloudSyncUI('idle', 'Lỗi đồng bộ: ' + msg);
+ if (!silent) showToast('Lỗi đồng bộ Cloud: ' + msg);
+ }
+ return null;
+ }
+ }
+
+ async function cloudPush(silent = false, useKeepalive = false) {
+ if (cloudSyncInFlight && !useKeepalive) return false;
+ const base = DEFAULT_API_URL.trim();
+ if (!base) return false;
+ if (!useKeepalive) {
+ cloudSyncInFlight = true;
+ updateCloudSyncUI('syncing', 'Đang đẩy tiến độ lên Cloud...');
+ }
+ try {
+ const payload = buildCloudPayload();
+ const res = await fetch(base, {
+ method: 'POST',
+ headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+ body: JSON.stringify({ action: 'sync_save', payload }),
+ redirect: 'follow',
+ keepalive: !!useKeepalive
+ });
+ if (!res.ok) throw new Error('HTTP ' + res.status);
+ const data = await res.json();
+ if (!data || !data.ok) throw new Error((data && data.error) || 'Không lưu được lên Cloud');
+ cloudSyncUnsupported = false;
+ cloudSyncInFlight = false;
+ cloudSyncMeta.lastPushAt = Date.now();
+ cloudSyncMeta.lastSyncAt = Date.now();
+ cloudSyncMeta.localDirtyAt = 0;
+ saveJSON(LS.CLOUD_SYNC_META, cloudSyncMeta);
+ updateCloudSyncUI('ok');
+ if (!silent) showToast('☁ Đã đẩy toàn bộ tiến độ & kệ sách lên Cloud');
+ return true;
+ } catch (err) {
+ cloudSyncInFlight = false;
+ const msg = String(err && err.message || '');
+ if (/không hợp lệ|invalid|unsupported|doPost|action/i.test(msg)) {
+ cloudSyncUnsupported = true;
+ updateCloudSyncUI('unsupported', '⚠ Apps Script chưa có hàm doPost / sync_save. Dán mã bổ sung vào CauNoi_TuTruyen rồi Triển khai mới.');
+ if (!silent) showToast('Cần thêm mã đồng bộ vào Apps Script trước nhé');
+ } else {
+ updateCloudSyncUI('idle', 'Lỗi đẩy Cloud: ' + msg);
+ if (!silent) showToast('Không đẩy được lên Cloud: ' + msg);
+ }
+ return false;
+ }
+ }
+
+ async function cloudSyncNow(silent = false) {
+ const pulled = await cloudPull(true);
+ if (!pulled) {
+ if (!silent && !cloudSyncUnsupported) showToast('Không kết nối được Cloud');
+ return;
+ }
+ const remoteTs = (pulled.remote && pulled.remote.updatedAt) || 0;
+ const shouldPush = !pulled.remote || (cloudSyncMeta.localDirtyAt || 0) > remoteTs || !silent;
+ if (shouldPush) {
+ await cloudPush(silent);
+ } else {
+ updateCloudSyncUI('ok');
+ if (!silent) showToast('☁ Đã đồng bộ xong giữa các máy');
+ }
  }
 
  function updateShelfStatsBar(allItems) {
@@ -5671,6 +6463,7 @@ button, input, textarea, select { font-family: inherit; }
  const key = btn.dataset.pin;
  if (pinnedSet.has(key)) pinnedSet.delete(key); else pinnedSet.add(key);
  saveJSON(LS.PINNED, Array.from(pinnedSet));
+ markLocalDataDirty();
  renderShelf();
  if (currentShelfTab === 'reading') renderReadingList();
  };
@@ -6091,6 +6884,7 @@ button, input, textarea, select { font-family: inherit; }
  }
  onlineProgressMap[bKey] = rec;
  saveJSON(LS.ONLINE_PROGRESS, onlineProgressMap);
+ markLocalDataDirty();
  } else if (!isOnlineReader && currentBook) {
  const rec = progressMap[currentBook.id] || { chapIdx: currentChapIdx, scrollPct: 0, read: [currentChapIdx], perChap: {} };
  if (!rec.perChap) rec.perChap = {};
@@ -6106,6 +6900,7 @@ button, input, textarea, select { font-family: inherit; }
  rec.perChap[currentChapIdx] = entry;
  progressMap[currentBook.id] = rec;
  saveJSON(LS.PROGRESS, progressMap);
+ markLocalDataDirty();
  }
  }
 
@@ -7450,6 +8245,7 @@ button, input, textarea, select { font-family: inherit; }
  }
  bookmarksMap[currentBook.id] = list;
  saveJSON(LS.BOOKMARKS, bookmarksMap);
+ markLocalDataDirty();
  renderBookmarksList();
  }
 
@@ -7468,6 +8264,7 @@ button, input, textarea, select { font-family: inherit; }
  }
  onlineBookmarksMap[bookUrl] = list;
  saveJSON(LS.ONLINE_BOOKMARKS, onlineBookmarksMap);
+ markLocalDataDirty();
  renderBookmarksList();
  }
 
@@ -7515,6 +8312,7 @@ button, input, textarea, select { font-family: inherit; }
  list.splice(idx, 1);
  onlineBookmarksMap[bookUrl] = list;
  saveJSON(LS.ONLINE_BOOKMARKS, onlineBookmarksMap);
+ markLocalDataDirty();
  renderBookmarksList();
  if (removed && onlineChapState && onlineChapState.url === removed.chapUrl) {
  const el = $('chapterBody').querySelector(`[data-para-idx="${removed.paraIdx}"]`);
@@ -7567,6 +8365,7 @@ button, input, textarea, select { font-family: inherit; }
  list.splice(idx, 1);
  bookmarksMap[currentBook.id] = list;
  saveJSON(LS.BOOKMARKS, bookmarksMap);
+ markLocalDataDirty();
  renderBookmarksList();
  if (removed && removed.chapIdx === currentChapIdx) {
  const el = $('chapterBody').querySelector(`[data-para-idx="${removed.paraIdx}"]`);
@@ -8578,7 +9377,7 @@ button, input, textarea, select { font-family: inherit; }
  });
  }
 
- const MODAL_IDS = ['onlineDetailModal', 'tasteModal', 'appearanceModal', 'sleepModal', 'voiceModal', 'editBookModal', 'settingsModal'];
+ const MODAL_IDS = ['onlineDetailModal', 'tasteModal', 'appearanceModal', 'sleepModal', 'voiceModal', 'editBookModal', 'settingsModal', 'spineQuickModal', 'tierManagerModal'];
  function openSidebar() {
  $('sidebar').classList.add('open');
  $('overlay').classList.add('show');
@@ -8836,6 +9635,7 @@ button, input, textarea, select { font-family: inherit; }
  if (!tasteDraft) return;
  tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, tasteDraft);
  saveJSON(LS.TASTE_PROFILE, tasteProfile);
+ markLocalDataDirty();
  closeAllModals();
  tasteRecPage = 1;
  tasteRecSeed++;
@@ -8969,7 +9769,7 @@ button, input, textarea, select { font-family: inherit; }
  if (!updated) syncBooks(true);
  };
  $('importBtn').onclick = () => $('fileInput').click();
- $('settingsBtn').onclick = () => { renderManageModalContent(); openModal('settingsModal'); };
+ $('settingsBtn').onclick = () => { updateCloudSyncUI(cloudSyncUnsupported ? 'unsupported' : (cloudSyncMeta.lastSyncAt ? 'ok' : 'idle')); renderManageModalContent(); openModal('settingsModal'); };
  $('shelfSearch').oninput = () => { activeTierGroup = null; renderShelf(); };
  $('shelfSortSelect').onchange = (e) => {
  const prevSort = shelfSort;
@@ -8996,6 +9796,46 @@ button, input, textarea, select { font-family: inherit; }
  renderShelf();
  };
  $('shelfReorderBtn').onclick = toggleShelfReorder;
+ $('shelfTierMgrBtn').onclick = openTierManagerModal;
+ $('openTierMgrFromSetBtn').onclick = openTierManagerModal;
+ $('sqManageTiersBtn').onclick = openTierManagerModal;
+ const doAddCustomTier = () => {
+ const title = $('newTierTitleInput').value.trim();
+ if (!title) { showToast('Nhập tên tầng kệ muốn tạo'); $('newTierTitleInput').focus(); return; }
+ const tier = {
+ id: 'ct_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
+ title: title.slice(0, 40),
+ style: $('newTierStyleSelect').value || 'city',
+ deco: $('newTierDecoSelect').value || 'ribbon',
+ prop: $('newTierPropSelect').value || 'lantern'
+ };
+ customTiers.push(tier);
+ saveJSON(LS.CUSTOM_TIERS, customTiers);
+ $('newTierTitleInput').value = '';
+ markLocalDataDirty();
+ renderTierManagerList();
+ renderShelf();
+ showToast(`🪵 Đã tạo tầng kệ "${tier.title}"`);
+ };
+ $('addCustomTierBtn').onclick = doAddCustomTier;
+ $('newTierTitleInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doAddCustomTier(); });
+
+ $('headerCloudSyncBtn').onclick = () => cloudSyncNow(false);
+ $('cloudSyncNowBtn').onclick = () => cloudSyncNow(false);
+ $('cloudPushBtn').onclick = () => cloudPush(false);
+ $('cloudPullBtn').onclick = () => cloudPull(false);
+ $('setAutoCloudBtn').onclick = () => {
+ settings.autoCloudSync = !settings.autoCloudSync;
+ applySettings();
+ showToast(settings.autoCloudSync ? '☁ Đã bật tự động đồng bộ nền' : 'Đã tắt tự động đồng bộ nền');
+ if (settings.autoCloudSync) cloudSyncNow(true);
+ };
+ window.addEventListener('pagehide', () => {
+ if (settings.autoCloudSync && !cloudSyncUnsupported && (cloudSyncMeta.localDirtyAt || 0) > (cloudSyncMeta.lastPushAt || 0)) {
+ cloudPush(true, true);
+ }
+ });
+
  $('shelfReorderDoneBtn').onclick = () => {
  shelfReorderMode = false;
  renderShelf();
@@ -9049,7 +9889,10 @@ button, input, textarea, select { font-family: inherit; }
  onlineSavedMap,
  tasteProfile,
  shelfSort,
- shelfOrder
+ shelfOrder,
+ customTiers,
+ bookTierMap,
+ bookSpineMap
  }, 'tu-truyen-backup.json');
  showToast('Đã tải tệp sao lưu');
  };
@@ -9071,6 +9914,9 @@ button, input, textarea, select { font-family: inherit; }
  if (d.tasteProfile) { tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, d.tasteProfile); saveJSON(LS.TASTE_PROFILE, tasteProfile); }
  if (d.shelfSort) { shelfSort = d.shelfSort; localStorage.setItem(LS.SHELF_SORT, shelfSort); }
  if (Array.isArray(d.shelfOrder)) { shelfOrder = d.shelfOrder; saveJSON(LS.SHELF_ORDER, shelfOrder); }
+ if (Array.isArray(d.customTiers)) { customTiers = d.customTiers; saveJSON(LS.CUSTOM_TIERS, customTiers); }
+ if (d.bookTierMap && typeof d.bookTierMap === 'object') { bookTierMap = d.bookTierMap; saveJSON(LS.BOOK_TIERS, bookTierMap); }
+ if (d.bookSpineMap && typeof d.bookSpineMap === 'object') { bookSpineMap = d.bookSpineMap; saveJSON(LS.BOOK_SPINES, bookSpineMap); }
  renderOnlineHistory();
  renderShelf();
  showToast('Đã khôi phục sao lưu thành công');
@@ -9093,12 +9939,13 @@ button, input, textarea, select { font-family: inherit; }
  accent: editColorVal
  };
  saveJSON(LS.META_OVERRIDES, metaOverrides);
+ markLocalDataDirty();
  closeAllModals(); renderShelf();
  if (!isOnlineReader && currentBook && currentBook.id === editingBookId) renderReaderHeaderAndLists();
  showToast('Đã lưu thay đổi');
  };
 
- ['cancelEditBtn', 'closeEditXBtn', 'closeSetXBtn', 'closeSettingsBtn', 'closeAppXBtn', 'closeAppearanceBtn', 'closeSleepXBtn', 'closeVoiceBtn', 'closeVoiceXBtn', 'closeDetailXBtn', 'closeTasteXBtn', 'overlay'].forEach(id => {
+ ['cancelEditBtn', 'closeEditXBtn', 'closeSetXBtn', 'closeSettingsBtn', 'closeAppXBtn', 'closeAppearanceBtn', 'closeSleepXBtn', 'closeVoiceBtn', 'closeVoiceXBtn', 'closeDetailXBtn', 'closeTasteXBtn', 'closeSqXBtn', 'closeTierMgrXBtn', 'closeTierMgrBtn', 'overlay'].forEach(id => {
  $(id).onclick = closeAllModals;
  });
 
@@ -9293,8 +10140,10 @@ button, input, textarea, select { font-family: inherit; }
 
  initNavHistory();
  applySettings();
+ updateCloudSyncUI(cloudSyncMeta.lastSyncAt ? 'ok' : 'idle');
  syncBooks(false);
- setTimeout(() => checkAppUpdate(false), 2500);
+ setTimeout(() => { if (settings.autoCloudSync) cloudSyncNow(true); }, 1800);
+ setTimeout(() => checkAppUpdate(false), 2800);
 })();
 </script>
 </body>
