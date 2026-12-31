@@ -22,15 +22,31 @@
  --surface: #14151a;
  --surface-2: #1c1e25;
  --surface-hover: rgba(255, 255, 255, 0.06);
- --glass-bg: rgba(18, 19, 24, 0.78);
- --glass-strong: rgba(22, 24, 30, 0.88);
- --border: rgba(255, 255, 255, 0.075);
- --border-strong: rgba(255, 255, 255, 0.14);
+ --glass-bg: rgba(18, 19, 24, 0.84);
+ --glass-strong: rgba(22, 24, 30, 0.92);
+ --border: rgba(255, 255, 255, 0.085);
+ --border-strong: rgba(255, 255, 255, 0.15);
  --text: #ebe8e1;
  --text-muted: #9095a4;
- --text-subtle: rgba(235, 232, 225, 0.46);
+ --text-subtle: rgba(235, 232, 225, 0.48);
  --accent: #cfa97a;
- --accent-soft: rgba(207, 169, 122, 0.14);
+ --accent-soft: rgba(207, 169, 122, 0.15);
+ --pill-active-bg: linear-gradient(180deg, #d7b282 0%, #b88c56 100%);
+ --pill-active-text: #18120b;
+ --wood-frame-1: #5c3d28;
+ --wood-frame-2: #3d2719;
+ --wood-frame-dark: #25170e;
+ --wood-back-1: #2b1d14;
+ --wood-back-2: #1c130d;
+ --wood-plank-top: #785237;
+ --wood-plank-face: #503421;
+ --wood-plank-bottom: #2c1b10;
+ --plaque-bg: linear-gradient(180deg, #2b211a 0%, #211913 100%);
+ --plaque-border: rgba(207, 169, 122, 0.32);
+ --plaque-text: #efe2cf;
+ --plaque-sub: #bfa98e;
+ --plaque-btn-bg: rgba(207, 169, 122, 0.2);
+ --blossom-opacity: 0.48;
  --msg-bg: rgba(255, 255, 255, 0.04);
  --success: #79bc90;
  --danger: #e07b7b;
@@ -58,15 +74,31 @@
  --surface: #191613;
  --surface-2: #221e19;
  --surface-hover: rgba(255, 232, 200, 0.06);
- --glass-bg: rgba(24, 21, 18, 0.8);
- --glass-strong: rgba(30, 26, 22, 0.9);
- --border: rgba(255, 232, 200, 0.08);
- --border-strong: rgba(255, 232, 200, 0.14);
+ --glass-bg: rgba(24, 21, 18, 0.86);
+ --glass-strong: rgba(30, 26, 22, 0.92);
+ --border: rgba(255, 232, 200, 0.09);
+ --border-strong: rgba(255, 232, 200, 0.16);
  --text: #cebfa9;
  --text-muted: #8c7f70;
  --text-subtle: rgba(206, 191, 169, 0.45);
  --accent: #be915e;
  --accent-soft: rgba(190, 145, 94, 0.16);
+ --pill-active-bg: linear-gradient(180deg, #c79a65 0%, #9f723f 100%);
+ --pill-active-text: #18110a;
+ --wood-frame-1: #5a3c25;
+ --wood-frame-2: #3c2617;
+ --wood-frame-dark: #23150c;
+ --wood-back-1: #281b12;
+ --wood-back-2: #19110b;
+ --wood-plank-top: #745034;
+ --wood-plank-face: #4d321e;
+ --wood-plank-bottom: #2a190e;
+ --plaque-bg: linear-gradient(180deg, #2a2018 0%, #1f1711 100%);
+ --plaque-border: rgba(190, 145, 94, 0.32);
+ --plaque-text: #e3d2bc;
+ --plaque-sub: #aa9680;
+ --plaque-btn-bg: rgba(190, 145, 94, 0.2);
+ --blossom-opacity: 0.45;
  --msg-bg: rgba(255, 232, 200, 0.045);
  --tts-bg: rgba(190, 145, 94, 0.2);
  --bm-bg: rgba(190, 145, 94, 0.09);
@@ -77,62 +109,110 @@
  --surface: #0b0c0f;
  --surface-2: #14161b;
  --surface-hover: rgba(255, 255, 255, 0.065);
- --glass-bg: rgba(7, 8, 10, 0.82);
- --glass-strong: rgba(15, 17, 22, 0.92);
- --border: rgba(255, 255, 255, 0.075);
- --border-strong: rgba(255, 255, 255, 0.14);
+ --glass-bg: rgba(7, 8, 10, 0.88);
+ --glass-strong: rgba(15, 17, 22, 0.94);
+ --border: rgba(255, 255, 255, 0.085);
+ --border-strong: rgba(255, 255, 255, 0.16);
  --text: #dad7cf;
  --text-muted: #7f8594;
  --text-subtle: rgba(218, 215, 207, 0.44);
  --accent: #c8a679;
  --accent-soft: rgba(200, 166, 121, 0.15);
+ --pill-active-bg: linear-gradient(180deg, #cfa97a 0%, #a9814e 100%);
+ --pill-active-text: #120d07;
+ --wood-frame-1: #4a3120;
+ --wood-frame-2: #311f14;
+ --wood-frame-dark: #1b1009;
+ --wood-back-1: #1d140e;
+ --wood-back-2: #110b08;
+ --wood-plank-top: #65442d;
+ --wood-plank-face: #422a1a;
+ --wood-plank-bottom: #21140b;
+ --plaque-bg: linear-gradient(180deg, #1d1713 0%, #14100d 100%);
+ --plaque-border: rgba(200, 166, 121, 0.28);
+ --plaque-text: #e4d8c6;
+ --plaque-sub: #a89986;
+ --plaque-btn-bg: rgba(200, 166, 121, 0.18);
+ --blossom-opacity: 0.4;
  --msg-bg: rgba(255, 255, 255, 0.04);
  --tts-bg: rgba(200, 166, 121, 0.22);
  --bm-bg: rgba(200, 166, 121, 0.09);
 }
 
 [data-theme="sepia"] {
- --bg: #f5efe2;
- --surface: #ede5d4;
- --surface-2: #e3d8c1;
- --surface-hover: rgba(60, 44, 24, 0.06);
- --glass-bg: rgba(245, 239, 226, 0.82);
- --glass-strong: rgba(237, 229, 212, 0.92);
- --border: rgba(60, 44, 24, 0.09);
- --border-strong: rgba(60, 44, 24, 0.16);
- --text: #332a20;
- --text-muted: #756550;
- --text-subtle: rgba(51, 42, 32, 0.48);
- --accent: #8c5a2b;
- --accent-soft: rgba(140, 90, 43, 0.12);
- --msg-bg: rgba(60, 44, 24, 0.045);
- --tts-bg: rgba(140, 90, 43, 0.18);
- --bm-bg: rgba(140, 90, 43, 0.08);
- --shadow-sm: 0 2px 10px rgba(60, 44, 24, 0.07);
- --shadow-md: 0 10px 26px rgba(60, 44, 24, 0.12);
- --shadow-lg: 0 20px 46px rgba(60, 44, 24, 0.18);
+ --bg: #fcf6ea;
+ --surface: #faf1e2;
+ --surface-2: #f1e3ca;
+ --surface-hover: rgba(138, 86, 40, 0.07);
+ --glass-bg: rgba(252, 246, 234, 0.9);
+ --glass-strong: rgba(250, 241, 226, 0.95);
+ --border: rgba(154, 106, 56, 0.22);
+ --border-strong: rgba(154, 106, 56, 0.38);
+ --text: #4a2d15;
+ --text-muted: #7f5e42;
+ --text-subtle: rgba(102, 68, 38, 0.56);
+ --accent: #8f501e;
+ --accent-soft: rgba(143, 80, 30, 0.12);
+ --pill-active-bg: linear-gradient(180deg, #9d5b25 0%, #7d4416 100%);
+ --pill-active-text: #fffaf2;
+ --wood-frame-1: #c3854a;
+ --wood-frame-2: #985e2a;
+ --wood-frame-dark: #6f4019;
+ --wood-back-1: #9f6939;
+ --wood-back-2: #7b4c25;
+ --wood-plank-top: #e4b680;
+ --wood-plank-face: #b77940;
+ --wood-plank-bottom: #7b4920;
+ --plaque-bg: linear-gradient(180deg, #fef8ec 0%, #f5e5c8 100%);
+ --plaque-border: #d9b683;
+ --plaque-text: #563216;
+ --plaque-sub: #7a5638;
+ --plaque-btn-bg: #f1d8ac;
+ --blossom-opacity: 0.92;
+ --msg-bg: rgba(110, 70, 34, 0.05);
+ --tts-bg: rgba(143, 80, 30, 0.17);
+ --bm-bg: rgba(143, 80, 30, 0.08);
+ --shadow-sm: 0 2px 10px rgba(96, 58, 22, 0.07);
+ --shadow-md: 0 10px 26px rgba(96, 58, 22, 0.13);
+ --shadow-lg: 0 20px 46px rgba(96, 58, 22, 0.19);
 }
 
 [data-theme="light"] {
- --bg: #f6f7f9;
+ --bg: #fbf7ef;
  --surface: #ffffff;
- --surface-2: #eef0f4;
- --surface-hover: rgba(15, 23, 42, 0.05);
- --glass-bg: rgba(255, 255, 255, 0.82);
- --glass-strong: rgba(255, 255, 255, 0.92);
- --border: rgba(15, 23, 42, 0.08);
- --border-strong: rgba(15, 23, 42, 0.14);
- --text: #1c2026;
- --text-muted: #656c78;
- --text-subtle: rgba(28, 32, 38, 0.46);
- --accent: #8c6234;
- --accent-soft: rgba(140, 98, 52, 0.11);
- --msg-bg: rgba(15, 23, 42, 0.035);
- --tts-bg: rgba(140, 98, 52, 0.16);
- --bm-bg: rgba(140, 98, 52, 0.07);
- --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
- --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.09);
- --shadow-lg: 0 20px 46px rgba(15, 23, 42, 0.14);
+ --surface-2: #f4ead8;
+ --surface-hover: rgba(138, 86, 40, 0.06);
+ --glass-bg: rgba(251, 247, 239, 0.9);
+ --glass-strong: rgba(255, 255, 255, 0.95);
+ --border: rgba(146, 100, 52, 0.18);
+ --border-strong: rgba(146, 100, 52, 0.34);
+ --text: #3a2310;
+ --text-muted: #765a40;
+ --text-subtle: rgba(94, 62, 34, 0.52);
+ --accent: #8f501e;
+ --accent-soft: rgba(143, 80, 30, 0.11);
+ --pill-active-bg: linear-gradient(180deg, #9d5b25 0%, #7d4416 100%);
+ --pill-active-text: #fffaf2;
+ --wood-frame-1: #c88d52;
+ --wood-frame-2: #9f6632;
+ --wood-frame-dark: #74441b;
+ --wood-back-1: #a77242;
+ --wood-back-2: #82532b;
+ --wood-plank-top: #e8bc88;
+ --wood-plank-face: #bf8247;
+ --wood-plank-bottom: #834f24;
+ --plaque-bg: linear-gradient(180deg, #fffbf2 0%, #f7ead0 100%);
+ --plaque-border: #dec092;
+ --plaque-text: #4d2d14;
+ --plaque-sub: #765539;
+ --plaque-btn-bg: #f4deb6;
+ --blossom-opacity: 0.92;
+ --msg-bg: rgba(94, 62, 34, 0.04);
+ --tts-bg: rgba(143, 80, 30, 0.15);
+ --bm-bg: rgba(143, 80, 30, 0.07);
+ --shadow-sm: 0 2px 10px rgba(80, 48, 18, 0.06);
+ --shadow-md: 0 10px 26px rgba(80, 48, 18, 0.11);
+ --shadow-lg: 0 20px 46px rgba(80, 48, 18, 0.16);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -350,6 +430,449 @@ button, input, textarea, select { font-family: inherit; }
 .reorder-btn:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .reorder-btn:active:not(:disabled) { transform: scale(0.92); }
 .reorder-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+
+/* ==================== v11.0 WARM WOODEN BOOKSHELF UI ==================== */
+.shelf-header {
+ position: sticky; top: 0; z-index: 20;
+ background: var(--glass-bg);
+ backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+ border-bottom: 1px solid var(--border);
+ padding: 10px 14px 10px;
+ overflow: hidden;
+}
+.shelf-blossom-deco {
+ position: absolute; top: -4px; right: 92px; width: 210px; height: 78px;
+ pointer-events: none; opacity: var(--blossom-opacity, 0.85); z-index: 0;
+}
+.shelf-header-inner {
+ max-width: 1040px; margin: 0 auto; position: relative; z-index: 1;
+ display: flex; flex-direction: column; gap: 10px;
+}
+.shelf-top-row {
+ display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+}
+.shelf-brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; }
+.brand-book-ico { width: 26px; height: 26px; flex-shrink: 0; color: var(--accent); display: inline-flex; align-items: center; justify-content: center; }
+.shelf-brand h1 { font-family: var(--font-reading); font-size: 21px; font-weight: 700; color: var(--text); letter-spacing: -0.2px; line-height: 1.15; }
+.ver-pill {
+ font-size: 11px; font-weight: 700; color: var(--text-muted);
+ background: var(--surface-2); border: 1px solid var(--border);
+ padding: 2px 8px; border-radius: 999px; line-height: 1.25; white-space: nowrap;
+}
+.shelf-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.header-ico-btn {
+ position: relative;
+ width: 34px; height: 34px; border-radius: 999px;
+ border: 1px solid var(--border); background: var(--surface); color: var(--text);
+ display: inline-flex; align-items: center; justify-content: center;
+ cursor: pointer; font-size: 15px; transition: background 0.16s, border-color 0.16s, transform 0.12s;
+}
+.header-ico-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.header-ico-btn:active { transform: scale(0.94); }
+.update-ping-dot {
+ position: absolute; top: 5px; right: 6px; width: 7px; height: 7px;
+ border-radius: 50%; background: #d9534f; border: 1.5px solid var(--surface);
+}
+.avatar-set-btn {
+ border: 1px solid var(--border); background: var(--surface);
+ border-radius: 999px; padding: 2px 7px 2px 3px;
+ display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--text-muted);
+ transition: background 0.16s, border-color 0.16s, transform 0.12s;
+}
+.avatar-set-btn:hover { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
+.avatar-set-btn:active { transform: scale(0.95); }
+.avatar-medallion {
+ width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+ border: 1.5px solid var(--border-strong); flex-shrink: 0; display: block;
+}
+
+.mode-tabs {
+ display: flex; align-items: center; width: 100%;
+ background: var(--surface); padding: 3px;
+ border-radius: 999px; border: 1px solid var(--border);
+ box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.mode-tab {
+ flex: 1; border: none; background: transparent; color: var(--text);
+ padding: 7px 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+ cursor: pointer; transition: background 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease), transform 0.12s;
+ display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
+ position: relative;
+}
+.mode-tab:not(:first-child):not(.active)::before {
+ content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px;
+ background: var(--border); pointer-events: none;
+}
+.mode-tab.active + .mode-tab::before { display: none; }
+.mode-tab:hover:not(.active) { color: var(--accent); }
+.mode-tab:active { transform: scale(0.98); }
+.mode-tab.active {
+ background: var(--pill-active-bg); color: var(--pill-active-text);
+ box-shadow: 0 3px 10px rgba(120, 68, 22, 0.24);
+}
+.mode-tab svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* Row 1: Search + Filter Icon + Sort Pill */
+.shelf-controls-row {
+ display: flex; align-items: center; gap: 7px; width: 100%;
+}
+.shelf-search-pill {
+ position: relative; flex: 1; min-width: 0;
+}
+.shelf-search-pill svg {
+ position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+ width: 15px; height: 15px; color: var(--text-subtle); pointer-events: none;
+}
+.shelf-search-pill .search-box {
+ padding: 8px 12px 8px 34px; border-radius: 999px; font-size: 13px;
+ background: var(--surface); border: 1px solid var(--border);
+}
+.shelf-sliders-btn {
+ width: 38px; height: 36px; border-radius: 999px; flex-shrink: 0;
+ border: 1px solid var(--border); background: var(--surface); color: var(--text);
+ display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+ transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.shelf-sliders-btn:hover, .shelf-sliders-btn.active {
+ background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+}
+.shelf-sort-select {
+ flex: 0 0 auto; width: auto; max-width: 150px;
+ padding: 8px 10px; border-radius: 999px;
+ border: 1px solid var(--border); background: var(--surface); color: var(--text);
+ font-size: 12px; font-weight: 600; outline: none; cursor: pointer;
+}
+.shelf-extra-tools {
+ background: var(--surface); border: 1px solid var(--border);
+ border-radius: 14px; padding: 10px 11px;
+ display: flex; flex-direction: column; gap: 9px;
+ animation: fadeSlideIn 0.16s var(--ease);
+}
+.shelf-extra-bottom {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+ padding-top: 6px; border-top: 1px solid var(--border);
+}
+.shelf-view-pills {
+ display: inline-flex; background: var(--surface-2); padding: 2px;
+ border-radius: 999px; border: 1px solid var(--border);
+}
+.shelf-view-btn {
+ border: none; background: transparent; color: var(--text-muted);
+ padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+ transition: background 0.15s, color 0.15s;
+}
+.shelf-view-btn.active { background: var(--pill-active-bg); color: var(--pill-active-text); }
+
+/* Tag Pills */
+.tag-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 1px; scrollbar-width: none; }
+.tag-pill {
+ flex-shrink: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+ padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer;
+ transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.tag-pill:hover { background: var(--surface-2); }
+.tag-pill.active { background: var(--pill-active-bg); color: var(--pill-active-text); border-color: transparent; font-weight: 600; }
+
+/* 4-Column Summary Stats Bar */
+.shelf-stats-bar {
+ display: flex; align-items: center; justify-content: space-between;
+ background: var(--surface); border: 1px solid var(--border);
+ border-radius: 14px; padding: 8px 6px; margin-bottom: 12px;
+ box-shadow: var(--shadow-sm); overflow-x: auto; scrollbar-width: none;
+}
+.shelf-stats-bar::-webkit-scrollbar { display: none; }
+.shelf-stat-item {
+ flex: 1; min-width: max-content; border: none; background: transparent; color: var(--text);
+ display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+ padding: 2px 8px; font-size: 11.5px; cursor: pointer; white-space: nowrap;
+ position: relative; transition: color 0.14s, opacity 0.14s;
+}
+.shelf-stat-item:not(:first-child)::before {
+ content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 1px; background: var(--border);
+}
+.shelf-stat-item:hover { color: var(--accent); }
+.shelf-stat-item.active-stat { color: var(--accent); font-weight: 700; }
+.shelf-stat-item strong { font-weight: 700; }
+.shelf-stat-item svg { width: 14px; height: 14px; color: var(--accent); flex-shrink: 0; }
+
+/* Slim Continue Banner on Bookshelf Tab */
+.continue-slim {
+ display: flex; align-items: center; justify-content: space-between; gap: 10px;
+ background: var(--surface); border: 1px solid var(--border);
+ border-left: 3.5px solid var(--accent);
+ border-radius: 12px; padding: 8px 11px; margin-bottom: 12px; cursor: pointer;
+ box-shadow: var(--shadow-sm); transition: border-color 0.16s, transform 0.14s;
+}
+.continue-slim:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.continue-slim-info { min-width: 0; display: flex; align-items: center; gap: 7px; flex: 1; }
+.continue-slim-tag {
+ font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+ color: var(--pill-active-text); background: var(--pill-active-bg);
+ padding: 2px 7px; border-radius: 999px; flex-shrink: 0;
+}
+.continue-slim-title {
+ font-family: var(--font-reading); font-size: 13.5px; font-weight: 700; color: var(--text);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.continue-slim-sub {
+ font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Tier Card-Mode Return Bar */
+.wood-return-bar {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+ background: var(--surface); border: 1px solid var(--border);
+ border-radius: 12px; padding: 8px 12px; margin-bottom: 12px;
+ font-size: 12.5px; color: var(--text);
+}
+
+/* ==================== THE WOODEN BOOKSHELF CABINET ==================== */
+.wood-bookcase {
+ position: relative;
+ border-radius: 20px;
+ padding: 12px 11px 14px;
+ background:
+ repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 9px),
+ linear-gradient(135deg, var(--wood-frame-1) 0%, var(--wood-frame-2) 55%, var(--wood-frame-dark) 100%);
+ border: 2px solid var(--wood-frame-dark);
+ box-shadow:
+ inset 0 2px 3px rgba(255, 232, 196, 0.35),
+ inset 0 -3px 6px rgba(40, 18, 4, 0.45),
+ 0 14px 34px rgba(72, 42, 14, 0.24);
+ overflow: visible;
+}
+.wood-vine-tr {
+ position: absolute; top: -11px; right: -5px; width: 86px; height: 92px;
+ pointer-events: none; z-index: 6;
+}
+.wood-vine-bl {
+ position: absolute; bottom: -8px; left: -6px; width: 58px; height: 42px;
+ pointer-events: none; z-index: 6;
+}
+.wood-cabinet-inner {
+ border-radius: 11px;
+ overflow: hidden;
+ background:
+ radial-gradient(ellipse at 50% 0%, rgba(255, 224, 180, 0.08), transparent 65%),
+ linear-gradient(180deg, var(--wood-back-2) 0%, var(--wood-back-1) 50%, var(--wood-back-2) 100%);
+ box-shadow: inset 0 4px 14px rgba(32, 14, 3, 0.52);
+ border: 1px solid rgba(54, 28, 10, 0.45);
+}
+.wood-tier {
+ position: relative;
+ display: flex; flex-direction: column;
+}
+.wood-tier-bay {
+ position: relative;
+ display: flex; align-items: flex-end; gap: 10px;
+ padding: 14px 10px 0 10px;
+ min-height: 194px;
+ box-shadow: inset 0 8px 14px -8px rgba(26, 11, 2, 0.58);
+}
+
+/* Left Category Plaque */
+.wood-plaque {
+ position: relative;
+ flex: 0 0 112px; width: 112px; min-height: 146px;
+ align-self: flex-end; margin-bottom: 6px;
+ background: var(--plaque-bg);
+ border: 1.5px solid var(--plaque-border);
+ border-radius: 13px;
+ padding: 12px 8px 10px;
+ display: flex; flex-direction: column; align-items: center; justify-content: center;
+ text-align: center; gap: 6px;
+ box-shadow:
+ 0 5px 12px rgba(40, 18, 4, 0.34),
+ inset 0 1px 0 rgba(255, 255, 255, 0.7);
+ z-index: 2;
+}
+.wood-plaque::before, .wood-plaque::after {
+ content: ""; position: absolute; bottom: -6px; width: 10px; height: 7px;
+ background: linear-gradient(180deg, #b87e46, #7a4920);
+ border-radius: 0 0 4px 4px;
+ box-shadow: 0 2px 3px rgba(0, 0, 0, 0.32);
+}
+.wood-plaque::before { left: 16px; }
+.wood-plaque::after { right: 16px; }
+.plaque-deco-ribbon {
+ position: absolute; top: -8px; left: -8px; width: 42px; height: 32px; pointer-events: none;
+}
+.plaque-deco-blossom {
+ position: absolute; top: 0; left: 0; width: 44px; height: 40px; pointer-events: none; opacity: 0.9;
+}
+.plaque-ico { width: 22px; height: 22px; color: var(--accent); margin-bottom: -2px; }
+.wood-plaque-title {
+ font-family: var(--font-reading); font-size: 13.5px; font-weight: 700; font-style: italic;
+ line-height: 1.24; color: var(--plaque-text);
+ display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.wood-plaque-stats {
+ font-size: 10.5px; color: var(--plaque-sub); line-height: 1.3; font-weight: 500;
+}
+.wood-plaque-btn {
+ border: 1px solid var(--plaque-border); background: var(--plaque-btn-bg); color: var(--plaque-text);
+ padding: 4px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+ cursor: pointer; white-space: nowrap; transition: transform 0.12s, filter 0.15s;
+}
+.wood-plaque-btn:hover { filter: brightness(0.96); }
+.wood-plaque-btn:active { transform: scale(0.95); }
+
+/* Horizontal Scrollable Row of Book Spines */
+.wood-spines-row {
+ flex: 1; min-width: 0;
+ display: flex; align-items: flex-end; gap: 3px;
+ overflow-x: auto; overflow-y: visible;
+ padding: 8px 4px 0 2px;
+ scrollbar-width: none;
+ scroll-snap-type: x proximity;
+}
+.wood-spines-row::-webkit-scrollbar { display: none; }
+
+.wood-spine {
+ position: relative;
+ flex: 0 0 56px; width: 56px; height: 174px;
+ border: none; padding: 0;
+ border-radius: 5px 5px 2px 2px;
+ cursor: pointer; overflow: hidden;
+ display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+ text-align: center;
+ scroll-snap-align: start;
+ box-shadow:
+ -2px 0 4px rgba(30, 12, 2, 0.34),
+ 2px 0 4px rgba(30, 12, 2, 0.24),
+ inset 3px 0 5px rgba(255, 255, 255, 0.42),
+ inset -3px 0 6px rgba(46, 22, 6, 0.24),
+ inset 0 3px 2px rgba(255, 252, 245, 0.7);
+ transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.wood-spine:hover {
+ transform: translateY(-7px);
+ box-shadow:
+ -2px 4px 10px rgba(24, 10, 2, 0.42),
+ 2px 4px 10px rgba(24, 10, 2, 0.32),
+ inset 3px 0 5px rgba(255, 255, 255, 0.5),
+ inset -3px 0 6px rgba(46, 22, 6, 0.24);
+ z-index: 4;
+}
+.wood-spine:active { transform: translateY(-2px) scale(0.98); }
+.wood-spine::before {
+ content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+ background: linear-gradient(180deg, rgba(255, 250, 240, 0.85), rgba(210, 190, 165, 0.35));
+ border-bottom: 1px solid rgba(110, 72, 38, 0.18);
+ z-index: 3; pointer-events: none;
+}
+.wood-spine-art {
+ position: absolute; inset: 0; width: 100%; height: 100%;
+ pointer-events: none; z-index: 0;
+}
+.wood-spine-pin {
+ position: absolute; top: 6px; right: 4px; z-index: 3;
+ font-size: 9px; line-height: 1; opacity: 0.9;
+}
+.wood-spine-online-dot {
+ position: absolute; top: 7px; left: 4px; z-index: 3;
+ width: 6px; height: 6px; border-radius: 50%; background: #469c65;
+ box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+}
+.wood-spine-title-wrap {
+ position: relative; z-index: 2;
+ width: 100%; padding: 13px 4px 4px;
+ display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.wood-spine-title {
+ font-family: var(--font-reading); font-size: 11px; font-weight: 700;
+ line-height: 1.2; color: #39200d;
+ text-shadow: 0 1px 0 rgba(255, 250, 242, 0.72);
+ display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+ word-break: break-word;
+}
+.wood-spine-title.is-long { font-size: 10px; line-height: 1.15; -webkit-line-clamp: 6; }
+.wood-spine-sub {
+ font-size: 8.5px; font-weight: 600; color: rgba(74, 42, 18, 0.76);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.wood-spine-badge {
+ position: relative; z-index: 2;
+ margin-bottom: 7px;
+ min-width: 36px; max-width: 48px;
+ padding: 2px 4px 3px; border-radius: 5px;
+ background: rgba(253, 247, 236, 0.92);
+ border: 1px solid rgba(154, 108, 62, 0.35);
+ color: #4f2f16; font-size: 9.5px; font-weight: 700; line-height: 1.1;
+ box-shadow: 0 1px 3px rgba(38, 18, 4, 0.22);
+ overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.wood-spine-prog {
+ position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+ background: rgba(143, 80, 30, 0.16);
+}
+.wood-spine-prog-fill {
+ height: 100%; background: #a85c22;
+}
+
+/* Cute Shelf Props */
+.wood-prop-right {
+ flex: 0 0 auto; align-self: flex-end;
+ display: flex; align-items: flex-end; justify-content: center;
+ pointer-events: none; margin-left: 2px;
+}
+.wood-prop-lantern { width: 42px; height: 74px; margin-bottom: 1px; filter: drop-shadow(0 0 8px rgba(255, 224, 140, 0.55)); }
+.wood-prop-couple { width: 46px; height: 84px; margin-bottom: 0; filter: drop-shadow(0 2px 4px rgba(30, 12, 2, 0.35)); }
+.wood-prop-vase { width: 44px; height: 104px; margin-bottom: 0; filter: drop-shadow(0 2px 4px rgba(30, 12, 2, 0.3)); }
+.wood-prop-cat {
+ position: absolute; left: 82px; bottom: 0; width: 64px; height: 30px;
+ pointer-events: none; z-index: 4; filter: drop-shadow(0 2px 3px rgba(30, 12, 2, 0.35));
+}
+
+/* 3D Wooden Plank */
+.wood-plank {
+ height: 14px; width: 100%; position: relative; z-index: 3;
+ background: linear-gradient(180deg, var(--wood-plank-top) 0%, var(--wood-plank-top) 22%, var(--wood-plank-face) 28%, var(--wood-plank-bottom) 100%);
+ box-shadow:
+ 0 5px 10px rgba(26, 10, 2, 0.44),
+ inset 0 1px 0 rgba(255, 236, 206, 0.55);
+}
+
+@media (min-width: 640px) {
+ .wood-bookcase { padding: 14px 14px 16px; }
+ .wood-tier-bay { padding: 16px 14px 0 14px; min-height: 206px; gap: 14px; }
+ .wood-plaque { flex: 0 0 142px; width: 142px; min-height: 158px; padding: 14px 10px 12px; }
+ .wood-plaque-title { font-size: 15.5px; }
+ .wood-spine { flex: 0 0 66px; width: 66px; height: 186px; }
+ .wood-spine-title { font-size: 12px; }
+ .wood-spine-title.is-long { font-size: 10.5px; }
+ .wood-spine-badge { font-size: 10.5px; min-width: 42px; }
+ .wood-prop-cat { left: 108px; }
+}
+@media (max-width: 410px) {
+ .wood-plaque { flex: 0 0 98px; width: 98px; min-height: 138px; padding: 10px 6px 8px; }
+ .wood-plaque-title { font-size: 12.5px; }
+ .wood-spine { flex: 0 0 52px; width: 52px; height: 166px; }
+ .wood-prop-right { display: none; }
+ .wood-prop-cat { left: 66px; width: 54px; height: 25px; }
+ .shelf-sort-select { max-width: 128px; font-size: 11.5px; padding: 8px 7px; }
+}
+
+/* Reading List Tab (v11.0) */
+.rl-section { margin-bottom: 20px; }
+.rl-section-head {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ margin-bottom: 10px; padding: 0 2px;
+}
+.rl-section-title { font-family: var(--font-reading); font-size: 16px; font-weight: 700; color: var(--text); }
+.rl-quote-card {
+ background: var(--surface); border: 1px solid var(--border);
+ border-left: 3px solid var(--accent); border-radius: 12px;
+ padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+ display: flex; flex-direction: column; gap: 4px;
+ transition: background 0.15s, border-color 0.15s;
+}
+.rl-quote-card:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.rl-quote-meta { font-size: 11px; font-weight: 600; color: var(--accent); display: flex; justify-content: space-between; gap: 8px; }
+.rl-quote-body {
+ font-family: var(--font-reading); font-size: 13px; line-height: 1.55; color: var(--text);
+ display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
 
 /* Online Recent History Strip */
 .history-section { margin-bottom: 18px; }
@@ -1249,9 +1772,8 @@ button, input, textarea, select { font-family: inherit; }
 @media (max-width: 680px) {
  .shelf-header { padding: 9px 12px 10px; }
  .shelf-header-inner { gap: 8px; }
- .mode-tabs { order: 3; width: 100%; }
- .mode-tab { flex: 1; padding: 6px 10px; }
- .shelf-container { padding: 12px 12px 68px; }
+ .mode-tab { padding: 7px 6px; font-size: 12px; }
+ .shelf-container { padding: 11px 12px 68px; }
 }
 @media (max-width: 600px) {
  .modal {
@@ -1306,32 +1828,118 @@ button, input, textarea, select { font-family: inherit; }
 
 <section class="shelf-view" id="shelfView">
  <header class="shelf-header">
+ <svg class="shelf-blossom-deco" viewBox="0 0 220 82" fill="none" aria-hidden="true">
+ <path d="M218 2 C175 18, 130 34, 72 44 M156 22 C142 36, 126 52, 108 62 M112 36 C96 26, 78 24, 58 26" stroke="#8a5a3a" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M138 30 C145 20, 154 22, 150 32 C146 37, 138 35, 138 30Z" fill="#92a96b"/>
+ <path d="M96 34 C88 26, 93 18, 102 25 C106 29, 102 36, 96 34Z" fill="#9eb478"/>
+ <path d="M168 18 C176 11, 184 16, 178 24 C173 28, 166 24, 168 18Z" fill="#8fa66a"/>
+ <g transform="translate(132 34)">
+ <circle cx="0" cy="-7" r="6" fill="#f7b7b4"/><circle cx="7" cy="-2" r="6" fill="#fad0ce"/>
+ <circle cx="4" cy="6" r="6" fill="#f6a8a5"/><circle cx="-4" cy="6" r="6" fill="#fbc6c3"/>
+ <circle cx="-7" cy="-2" r="6" fill="#f9b5b2"/><circle cx="0" cy="0" r="3" fill="#e87e7a"/>
+ </g>
+ <g transform="translate(88 42) scale(0.86)">
+ <circle cx="0" cy="-7" r="6" fill="#f9c2bf"/><circle cx="7" cy="-2" r="6" fill="#f5a5a1"/>
+ <circle cx="4" cy="6" r="6" fill="#fad3d0"/><circle cx="-4" cy="6" r="6" fill="#f7b4b0"/>
+ <circle cx="-7" cy="-2" r="6" fill="#fbc8c5"/><circle cx="0" cy="0" r="3" fill="#df726f"/>
+ </g>
+ <g transform="translate(166 15) scale(0.76)">
+ <circle cx="0" cy="-7" r="6" fill="#fad0cd"/><circle cx="7" cy="-2" r="6" fill="#f6b0ac"/>
+ <circle cx="4" cy="6" r="6" fill="#f9c2bf"/><circle cx="-4" cy="6" r="6" fill="#f49f9b"/>
+ <circle cx="-7" cy="-2" r="6" fill="#fbd4d1"/><circle cx="0" cy="0" r="2.8" fill="#df726f"/>
+ </g>
+ <g transform="translate(60 28) scale(0.62)">
+ <circle cx="0" cy="-7" r="6" fill="#f7b7b4"/><circle cx="7" cy="-2" r="6" fill="#fad2cf"/>
+ <circle cx="4" cy="6" r="6" fill="#f6a8a5"/><circle cx="-4" cy="6" r="6" fill="#fbc6c3"/>
+ <circle cx="-7" cy="-2" r="6" fill="#f9b5b2"/><circle cx="0" cy="0" r="2.8" fill="#e87e7a"/>
+ </g>
+ <circle cx="110" cy="61" r="4.2" fill="#f29b98"/>
+ <circle cx="75" cy="52" r="3.4" fill="#f6b4b1"/>
+ <circle cx="42" cy="38" r="2.8" fill="#f5a7a3"/>
+ </svg>
  <div class="shelf-header-inner">
+ <div class="shelf-top-row">
  <div class="shelf-brand">
+ <div class="shelf-brand-row">
+ <span class="brand-book-ico" aria-hidden="true">
+ <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14a2.5 2.5 0 0 0-2 1 2.5 2.5 0 0 0-2-1H3.5A1.5 1.5 0 0 1 2 18.5v-13Z" fill="var(--accent-soft)"/>
+ <path d="M12 4v16"/>
+ </svg>
+ </span>
  <h1>Tủ Truyện</h1>
+ <span class="ver-pill" id="headerVerPill">v11.0</span>
+ </div>
  <div class="sync-status"><span class="sync-dot" id="syncDot"></span><span id="syncText">Đang đồng bộ...</span></div>
  </div>
- <div class="mode-tabs">
- <button class="mode-tab active" id="modeShelfBtn">📚 Kệ của tôi</button>
- <button class="mode-tab" id="modeOnlineBtn">🌐 Kho truyện Online</button>
- </div>
  <div class="shelf-actions">
- <button class="btn btn-ghost" id="syncWebBtn" title="Cập nhật chương mới từ web">↻</button>
- <button class="btn btn-primary btn-sm" id="importBtn" title="Thêm tệp .json, .txt">+ Thêm</button>
- <button class="btn btn-ghost" id="settingsBtn" title="Quản lý & Bộ nhớ">⚙</button>
+ <button class="header-ico-btn" id="syncWebBtn" title="Cập nhật & đồng bộ web">
+ <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+ <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+ </svg>
+ <span class="update-ping-dot hidden" id="updatePingDot"></span>
+ </button>
+ <button class="header-ico-btn" id="importBtn" title="Thêm tệp truyện (.json, .txt)">+</button>
+ <button class="header-ico-btn" id="quickThemeBtn" title="Đổi nhanh nền Kệ gỗ Sáng / Tối">🌙</button>
+ <button class="avatar-set-btn" id="settingsBtn" title="Quản lý & Bộ nhớ">
+ <span class="avatar-medallion" aria-hidden="true">
+ <svg viewBox="0 0 36 36" width="30" height="30">
+ <defs>
+ <linearGradient id="avSky" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0%" stop-color="#f2b89b"/><stop offset="52%" stop-color="#f8d8a8"/><stop offset="100%" stop-color="#9e7694"/>
+ </linearGradient>
+ </defs>
+ <rect width="36" height="36" fill="url(#avSky)"/>
+ <circle cx="18" cy="17" r="5" fill="#fff4cf" opacity="0.9"/>
+ <path d="M0 24 Q9 16 18 22 T36 21 L36 36 L0 36 Z" fill="#6f4d68" opacity="0.88"/>
+ <path d="M0 28 Q12 22 24 27 T36 26 L36 36 L0 36 Z" fill="#473049"/>
+ </svg>
+ </span>
+ <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+ </button>
+ </div>
+ </div>
+ <div class="mode-tabs">
+ <button class="mode-tab active" id="modeShelfBtn">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
+ <span>Kệ của tôi</span>
+ </button>
+ <button class="mode-tab" id="modeOnlineBtn">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+ <span>Kho Online</span>
+ </button>
+ <button class="mode-tab" id="modeReadingListBtn">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+ <span>Danh sách đọc</span>
+ </button>
  </div>
  </div>
  </header>
 
  <!-- TAB 1: PERSONAL SHELF -->
  <main class="shelf-container" id="myShelfPanel">
- <div class="storage-strip" id="shelfStorageStrip">
- <span id="shelfStorageText">Cục bộ: 0 · Online đã lưu: 0 · Offline: 0 KB</span>
- <button class="storage-link" id="openStorageMgrBtn">Bộ nhớ ⚙</button>
+ <div class="filter-bar" style="margin-bottom:10px;">
+ <div class="shelf-controls-row">
+ <div class="shelf-search-pill">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+ <input type="search" class="search-box" id="shelfSearch" placeholder="Tìm tên truyện, tác giả, thể loại...">
  </div>
- <div id="continueSlot"></div>
- <div class="filter-bar">
- <input type="search" class="search-box" id="shelfSearch" placeholder="Tìm tên truyện, nhân vật, thể loại trên kệ...">
+ <button class="shelf-sliders-btn" id="shelfFilterToggleBtn" title="Bộ lọc, kiểu hiển thị & Tự xếp">
+ <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="var(--surface)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg>
+ </button>
+ <select class="shelf-sort-select" id="shelfSortSelect" aria-label="Sắp xếp truyện trong kệ">
+ <option value="newest">Sắp xếp: Mới nhất</option>
+ <option value="recent">Sắp xếp: Đọc gần đây</option>
+ <option value="custom">Sắp xếp: Tự xếp</option>
+ <option value="title_asc">Sắp xếp: Tên A → Z</option>
+ <option value="title_desc">Sắp xếp: Tên Z → A</option>
+ <option value="progress_desc">Sắp xếp: Tiến độ cao</option>
+ <option value="chapters_desc">Sắp xếp: Nhiều chương</option>
+ </select>
+ </div>
+
+ <div class="shelf-extra-tools hidden" id="shelfExtraTools">
  <div class="prog-filter-row" id="progFilterRow">
  <button class="pf-pill active" data-pf="all">Tất cả</button>
  <button class="pf-pill" data-pf="reading">Đang đọc</button>
@@ -1340,23 +1948,53 @@ button, input, textarea, select { font-family: inherit; }
  <button class="pf-pill" data-pf="local">📁 Cục bộ</button>
  <button class="pf-pill" data-pf="online">🌐 Online đã lưu</button>
  </div>
- <div class="tag-strip" id="tagStrip"></div>
- <div class="shelf-sort-row" id="shelfSortRow">
- <div class="shelf-sort-left">
- <span class="shelf-sort-label">Sắp xếp:</span>
- <select class="shelf-sort-select" id="shelfSortSelect" aria-label="Sắp xếp truyện trong kệ">
- <option value="newest">Mới thêm</option>
- <option value="recent">Đọc gần đây</option>
- <option value="custom">Tự xếp (thủ công)</option>
- <option value="title_asc">Tên A → Z</option>
- <option value="title_desc">Tên Z → A</option>
- <option value="progress_desc">Tiến độ cao → thấp</option>
- <option value="chapters_desc">Nhiều chương nhất</option>
- </select>
+ <div class="shelf-extra-bottom">
+ <div class="shelf-view-pills" id="shelfViewToggle">
+ <button class="shelf-view-btn active" data-sview="wood">🪵 Kệ gỗ</button>
+ <button class="shelf-view-btn" data-sview="cards">☰ Thẻ chi tiết</button>
  </div>
+ <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
  <button class="btn btn-sm" id="shelfReorderBtn" title="Kéo thả hoặc bấm ↑ ↓ để tự xếp thứ tự truyện">↕ Tự xếp</button>
+ <button class="storage-link" id="openStorageMgrBtn">Bộ nhớ ⚙</button>
  </div>
  </div>
+ <div class="storage-strip" id="shelfStorageStrip" style="padding:0;">
+ <span id="shelfStorageText">Cục bộ: 0 · Online đã lưu: 0 · Offline: 0 KB</span>
+ </div>
+ </div>
+
+ <div class="tag-strip" id="tagStrip"></div>
+ </div>
+
+ <div class="shelf-stats-bar" id="shelfStatsBar">
+ <button class="shelf-stat-item" id="statTotalChapBtn" title="Xem tất cả truyện">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14a2.5 2.5 0 0 0-2 1 2.5 2.5 0 0 0-2-1H3.5A1.5 1.5 0 0 1 2 18.5v-13Z"/><path d="M12 4v16"/></svg>
+ <span>Tổng: <strong id="statTotalChapters">0</strong> chương</span>
+ </button>
+ <button class="shelf-stat-item" id="statTotalBooksBtn" title="Xem tất cả truyện">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
+ <span><strong id="statTotalBooks">0</strong> bộ truyện</span>
+ </button>
+ <button class="shelf-stat-item" id="statDoneBtn" title="Lọc truyện đã đọc xong">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.2 2.2 4.8-5.2"/></svg>
+ <span>Đã đọc: <strong id="statDoneBooks">0</strong> bộ</span>
+ </button>
+ <button class="shelf-stat-item" id="statReadingBtn" title="Lọc truyện đang đọc">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+ <span>Đang đọc: <strong id="statReadingBooks">0</strong> bộ</span>
+ </button>
+ </div>
+
+ <div id="continueSlot"></div>
+
+ <div class="wood-return-bar hidden" id="woodReturnBar">
+ <span id="woodReturnLabel">Đang xem dạng thẻ chi tiết</span>
+ <div style="display:flex;gap:6px;align-items:center;">
+ <button class="btn btn-sm" id="woodReturnResetBtn">Tất cả</button>
+ <button class="btn btn-sm btn-primary" id="woodReturnBtn">🪵 Về kệ gỗ</button>
+ </div>
+ </div>
+
  <div class="reorder-banner hidden" id="shelfReorderBanner">
  <span class="reorder-banner-text">Kéo tay cầm <strong>☰</strong> hoặc bấm <strong>⤒ ↑ ↓</strong> để đổi vị trí truyện trên kệ.</span>
  <div class="reorder-banner-btns">
@@ -1364,7 +2002,9 @@ button, input, textarea, select { font-family: inherit; }
  <button class="btn btn-sm btn-primary" id="shelfReorderDoneBtn">✓ Xong</button>
  </div>
  </div>
- <div class="book-grid" id="bookGrid"></div>
+
+ <div id="woodBookcaseSlot"></div>
+ <div class="book-grid hidden" id="bookGrid"></div>
  </main>
 
  <!-- TAB 2: ONLINE DISCOVER & SEARCH (TYT v10.0) -->
@@ -1442,6 +2082,29 @@ button, input, textarea, select { font-family: inherit; }
  <button class="btn btn-sm" id="onlineLoadMoreBtn">Tải thêm truyện ↓</button>
  </div>
  </div>
+ </main>
+
+ <!-- TAB 3: READING LIST (v11.0) -->
+ <main class="shelf-container hidden" id="readingListPanel">
+ <div id="rlContinueSlot"></div>
+ <section class="rl-section">
+ <div class="rl-section-head">
+ <h2 class="rl-section-title" id="rlReadingTitle">📖 Đang đọc dở</h2>
+ </div>
+ <div class="book-grid" id="rlReadingGrid"></div>
+ </section>
+ <section class="rl-section">
+ <div class="rl-section-head">
+ <h2 class="rl-section-title" id="rlPinnedTitle">📌 Đã ghim yêu thích</h2>
+ </div>
+ <div class="book-grid" id="rlPinnedGrid"></div>
+ </section>
+ <section class="rl-section">
+ <div class="rl-section-head">
+ <h2 class="rl-section-title" id="rlQuotesTitle">★ Trích dẫn đã lưu gần đây</h2>
+ </div>
+ <div id="rlQuotesList"></div>
+ </section>
  </main>
 </section>
 
@@ -1693,7 +2356,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v10.5)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v11.0)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -1918,7 +2581,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v10.5)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v11.0)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -1955,7 +2618,7 @@ button, input, textarea, select { font-family: inherit; }
 
 <script>
 (() => {
- const APP_VERSION = 'v10.5';
+ const APP_VERSION = 'v11.0';
  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2Hf4S1QdwdKz3QkTPbzaP162e50cWUuOGM2yHLjsSG7qHeDs0-r7UWgcxWjO5HkPMIg/exec";
  const DEFAULT_GENRES = [
  { slug: 'ngon-tinh', name: 'Ngôn Tình', icon: '💕' },
@@ -2010,7 +2673,7 @@ button, input, textarea, select { font-family: inherit; }
  inter: '"Inter", -apple-system, sans-serif',
  nunito: '"Nunito", -apple-system, sans-serif'
  };
- const THEME_COLORS = { dark: '#0c0d10', nightwarm: '#110f0d', amoled: '#000000', sepia: '#f5efe2', light: '#f6f7f9' };
+ const THEME_COLORS = { dark: '#0c0d10', nightwarm: '#110f0d', amoled: '#000000', sepia: '#fcf6ea', light: '#fbf7ef' };
  const TTS_RATES = [0.75, 0.9, 1.0, 1.15, 1.3, 1.5, 1.75, 2.0];
 
  const LS = {
@@ -2031,7 +2694,8 @@ button, input, textarea, select { font-family: inherit; }
  ONLINE_VIEW_MODE: 'tt_v10_online_view',
  TASTE_PROFILE: 'tt_v10_taste',
  SHELF_SORT: 'tt_v10_shelf_sort',
- SHELF_ORDER: 'tt_v10_shelf_order'
+ SHELF_ORDER: 'tt_v10_shelf_order',
+ SHELF_VIEW: 'tt_v11_shelf_view'
  };
  const DEFAULT_TASTE_PROFILE = {
  genres: ['ngon-tinh', 'do-thi', 'co-dai'],
@@ -2140,6 +2804,9 @@ button, input, textarea, select { font-family: inherit; }
  let shelfOrder = loadJSON(LS.SHELF_ORDER, []);
  if (!Array.isArray(shelfOrder)) shelfOrder = [];
  let shelfReorderMode = false;
+ let shelfViewMode = localStorage.getItem(LS.SHELF_VIEW) === 'cards' ? 'cards' : 'wood';
+ let activeTierGroup = null;
+ let currentShelfTab = 'shelf';
  let editingBookId = null;
  let editStatusVal = 'Hoàn thành';
  let editColorVal = '#c9a87c';
@@ -2883,6 +3550,8 @@ button, input, textarea, select { font-family: inherit; }
  $('ttsBgFallbackBtn').classList.toggle('btn-primary', settings.ttsBgFallback);
 
  $('nightComfortPresetBtn').classList.toggle('btn-primary', settings.theme === 'nightwarm' && settings.dimmer >= 15);
+ const qtb = $('quickThemeBtn');
+ if (qtb) { const isLightish = (settings.theme === 'sepia' || settings.theme === 'light'); qtb.textContent = isLightish ? '🌙' : '☀️'; qtb.title = isLightish ? 'Chuyển nhanh sang nền Tối' : 'Chuyển nhanh sang nền Kệ gỗ Giấy ấm'; }
 
  $('ttsRateBtn').textContent = settings.ttsRate + 'x';
  $('fsTtsRateBtn').textContent = settings.ttsRate + 'x';
@@ -3077,12 +3746,17 @@ button, input, textarea, select { font-family: inherit; }
  }
 
  function switchShelfMode(mode) {
+ currentShelfTab = mode;
+ const isShelf = mode === 'shelf';
  const isOnline = mode === 'online';
- if (isOnline && shelfReorderMode) { shelfReorderMode = false; }
- $('modeShelfBtn').classList.toggle('active', !isOnline);
+ const isReading = mode === 'reading';
+ if (!isShelf && shelfReorderMode) { shelfReorderMode = false; }
+ $('modeShelfBtn').classList.toggle('active', isShelf);
  $('modeOnlineBtn').classList.toggle('active', isOnline);
- $('myShelfPanel').classList.toggle('hidden', isOnline);
+ $('modeReadingListBtn').classList.toggle('active', isReading);
+ $('myShelfPanel').classList.toggle('hidden', !isShelf);
  $('onlinePanel').classList.toggle('hidden', !isOnline);
+ $('readingListPanel').classList.toggle('hidden', !isReading);
  if (isOnline) {
  renderOnlineContinue();
  renderOnlineHistory();
@@ -3093,6 +3767,10 @@ button, input, textarea, select { font-family: inherit; }
  } else {
  syncOnlineCardsBadges();
  }
+ } else if (isReading) {
+ renderReadingList();
+ } else {
+ renderShelf();
  }
  }
 
@@ -4567,143 +5245,355 @@ button, input, textarea, select { font-family: inherit; }
  }
  const banner = $('shelfReorderBanner');
  if (banner) banner.classList.toggle('hidden', !shelfReorderMode);
+ const vt = $('shelfViewToggle');
+ if (vt) {
+ vt.querySelectorAll('.shelf-view-btn').forEach(b => {
+ b.classList.toggle('active', b.dataset.sview === shelfViewMode);
+ });
+ }
  }
 
- function renderShelf() {
- updateShelfStorageStrip();
- syncShelfSortUI();
- const lastLocalId = localStorage.getItem(LS.LAST_BOOK);
- const lastOnline = loadJSON(LS.ONLINE_LAST, null);
- const lastLocalBook = books.find(b => b.id === lastLocalId);
- const contSlot = $('continueSlot');
+ // ==================== WOODEN BOOKSHELF RENDERER (v11.0) ====================
+ function hashBookSeed(str) {
+ let h = 2166136261;
+ for (let i = 0; i < str.length; i++) {
+ h ^= str.charCodeAt(i);
+ h = Math.imul(h, 16777619);
+ }
+ return h >>> 0;
+ }
 
- const localTs = (lastLocalBook && progressMap[lastLocalBook.id] && progressMap[lastLocalBook.id].updatedAt) || 0;
- const onlineTs = (lastOnline && lastOnline.updatedAt) || 0;
+ const SPINE_PALETTES = [
+ { top: '#fdf6ee', mid: '#f3d8e0', bot: '#9881a8', art: '#58446c', art2: '#7a638e' },
+ { top: '#fef7ee', mid: '#fbd9c0', bot: '#c58386', art: '#7d4a58', art2: '#a86974' },
+ { top: '#faf6f0', mid: '#e0d6ec', bot: '#8c8eb8', art: '#4c527a', art2: '#7077a3' },
+ { top: '#f8f7f1', mid: '#d7e3f0', bot: '#7d98b8', art: '#425b78', art2: '#6380a3' },
+ { top: '#fcf7ec', mid: '#f5dec5', bot: '#cc9c6b', art: '#7e5532', art2: '#a67648' },
+ { top: '#f9f8ef', mid: '#dce8cf', bot: '#8aa884', art: '#486647', art2: '#6c8d6a' }
+ ];
 
- if (lastOnline && onlineTs > localTs) {
- const op = onlineProgressMap[lastOnline.bookUrl];
- const paraNote = (op && op.paraIdx > 0) ? ` · Đoạn ${op.paraIdx + 1}` : '';
- contSlot.innerHTML = `
- <div class="continue-card" id="continueCardBtn">
- <div class="continue-body">
- <div class="continue-label">Đọc tiếp · Online</div>
- <div class="continue-title">${escapeHtml(lastOnline.bookTitle)}</div>
- <div class="continue-sub">${escapeHtml(lastOnline.chapTitle || 'Mở chương đang đọc dở')}${paraNote}</div>
- </div>
- <button class="btn btn-primary btn-sm">Tiếp →</button>
- </div>`;
- $('continueCardBtn').onclick = () => resumeSavedOnlineBook(lastOnline.bookUrl, lastOnline.chapUrl, lastOnline.bookTitle);
- } else if (lastLocalBook) {
- const d = getBookDisplay(lastLocalBook);
- const pr = getBookProgress(lastLocalBook);
- const ch = lastLocalBook.chapters[pr.chapIdx];
- const paraNote = pr.paraIdx > 0 ? ` · Đoạn ${pr.paraIdx + 1}` : '';
- contSlot.innerHTML = `
- <div class="continue-card" id="continueCardBtn">
- <div class="continue-body">
- <div class="continue-label">Đọc tiếp ngay</div>
- <div class="continue-title">${escapeHtml(d.title)}</div>
- <div class="continue-sub">${ch ? escapeHtml(ch.title) : ''}${paraNote} · ${pr.pct}%</div>
- </div>
- <button class="btn btn-primary btn-sm">Tiếp →</button>
- </div>`;
- $('continueCardBtn').onclick = () => openBook(lastLocalBook.id, pr.chapIdx, pr.scrollPct);
+ function buildSpineArtSvg(styleType, pal, seed) {
+ const gId = 'spg_' + seed.toString(36);
+ let scene = '';
+ if (styleType === 'city') {
+ scene = `
+ <path d="M0 132 L8 132 L8 118 L15 118 L15 130 L21 130 L21 106 L29 106 L29 124 L36 124 L36 112 L44 112 L44 128 L52 128 L52 119 L60 119 L60 180 L0 180 Z" fill="${pal.art2}" opacity="0.52"/>
+ <path d="M0 144 L11 144 L11 128 L18 128 L18 138 L27 138 L27 116 L35 116 L35 135 L46 135 L46 125 L55 125 L55 140 L60 140 L60 180 L0 180 Z" fill="${pal.art}" opacity="0.72"/>
+ <rect x="29" y="121" width="1.6" height="2" fill="#fff3d6" opacity="0.75"/>
+ <rect x="32" y="126" width="1.6" height="2" fill="#fff3d6" opacity="0.7"/>
+ <rect x="13" y="133" width="1.5" height="2" fill="#fff3d6" opacity="0.65"/>
+ <rect x="48" y="130" width="1.5" height="2" fill="#fff3d6" opacity="0.65"/>`;
+ } else if (styleType === 'ancient') {
+ scene = `
+ <path d="M0 142 Q18 128 36 138 T60 134 L60 180 L0 180 Z" fill="${pal.art2}" opacity="0.46"/>
+ <path d="M12 142 Q30 132 48 142 L44 146 L16 146 Z" fill="${pal.art}" opacity="0.72"/>
+ <path d="M17 134 Q30 126 43 134 L40 137 L20 137 Z" fill="${pal.art}" opacity="0.8"/>
+ <rect x="21" y="137" width="18" height="14" fill="${pal.art}" opacity="0.66"/>
+ <path d="M0 116 Q18 106 38 112" stroke="#7d4a3a" stroke-width="1.3" fill="none" opacity="0.55"/>
+ <circle cx="14" cy="110" r="3" fill="#f5a7a7" opacity="0.82"/>
+ <circle cx="24" cy="108" r="2.5" fill="#f9c2c2" opacity="0.85"/>
+ <circle cx="34" cy="112" r="2.8" fill="#f49d9d" opacity="0.8"/>
+ <circle cx="46" cy="118" r="2" fill="#f9c2c2" opacity="0.75"/>`;
+ } else if (styleType === 'nature') {
+ scene = `
+ <path d="M0 136 Q18 122 36 132 T60 128 L60 180 L0 180 Z" fill="${pal.art2}" opacity="0.48"/>
+ <path d="M0 148 Q22 138 42 146 T60 143 L60 180 L0 180 Z" fill="${pal.art}" opacity="0.62"/>
+ <path d="M18 180 Q32 158 26 142 Q36 154 44 180 Z" fill="#fef5e4" opacity="0.45"/>
+ <circle cx="12" cy="124" r="2.6" fill="#f6b2ae" opacity="0.78"/>
+ <circle cx="46" cy="120" r="2.2" fill="#f8c8c5" opacity="0.8"/>`;
  } else {
- contSlot.innerHTML = '';
+ scene = `
+ <circle cx="44" cy="112" r="7" fill="#fff7e2" opacity="0.68"/>
+ <path d="M0 134 Q20 118 40 132 T60 126 L60 180 L0 180 Z" fill="${pal.art2}" opacity="0.45"/>
+ <path d="M0 148 Q26 136 60 148 L60 180 L0 180 Z" fill="${pal.art}" opacity="0.65"/>`;
+ }
+ return `<svg class="wood-spine-art" viewBox="0 0 60 180" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+ <linearGradient id="${gId}" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0%" stop-color="${pal.top}"/>
+ <stop offset="56%" stop-color="${pal.mid}"/>
+ <stop offset="100%" stop-color="${pal.bot}"/>
+ </linearGradient>
+ </defs>
+ <rect width="60" height="180" fill="url(#${gId})"/>
+ ${scene}
+ </svg>`;
  }
 
- const allShelfItems = buildAllShelfItems();
+ function classifyBookTier(it) {
+ const hay = foldVi(`${it.title} ${(it.tags || []).join(' ')} ${it.synopsis || ''}`);
+ if (/(xuyen khong|trong sinh|nu phu|he thong|mat the|linh di|trinh tham|pha an)/.test(hay)) return 'rebirth';
+ if (/(co dai|cung dau|gia dau|tien hiep|kiem hiep|huyen huyen|dien van|dan quoc|co trang)/.test(hay)) return 'ancient';
+ if (it.type === 'online' && !/(hien dai|do thi|phap dinh|hao mon|cham nhiet|ngon tinh|sung|truong thanh)/.test(hay)) return 'online';
+ return 'modern';
+ }
 
- const tagCounts = new Map();
- allShelfItems.forEach(it => it.tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
- const allTags = ['Tất cả', ...Array.from(tagCounts.keys())];
- $('tagStrip').innerHTML = allTags.map(t => `<button class="tag-pill ${t === activeTag ? 'active' : ''}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('');
- $('tagStrip').querySelectorAll('.tag-pill').forEach(btn => {
- btn.onclick = () => { activeTag = btn.dataset.tag; renderShelf(); };
+ function buildWoodTiers(sortedItems) {
+ const isFilteredOrCustom = (
+ shelfSort === 'custom' ||
+ activeTag !== 'Tất cả' ||
+ activeProgFilter !== 'all' ||
+ $('shelfSearch').value.trim().length > 0
+ );
+
+ if (isFilteredOrCustom) {
+ const label = shelfSort === 'custom'
+ ? 'Tự xếp của tôi'
+ : (activeTag !== 'Tất cả' ? activeTag : (activeProgFilter === 'reading' ? 'Đang đọc' : (activeProgFilter === 'done' ? 'Đã đọc xong' : (activeProgFilter === 'online' ? 'Online đã lưu' : 'Kết quả lọc'))));
+ const chunkSize = 7;
+ const tiers = [];
+ for (let i = 0; i < sortedItems.length; i += chunkSize) {
+ const idx = Math.floor(i / chunkSize);
+ tiers.push({
+ id: 'custom_' + idx,
+ title: sortedItems.length > chunkSize ? `${label} (${idx + 1})` : label,
+ style: idx % 3 === 0 ? 'city' : (idx % 3 === 1 ? 'ancient' : 'nature'),
+ deco: idx % 3 === 0 ? 'ribbon' : (idx % 3 === 1 ? 'blossom' : 'hourglass'),
+ prop: idx === 0 ? 'lantern' : (idx === 1 ? 'couple' : 'vase'),
+ items: sortedItems.slice(i, i + chunkSize)
+ });
+ }
+ return tiers;
+ }
+
+ const buckets = {
+ modern: { id: 'modern', title: 'Hiện đại\nNgôn tình', style: 'city', deco: 'ribbon', prop: 'lantern', items: [] },
+ ancient: { id: 'ancient', title: 'Cổ đại\nNgôn tình', style: 'ancient', deco: 'blossom', prop: 'couple', items: [] },
+ rebirth: { id: 'rebirth', title: 'Xuyên không &\nTrọng sinh', style: 'nature', deco: 'hourglass', prop: 'vase', items: [] },
+ online: { id: 'online', title: 'Kho Online\nĐã lưu', style: 'twilight', deco: 'blossom', prop: 'vase', items: [] }
+ };
+
+ sortedItems.forEach(it => {
+ const key = classifyBookTier(it);
+ buckets[key].items.push(it);
  });
 
- const q = $('shelfSearch').value.trim().toLowerCase();
+ let tiers = Object.values(buckets).filter(b => b.items.length > 0);
 
- const filtered = allShelfItems.filter(it => {
- if (activeProgFilter === 'local' && it.type !== 'local') return false;
- if (activeProgFilter === 'online' && it.type !== 'online') return false;
- if (activeProgFilter === 'reading') {
- if (it.type === 'local' && (!it.started || it.done)) return false;
+ // If all books fall into 1 tier and there are 7+ books, split into 2 cozy shelves (e.g. local & online or Shelf 1 & 2)
+ if (tiers.length === 1 && tiers[0].items.length >= 7) {
+ const only = tiers[0];
+ const loc = only.items.filter(x => x.type === 'local');
+ const onl = only.items.filter(x => x.type === 'online');
+ if (loc.length && onl.length) {
+ tiers = [
+ { id: 'modern_loc', title: only.title, style: only.style, deco: 'ribbon', prop: 'lantern', items: loc },
+ { id: 'modern_onl', title: 'Truyện Online\nĐã lưu', style: 'ancient', deco: 'blossom', prop: 'vase', items: onl }
+ ];
+ } else {
+ const mid = Math.ceil(only.items.length / 2);
+ tiers = [
+ { id: 'tier_1', title: only.title, style: 'city', deco: 'ribbon', prop: 'lantern', items: only.items.slice(0, mid) },
+ { id: 'tier_2', title: 'Kệ yêu thích\nTủ truyện', style: 'nature', deco: 'blossom', prop: 'vase', items: only.items.slice(mid) }
+ ];
  }
- if (activeProgFilter === 'unread') {
- if (it.type === 'online' || it.started) return false;
  }
- if (activeProgFilter === 'done') {
- if (it.type === 'online' || !it.done) return false;
- }
- if (activeTag !== 'Tất cả' && !it.tags.includes(activeTag)) return false;
- if (q) {
- const hay = `${it.title} ${it.coupleOrAuthor} ${it.tags.join(' ')} ${it.synopsis}`.toLowerCase();
- if (!hay.includes(q)) return false;
- }
- return true;
- });
 
- const sortedItems = sortShelfItems(filtered, shelfSort);
- const grid = $('bookGrid');
- grid.classList.toggle('is-reordering', shelfReorderMode);
+ return tiers;
+ }
 
- if (!sortedItems.length) {
- grid.innerHTML = '<div class="empty-state">Chưa có bộ truyện nào khớp bộ lọc.<br>Bạn có thể chuyển sang tab <strong>🌐 Kho truyện Online</strong> để tìm thêm truyện mới.</div>';
+ function getPlaqueDecoSvg(type) {
+ if (type === 'ribbon') {
+ return `<svg class="plaque-deco-ribbon" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+ <path d="M16 14 C6 4, 2 14, 12 18 C4 22, 7 30, 17 20 Z" fill="#f3a6ab" stroke="#c9747b" stroke-width="1"/>
+ <path d="M22 14 C32 4, 38 12, 26 18 C36 22, 32 30, 21 20 Z" fill="#f7bec2" stroke="#c9747b" stroke-width="1"/>
+ <circle cx="19" cy="17" r="4" fill="#ee969c" stroke="#c9747b" stroke-width="1"/>
+ </svg>`;
+ }
+ if (type === 'blossom') {
+ return `<svg class="plaque-deco-blossom" viewBox="0 0 46 40" fill="none" aria-hidden="true">
+ <path d="M2 24 C14 20, 24 12, 36 4" stroke="#8a5a3a" stroke-width="1.5" stroke-linecap="round"/>
+ <circle cx="14" cy="18" r="4.2" fill="#f6b3b0"/><circle cx="14" cy="18" r="1.5" fill="#d96b67"/>
+ <circle cx="24" cy="11" r="3.4" fill="#fad0ce"/><circle cx="24" cy="11" r="1.2" fill="#d96b67"/>
+ <circle cx="8" cy="24" r="2.6" fill="#f7b7b4"/>
+ </svg>`;
+ }
+ return `<svg class="plaque-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M6 2h12M6 22h12M7 2v4.5a5 5 0 0 0 2.5 4.3L12 12l2.5-1.2A5 5 0 0 0 17 6.5V2M7 22v-4.5a5 5 0 0 1 2.5-4.3L12 12l2.5 1.2a5 5 0 0 1 2.5 4.3V22"/>
+ <path d="M9 19h6l-3-3.5L9 19Z" fill="currentColor" opacity="0.5"/>
+ </svg>`;
+ }
+
+ function getTierRightPropSvg(propType) {
+ if (propType === 'lantern') {
+ return `<div class="wood-prop-right"><svg class="wood-prop-lantern" viewBox="0 0 48 84" fill="none" aria-hidden="true">
+ <defs><radialGradient id="lanGlow" cx="50%" cy="46%" r="50%"><stop offset="0%" stop-color="#fff8d6"/><stop offset="65%" stop-color="#ffe194"/><stop offset="100%" stop-color="#e3a64a"/></radialGradient></defs>
+ <path d="M24 6 L24 14" stroke="#8a5522" stroke-width="2.2" stroke-linecap="round"/>
+ <rect x="17" y="13" width="14" height="5" rx="2" fill="#b77732"/>
+ <rect x="8" y="18" width="32" height="44" rx="14" fill="url(#lanGlow)" stroke="#c7883b" stroke-width="1.5"/>
+ <path d="M18 18 C14 34, 14 48, 18 62 M30 18 C34 34, 34 48, 30 62" stroke="#d49847" stroke-width="1" opacity="0.65"/>
+ <circle cx="24" cy="39" r="3" fill="#e89a5a" opacity="0.55"/>
+ <circle cx="20" cy="35" r="2" fill="#f2b279" opacity="0.55"/>
+ <circle cx="28" cy="43" r="2" fill="#f2b279" opacity="0.55"/>
+ <rect x="16" y="62" width="16" height="5" rx="2" fill="#a86a29"/>
+ <path d="M12 78 C12 71, 36 71, 36 78 L38 82 L10 82 Z" fill="#9c5e24" stroke="#754316" stroke-width="1.2"/>
+ <rect x="21" y="67" width="6" height="6" fill="#8b521f"/>
+ </svg></div>`;
+ }
+ if (propType === 'couple') {
+ return `<div class="wood-prop-right"><svg class="wood-prop-couple" viewBox="0 0 54 92" fill="none" aria-hidden="true">
+ <ellipse cx="27" cy="87" rx="22" ry="4" fill="#d9c6b0" stroke="#9e7a56" stroke-width="1"/>
+ <path d="M10 84 C10 56, 13 38, 19 34 C25 38, 27 56, 26 84 Z" fill="#6b748a"/>
+ <path d="M15 36 L22 50 L18 84 L12 84 Z" fill="#8c96ad" opacity="0.6"/>
+ <circle cx="19" cy="24" r="6.5" fill="#f9dfd0"/>
+ <path d="M13 22 C13 15, 25 15, 25 22 C23 19, 16 19, 13 22 Z" fill="#3b2d2a"/>
+ <circle cx="19" cy="14" r="2.8" fill="#3b2d2a"/>
+ <path d="M24 84 C25 58, 28 42, 34 38 C41 42, 46 62, 47 84 Z" fill="#f4d8dc"/>
+ <path d="M28 40 C34 46, 39 62, 41 84 L29 84 Z" fill="#fceef0"/>
+ <circle cx="34" cy="29" r="6" fill="#fae2d4"/>
+ <path d="M28 28 C28 21, 40 21, 40 29 C38 25, 31 25, 28 28 Z" fill="#3b2d2a"/>
+ <circle cx="37" cy="22" r="2.2" fill="#f29fa5"/>
+ </svg></div>`;
+ }
+ return `<div class="wood-prop-right"><svg class="wood-prop-vase" viewBox="0 0 50 110" fill="none" aria-hidden="true">
+ <path d="M25 62 C23 44, 18 28, 13 16 M25 62 C26 42, 30 26, 36 14 M25 62 C24 46, 25 32, 25 10" stroke="#7d5336" stroke-width="1.6" stroke-linecap="round"/>
+ <circle cx="13" cy="17" r="5" fill="#f7b3b1"/><circle cx="13" cy="17" r="1.8" fill="#dc6d69"/>
+ <circle cx="25" cy="12" r="5.5" fill="#fad0ce"/><circle cx="25" cy="12" r="2" fill="#dc6d69"/>
+ <circle cx="36" cy="16" r="4.8" fill="#f5a5a1"/><circle cx="36" cy="16" r="1.6" fill="#dc6d69"/>
+ <circle cx="19" cy="28" r="4.2" fill="#fbc8c5"/><circle cx="32" cy="30" r="4.4" fill="#f7b3b1"/>
+ <path d="M16 62 L34 62 L37 104 C37 107, 13 107, 13 104 Z" fill="rgba(255,250,242,0.58)" stroke="#c7b299" stroke-width="1.4"/>
+ <path d="M15 80 L35 80 L36.5 104 C36.5 106.5, 13.5 106.5, 13.5 104 Z" fill="#d9e5dc" opacity="0.55"/>
+ <rect x="14" y="69" width="22" height="5" rx="2" fill="#f2a7ac"/>
+ <path d="M25 74 L19 86 M25 74 L31 86" stroke="#e48b91" stroke-width="2.5" stroke-linecap="round"/>
+ </svg></div>`;
+ }
+
+ function getSleepingCatSvg() {
+ return `<svg class="wood-prop-cat" viewBox="0 0 74 34" fill="none" aria-hidden="true">
+ <ellipse cx="38" cy="30" rx="30" ry="3.5" fill="rgba(42,20,6,0.28)"/>
+ <path d="M10 27 C10 14, 28 10, 46 14 C56 16, 62 22, 60 28 C54 31, 14 31, 10 27 Z" fill="#fcf3e6" stroke="#c8a98a" stroke-width="1.2"/>
+ <path d="M24 14 C30 13, 35 16, 33 21 C28 22, 22 18, 24 14 Z" fill="#e5c39c" opacity="0.65"/>
+ <circle cx="52" cy="22" r="9.5" fill="#fef7ed" stroke="#c8a98a" stroke-width="1.2"/>
+ <path d="M46 15 L44 8 L50 13 Z M56 14 L60 8 L60 16 Z" fill="#f7e7d4" stroke="#c8a98a" stroke-width="1.1"/>
+ <path d="M48 22 Q50 24 52 22 M54 22 Q56 24 58 22" stroke="#6d492d" stroke-width="1.3" stroke-linecap="round"/>
+ <circle cx="53" cy="24.5" r="1.2" fill="#e29494"/>
+ </svg>`;
+ }
+
+ function renderWoodenBookcase(sortedItems) {
+ const slot = $('woodBookcaseSlot');
+ if (!slot) return;
+ const tiers = buildWoodTiers(sortedItems);
+ if (!tiers.length) {
+ slot.innerHTML = '<div class="empty-state">Chưa có bộ truyện nào khớp bộ lọc.<br>Bạn có thể chuyển sang tab <strong>🌐 Kho Online</strong> để tìm thêm truyện mới.</div>';
  return;
  }
 
- if (shelfReorderMode) {
- const visKeys = sortedItems.map(it => it.key);
- grid.innerHTML = sortedItems.map((it, idx) => {
- const accent = it.type === 'local' ? it.display.accent : '#79bc90';
- const subInfo = it.type === 'local'
- ? `${escapeHtml(it.display.status)} · ${it.chaptersCount} chương`
- : `${it.data.fullDownloaded && it.offline && it.offline.count ? 'Đã tải' : 'Online'}${it.chaptersCount ? ` · ${it.chaptersCount} chương` : ''}`;
+ const vineTopRight = `<svg class="wood-vine-tr" viewBox="0 0 92 98" fill="none" aria-hidden="true">
+ <path d="M6 12 C34 8, 66 16, 84 44 M68 24 C78 44, 82 66, 74 90" stroke="#5b7c32" stroke-width="2.2" stroke-linecap="round"/>
+ <path d="M18 10 C12 2, 26 -2, 32 8 C26 14, 20 14, 18 10Z" fill="#7ba33c"/>
+ <path d="M44 12 C42 2, 58 2, 58 14 C50 18, 44 16, 44 12Z" fill="#8cb646"/>
+ <path d="M66 26 C74 18, 88 26, 80 38 C70 38, 64 32, 66 26Z" fill="#769e38"/>
+ <path d="M74 52 C84 46, 92 56, 82 66 C74 64, 70 58, 74 52Z" fill="#8cb646"/>
+ <path d="M68 74 C76 70, 82 78, 74 86 C68 84, 65 78, 68 74Z" fill="#7ba33c"/>
+ </svg>`;
+ const vineBottomLeft = `<svg class="wood-vine-bl" viewBox="0 0 64 46" fill="none" aria-hidden="true">
+ <path d="M6 34 C22 30, 38 26, 54 18" stroke="#5b7c32" stroke-width="2" stroke-linecap="round"/>
+ <path d="M12 30 C4 22, 16 14, 24 24 C20 32, 14 33, 12 30Z" fill="#88b243"/>
+ <path d="M28 24 C26 14, 40 12, 42 22 C36 28, 30 28, 28 24Z" fill="#739c36"/>
+ <path d="M42 22 C46 14, 58 16, 54 26 C48 29, 43 27, 42 22Z" fill="#95be50"/>
+ </svg>`;
+
+ const tiersHtml = tiers.map((tier, tIdx) => {
+ const tierChapters = tier.items.reduce((s, it) => s + (it.chaptersCount || 0), 0);
+ const chapLabel = tierChapters > 0 ? `${tierChapters} chương` : `${tier.items.length} quyển`;
+ const isLast = tIdx === tiers.length - 1;
+ const spinesHtml = tier.items.map((it, bIdx) => {
+ const seed = hashBookSeed(it.key);
+ const pal = SPINE_PALETTES[(seed + tIdx) % SPINE_PALETTES.length];
+ const artSvg = buildSpineArtSvg(tier.style, pal, seed + tIdx * 31 + bIdx);
+ const titleStr = it.title || 'Không tên';
+ const isLong = titleStr.length > 22;
+ let badgeText = it.chaptersCount > 0 ? `1–${it.chaptersCount}` : 'Online';
+ if (it.type === 'local' && it.started && it.chaptersCount > 0) {
+ badgeText = `C.${it.progress.chapIdx + 1}/${it.chaptersCount}`;
+ } else if (it.type === 'online' && it.data.fullDownloaded && it.offline && it.offline.count) {
+ badgeText = `📥 ${it.offline.count}`;
+ }
+ const subHint = it.type === 'local'
+ ? (it.display.status === 'Hoàn thành' ? '(Full)' : '')
+ : 'Online';
  return `
- <article class="book-card" style="--card-accent:${escapeHtml(accent)}" data-skey="${escapeHtml(it.key)}">
- <button class="reorder-handle" type="button" title="Giữ và kéo để đổi vị trí">☰</button>
- <span class="reorder-rank">${idx + 1}</span>
- <div class="reorder-main">
- <div class="reorder-title">${escapeHtml(it.title)}</div>
- <div class="reorder-sub">
- <span class="accent-dot"></span>
- <span>${subInfo}</span>
+ <button class="wood-spine" type="button" data-wood-key="${escapeHtml(it.key)}" title="${escapeHtml(titleStr)}">
+ ${artSvg}
+ ${it.pinned ? '<span class="wood-spine-pin">📌</span>' : ''}
+ ${it.type === 'online' ? '<span class="wood-spine-online-dot" title="Truyện Online"></span>' : ''}
+ <div class="wood-spine-title-wrap">
+ <span class="wood-spine-title ${isLong ? 'is-long' : ''}">${escapeHtml(titleStr)}</span>
+ ${subHint ? `<span class="wood-spine-sub">${escapeHtml(subHint)}</span>` : ''}
  </div>
- </div>
- <div class="reorder-ctrls">
- <button class="reorder-btn" data-mv-top="${idx}" ${idx === 0 ? 'disabled' : ''} title="Đưa lên đầu">⤒</button>
- <button class="reorder-btn" data-mv-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Lên trên">↑</button>
- <button class="reorder-btn" data-mv-dn="${idx}" ${idx === sortedItems.length - 1 ? 'disabled' : ''} title="Xuống dưới">↓</button>
- </div>
- </article>`;
+ <span class="wood-spine-badge">
+ ${escapeHtml(badgeText)}
+ ${it.pct > 0 ? `<span class="wood-spine-prog"><span class="wood-spine-prog-fill" style="width:${it.pct}%"></span></span>` : ''}
+ </span>
+ </button>`;
  }).join('');
 
- grid.querySelectorAll('[data-mv-top]').forEach(btn => {
+ return `
+ <div class="wood-tier">
+ <div class="wood-tier-bay">
+ <div class="wood-plaque">
+ ${getPlaqueDecoSvg(tier.deco)}
+ <div class="wood-plaque-title">${escapeHtml(tier.title).replace(/\n/g, '<br>')}</div>
+ <div class="wood-plaque-stats">📖 ${tier.items.length} bộ · ${chapLabel}</div>
+ <button class="wood-plaque-btn" type="button" data-tier-list="${tIdx}">Xem danh sách ›</button>
+ </div>
+ <div class="wood-spines-row">${spinesHtml}</div>
+ ${getTierRightPropSvg(tier.prop)}
+ ${isLast ? getSleepingCatSvg() : ''}
+ </div>
+ <div class="wood-plank"></div>
+ </div>`;
+ }).join('');
+
+ slot.innerHTML = `
+ <div class="wood-bookcase">
+ ${vineTopRight}
+ ${vineBottomLeft}
+ <div class="wood-cabinet-inner">${tiersHtml}</div>
+ </div>`;
+
+ const itemByKey = new Map(sortedItems.map(it => [it.key, it]));
+ slot.querySelectorAll('[data-wood-key]').forEach(btn => {
  btn.onclick = () => {
- moveShelfItemInVisible(visKeys, Number(btn.dataset.mvTop), 0);
+ const it = itemByKey.get(btn.dataset.woodKey);
+ if (!it) return;
+ if (it.type === 'local') {
+ const pr = getBookProgress(it.data);
+ openBook(it.data.id, pr.chapIdx, pr.scrollPct);
+ } else {
+ const o = it.data;
+ if (o.lastChapUrl) resumeSavedOnlineBook(o.url, o.lastChapUrl, o.title);
+ else openOnlineBookDetail(o.url, o.lastTocPage || 1);
+ }
+ };
+ });
+
+ slot.querySelectorAll('[data-tier-list]').forEach(btn => {
+ btn.onclick = () => {
+ const tier = tiers[Number(btn.dataset.tierList)];
+ if (!tier) return;
+ activeTierGroup = { title: tier.title.replace(/\n/g, ' '), keys: new Set(tier.items.map(x => x.key)) };
+ shelfViewMode = 'cards';
  renderShelf();
  };
  });
- grid.querySelectorAll('[data-mv-up]').forEach(btn => {
- btn.onclick = () => {
- const i = Number(btn.dataset.mvUp);
- moveShelfItemInVisible(visKeys, i, i - 1);
- renderShelf();
- };
- });
- grid.querySelectorAll('[data-mv-dn]').forEach(btn => {
- btn.onclick = () => {
- const i = Number(btn.dataset.mvDn);
- moveShelfItemInVisible(visKeys, i, i + 1);
- renderShelf();
- };
- });
- bindShelfReorderDrag(grid, visKeys);
- return;
  }
 
- grid.innerHTML = sortedItems.map(it => {
+ function updateShelfStatsBar(allItems) {
+ const totalBooks = allItems.length;
+ const totalChapters = allItems.reduce((s, it) => s + (it.chaptersCount || 0), 0);
+ const doneCount = allItems.filter(it => it.done).length;
+ const readingCount = allItems.filter(it => it.started && !it.done).length;
+ if ($('statTotalChapters')) $('statTotalChapters').textContent = totalChapters.toLocaleString('vi-VN');
+ if ($('statTotalBooks')) $('statTotalBooks').textContent = String(totalBooks);
+ if ($('statDoneBooks')) $('statDoneBooks').textContent = String(doneCount);
+ if ($('statReadingBooks')) $('statReadingBooks').textContent = String(readingCount);
+ if ($('statDoneBtn')) $('statDoneBtn').classList.toggle('active-stat', activeProgFilter === 'done');
+ if ($('statReadingBtn')) $('statReadingBtn').classList.toggle('active-stat', activeProgFilter === 'reading');
+ }
+
+ function renderBookCardHtml(it) {
  if (it.type === 'local') {
  const b = it.data;
  const d = it.display;
@@ -4763,9 +5653,10 @@ button, input, textarea, select { font-family: inherit; }
  </div>
  </article>`;
  }
- }).join('');
+ }
 
- grid.querySelectorAll('[data-book-id]').forEach(card => {
+ function bindBookCardsEvents(container) {
+ container.querySelectorAll('[data-book-id]').forEach(card => {
  card.onclick = (e) => {
  if (e.target.closest('[data-pin]') || e.target.closest('[data-edit]')) return;
  const b = books.find(x => x.id === card.dataset.bookId);
@@ -4774,19 +5665,20 @@ button, input, textarea, select { font-family: inherit; }
  openBook(b.id, pr.chapIdx, pr.scrollPct);
  };
  });
- grid.querySelectorAll('[data-pin]').forEach(btn => {
+ container.querySelectorAll('[data-pin]').forEach(btn => {
  btn.onclick = (e) => {
  e.stopPropagation();
  const key = btn.dataset.pin;
  if (pinnedSet.has(key)) pinnedSet.delete(key); else pinnedSet.add(key);
  saveJSON(LS.PINNED, Array.from(pinnedSet));
  renderShelf();
+ if (currentShelfTab === 'reading') renderReadingList();
  };
  });
- grid.querySelectorAll('[data-edit]').forEach(btn => {
+ container.querySelectorAll('[data-edit]').forEach(btn => {
  btn.onclick = (e) => { e.stopPropagation(); openEditModal(btn.dataset.edit); };
  });
- grid.querySelectorAll('[data-online-url]').forEach(card => {
+ container.querySelectorAll('[data-online-url]').forEach(card => {
  card.onclick = (e) => {
  if (e.target.closest('[data-pin]') || e.target.closest('[data-unsave-online]')) return;
  const u = card.dataset.onlineUrl;
@@ -4796,7 +5688,7 @@ button, input, textarea, select { font-family: inherit; }
  else openOnlineBookDetail(o.url, o.lastTocPage || 1);
  };
  });
- grid.querySelectorAll('[data-unsave-online]').forEach(btn => {
+ container.querySelectorAll('[data-unsave-online]').forEach(btn => {
  btn.onclick = (e) => {
  e.stopPropagation();
  const u = btn.dataset.unsaveOnline;
@@ -4805,9 +5697,297 @@ button, input, textarea, select { font-family: inherit; }
  saveJSON(LS.PINNED, Array.from(pinnedSet));
  saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
  renderShelf();
+ if (currentShelfTab === 'reading') renderReadingList();
  showToast('Đã xóa truyện Online khỏi kệ');
  };
  });
+ }
+
+ function renderContinueCardInto(slotEl, slim = false) {
+ if (!slotEl) return;
+ const lastLocalId = localStorage.getItem(LS.LAST_BOOK);
+ const lastOnline = loadJSON(LS.ONLINE_LAST, null);
+ const lastLocalBook = books.find(b => b.id === lastLocalId);
+
+ const localTs = (lastLocalBook && progressMap[lastLocalBook.id] && progressMap[lastLocalBook.id].updatedAt) || 0;
+ const onlineTs = (lastOnline && lastOnline.updatedAt) || 0;
+
+ if (lastOnline && onlineTs > localTs) {
+ const op = onlineProgressMap[lastOnline.bookUrl];
+ const paraNote = (op && op.paraIdx > 0) ? ` · Đ.${op.paraIdx + 1}` : '';
+ const sub = `${lastOnline.chapTitle || 'Đọc dở'}${paraNote}`;
+ slotEl.innerHTML = slim
+ ? `<div class="continue-slim" data-cont-go="online">
+ <div class="continue-slim-info">
+ <span class="continue-slim-tag">Đọc tiếp</span>
+ <span class="continue-slim-title">${escapeHtml(lastOnline.bookTitle)}</span>
+ <span class="continue-slim-sub hide-xs">· ${escapeHtml(sub)}</span>
+ </div>
+ <button class="btn btn-primary btn-sm">Tiếp →</button>
+ </div>`
+ : `<div class="continue-card" data-cont-go="online">
+ <div class="continue-body">
+ <div class="continue-label">Đọc tiếp · Online</div>
+ <div class="continue-title">${escapeHtml(lastOnline.bookTitle)}</div>
+ <div class="continue-sub">${escapeHtml(sub)}</div>
+ </div>
+ <button class="btn btn-primary btn-sm">Tiếp →</button>
+ </div>`;
+ const el = slotEl.querySelector('[data-cont-go]');
+ if (el) el.onclick = () => resumeSavedOnlineBook(lastOnline.bookUrl, lastOnline.chapUrl, lastOnline.bookTitle);
+ } else if (lastLocalBook) {
+ const d = getBookDisplay(lastLocalBook);
+ const pr = getBookProgress(lastLocalBook);
+ const ch = lastLocalBook.chapters[pr.chapIdx];
+ const paraNote = pr.paraIdx > 0 ? ` · Đ.${pr.paraIdx + 1}` : '';
+ const sub = `${ch ? ch.tab : ''}${paraNote} · ${pr.pct}%`;
+ slotEl.innerHTML = slim
+ ? `<div class="continue-slim" data-cont-go="local">
+ <div class="continue-slim-info">
+ <span class="continue-slim-tag">Đọc tiếp</span>
+ <span class="continue-slim-title">${escapeHtml(d.title)}</span>
+ <span class="continue-slim-sub hide-xs">· ${escapeHtml(sub)}</span>
+ </div>
+ <button class="btn btn-primary btn-sm">Tiếp →</button>
+ </div>`
+ : `<div class="continue-card" data-cont-go="local">
+ <div class="continue-body">
+ <div class="continue-label">Đọc tiếp ngay</div>
+ <div class="continue-title">${escapeHtml(d.title)}</div>
+ <div class="continue-sub">${ch ? escapeHtml(ch.title) : ''}${paraNote} · ${pr.pct}%</div>
+ </div>
+ <button class="btn btn-primary btn-sm">Tiếp →</button>
+ </div>`;
+ const el = slotEl.querySelector('[data-cont-go]');
+ if (el) el.onclick = () => openBook(lastLocalBook.id, pr.chapIdx, pr.scrollPct);
+ } else {
+ slotEl.innerHTML = '';
+ }
+ }
+
+ function renderReadingList() {
+ renderContinueCardInto($('rlContinueSlot'), false);
+ const allItems = buildAllShelfItems();
+ const readingItems = sortShelfItems(allItems.filter(it => it.started && !it.done), 'recent');
+ const pinnedItems = sortShelfItems(allItems.filter(it => it.pinned), 'recent');
+
+ $('rlReadingTitle').textContent = `📖 Đang đọc dở (${readingItems.length})`;
+ const rGrid = $('rlReadingGrid');
+ if (!readingItems.length) {
+ rGrid.innerHTML = '<div class="empty-state" style="padding:20px;">Chưa có truyện nào đang đọc dở.</div>';
+ } else {
+ rGrid.innerHTML = readingItems.map(renderBookCardHtml).join('');
+ bindBookCardsEvents(rGrid);
+ }
+
+ $('rlPinnedTitle').textContent = `📌 Đã ghim yêu thích (${pinnedItems.length})`;
+ const pGrid = $('rlPinnedGrid');
+ if (!pinnedItems.length) {
+ pGrid.innerHTML = '<div class="empty-state" style="padding:20px;">Bấm biểu tượng 📌 trên truyện để ghim vào danh sách yêu thích.</div>';
+ } else {
+ pGrid.innerHTML = pinnedItems.map(renderBookCardHtml).join('');
+ bindBookCardsEvents(pGrid);
+ }
+
+ const allQuotes = [];
+ books.forEach(b => {
+ const d = getBookDisplay(b);
+ (bookmarksMap[b.id] || []).forEach(bm => {
+ const ch = b.chapters[bm.chapIdx];
+ allQuotes.push({
+ type: 'local',
+ bookId: b.id,
+ bookTitle: d.title,
+ chapIdx: bm.chapIdx,
+ chapLabel: ch ? ch.tab : ('Chương ' + (bm.chapIdx + 1)),
+ paraIdx: bm.paraIdx,
+ text: bm.text,
+ ts: bm.ts || 0
+ });
+ });
+ });
+ Object.entries(onlineBookmarksMap).forEach(([bUrl, list]) => {
+ const meta = onlineSavedMap[bUrl] || onlineHistory.find(h => h.bookUrl === bUrl);
+ const bTitle = (meta && (meta.title || meta.bookTitle)) || 'Truyện Online';
+ (list || []).forEach(bm => {
+ allQuotes.push({
+ type: 'online',
+ bookUrl: bUrl,
+ bookTitle: bTitle,
+ chapUrl: bm.chapUrl,
+ chapLabel: bm.chapTitle || 'Chương Online',
+ paraIdx: bm.paraIdx,
+ text: bm.text,
+ ts: bm.ts || 0
+ });
+ });
+ });
+ allQuotes.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+ const topQuotes = allQuotes.slice(0, 15);
+ $('rlQuotesTitle').textContent = `★ Trích dẫn đã lưu gần đây (${allQuotes.length})`;
+ const qBox = $('rlQuotesList');
+ if (!topQuotes.length) {
+ qBox.innerHTML = '<div class="empty-state" style="padding:20px;">Chạm đúp vào đoạn văn khi đọc truyện để lưu trích dẫn ★.</div>';
+ } else {
+ qBox.innerHTML = topQuotes.map((q, idx) => `
+ <div class="rl-quote-card" data-rlq="${idx}">
+ <div class="rl-quote-meta">
+ <span>${escapeHtml(q.bookTitle)}</span>
+ <span>${escapeHtml(q.chapLabel)}</span>
+ </div>
+ <div class="rl-quote-body">${escapeHtml(q.text)}</div>
+ </div>`).join('');
+ qBox.querySelectorAll('[data-rlq]').forEach(el => {
+ el.onclick = () => {
+ const q = topQuotes[Number(el.dataset.rlq)];
+ if (!q) return;
+ if (q.type === 'local') {
+ openBook(q.bookId, q.chapIdx, 0);
+ setTimeout(() => {
+ const target = $('chapterBody').querySelector(`[data-para-idx="${q.paraIdx}"]`);
+ if (target) {
+ target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+ target.classList.add('bm-flash');
+ setTimeout(() => target.classList.remove('bm-flash'), 2300);
+ }
+ }, 140);
+ } else {
+ resumeSavedOnlineBook(q.bookUrl, q.chapUrl, q.bookTitle);
+ }
+ };
+ });
+ }
+ }
+
+ function renderShelf() {
+ updateShelfStorageStrip();
+ syncShelfSortUI();
+
+ const allShelfItems = buildAllShelfItems();
+ updateShelfStatsBar(allShelfItems);
+ renderContinueCardInto($('continueSlot'), shelfViewMode === 'wood' && !shelfReorderMode);
+
+ const tagCounts = new Map();
+ allShelfItems.forEach(it => it.tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+ const allTags = ['Tất cả', ...Array.from(tagCounts.keys())];
+ $('tagStrip').innerHTML = allTags.map(t => `<button class="tag-pill ${t === activeTag ? 'active' : ''}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('');
+ $('tagStrip').querySelectorAll('.tag-pill').forEach(btn => {
+ btn.onclick = () => { activeTag = btn.dataset.tag; activeTierGroup = null; renderShelf(); };
+ });
+
+ const q = $('shelfSearch').value.trim().toLowerCase();
+
+ const filtered = allShelfItems.filter(it => {
+ if (activeTierGroup && !activeTierGroup.keys.has(it.key)) return false;
+ if (activeProgFilter === 'local' && it.type !== 'local') return false;
+ if (activeProgFilter === 'online' && it.type !== 'online') return false;
+ if (activeProgFilter === 'reading') {
+ if (!it.started || it.done) return false;
+ }
+ if (activeProgFilter === 'unread') {
+ if (it.type === 'online' || it.started) return false;
+ }
+ if (activeProgFilter === 'done') {
+ if (!it.done) return false;
+ }
+ if (activeTag !== 'Tất cả' && !it.tags.includes(activeTag)) return false;
+ if (q) {
+ const hay = `${it.title} ${it.coupleOrAuthor} ${it.tags.join(' ')} ${it.synopsis}`.toLowerCase();
+ if (!hay.includes(q)) return false;
+ }
+ return true;
+ });
+
+ const sortedItems = sortShelfItems(filtered, shelfSort);
+ const grid = $('bookGrid');
+ const woodSlot = $('woodBookcaseSlot');
+ const returnBar = $('woodReturnBar');
+
+ grid.classList.toggle('is-reordering', shelfReorderMode);
+
+ if (shelfReorderMode) {
+ woodSlot.classList.add('hidden');
+ grid.classList.remove('hidden');
+ if (returnBar) returnBar.classList.add('hidden');
+
+ if (!sortedItems.length) {
+ grid.innerHTML = '<div class="empty-state">Chưa có bộ truyện nào khớp bộ lọc.</div>';
+ return;
+ }
+ const visKeys = sortedItems.map(it => it.key);
+ grid.innerHTML = sortedItems.map((it, idx) => {
+ const accent = it.type === 'local' ? it.display.accent : '#79bc90';
+ const subInfo = it.type === 'local'
+ ? `${escapeHtml(it.display.status)} · ${it.chaptersCount} chương`
+ : `${it.data.fullDownloaded && it.offline && it.offline.count ? 'Đã tải' : 'Online'}${it.chaptersCount ? ` · ${it.chaptersCount} chương` : ''}`;
+ return `
+ <article class="book-card" style="--card-accent:${escapeHtml(accent)}" data-skey="${escapeHtml(it.key)}">
+ <button class="reorder-handle" type="button" title="Giữ và kéo để đổi vị trí">☰</button>
+ <span class="reorder-rank">${idx + 1}</span>
+ <div class="reorder-main">
+ <div class="reorder-title">${escapeHtml(it.title)}</div>
+ <div class="reorder-sub">
+ <span class="accent-dot"></span>
+ <span>${subInfo}</span>
+ </div>
+ </div>
+ <div class="reorder-ctrls">
+ <button class="reorder-btn" data-mv-top="${idx}" ${idx === 0 ? 'disabled' : ''} title="Đưa lên đầu">⤒</button>
+ <button class="reorder-btn" data-mv-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Lên trên">↑</button>
+ <button class="reorder-btn" data-mv-dn="${idx}" ${idx === sortedItems.length - 1 ? 'disabled' : ''} title="Xuống dưới">↓</button>
+ </div>
+ </article>`;
+ }).join('');
+
+ grid.querySelectorAll('[data-mv-top]').forEach(btn => {
+ btn.onclick = () => {
+ moveShelfItemInVisible(visKeys, Number(btn.dataset.mvTop), 0);
+ renderShelf();
+ };
+ });
+ grid.querySelectorAll('[data-mv-up]').forEach(btn => {
+ btn.onclick = () => {
+ const i = Number(btn.dataset.mvUp);
+ moveShelfItemInVisible(visKeys, i, i - 1);
+ renderShelf();
+ };
+ });
+ grid.querySelectorAll('[data-mv-dn]').forEach(btn => {
+ btn.onclick = () => {
+ const i = Number(btn.dataset.mvDn);
+ moveShelfItemInVisible(visKeys, i, i + 1);
+ renderShelf();
+ };
+ });
+ bindShelfReorderDrag(grid, visKeys);
+ return;
+ }
+
+ if (shelfViewMode === 'wood' && !activeTierGroup) {
+ woodSlot.classList.remove('hidden');
+ grid.classList.add('hidden');
+ if (returnBar) returnBar.classList.add('hidden');
+ renderWoodenBookcase(sortedItems);
+ return;
+ }
+
+ woodSlot.classList.add('hidden');
+ grid.classList.remove('hidden');
+ if (returnBar) {
+ returnBar.classList.remove('hidden');
+ $('woodReturnLabel').textContent = activeTierGroup
+ ? `Danh sách: ${activeTierGroup.title} (${sortedItems.length} bộ)`
+ : `Đang xem dạng thẻ chi tiết (${sortedItems.length} bộ)`;
+ $('woodReturnResetBtn').classList.toggle('hidden', !activeTierGroup);
+ }
+
+ if (!sortedItems.length) {
+ grid.innerHTML = '<div class="empty-state">Chưa có bộ truyện nào khớp bộ lọc.<br>Bạn có thể chuyển sang tab <strong>🌐 Kho Online</strong> để tìm thêm truyện mới.</div>';
+ return;
+ }
+
+ grid.innerHTML = sortedItems.map(renderBookCardHtml).join('');
+ bindBookCardsEvents(grid);
  }
  // ==================== EXACT PARAGRAPH POSITION TRACKING & ZERO-JUMP ANCHOR ====================
  function isReaderChromeHidden() {
@@ -7525,6 +8705,46 @@ button, input, textarea, select { font-family: inherit; }
  // ==================== EVENT BINDINGS ====================
  $('modeShelfBtn').onclick = () => switchShelfMode('shelf');
  $('modeOnlineBtn').onclick = () => switchShelfMode('online');
+ $('modeReadingListBtn').onclick = () => switchShelfMode('reading');
+ $('quickThemeBtn').onclick = () => {
+ const isLightish = (settings.theme === 'sepia' || settings.theme === 'light');
+ settings.theme = isLightish ? 'dark' : 'sepia';
+ applySettings();
+ showToast(isLightish ? '🌙 Đã chuyển sang nền Tối' : '🪵 Đã chuyển sang Kệ gỗ Giấy ấm');
+ };
+ $('shelfFilterToggleBtn').onclick = () => {
+ const box = $('shelfExtraTools');
+ const open = box.classList.toggle('hidden');
+ $('shelfFilterToggleBtn').classList.toggle('active', !open);
+ };
+ $('shelfViewToggle').querySelectorAll('.shelf-view-btn').forEach(btn => {
+ btn.onclick = () => {
+ shelfViewMode = btn.dataset.sview;
+ activeTierGroup = null;
+ localStorage.setItem(LS.SHELF_VIEW, shelfViewMode);
+ renderShelf();
+ };
+ });
+ $('woodReturnBtn').onclick = () => {
+ activeTierGroup = null;
+ shelfViewMode = 'wood';
+ localStorage.setItem(LS.SHELF_VIEW, 'wood');
+ renderShelf();
+ };
+ $('woodReturnResetBtn').onclick = () => {
+ activeTierGroup = null;
+ renderShelf();
+ };
+ const setProgFilter = (pf) => {
+ activeProgFilter = (activeProgFilter === pf && pf !== 'all') ? 'all' : pf;
+ activeTierGroup = null;
+ $('progFilterRow').querySelectorAll('.pf-pill').forEach(p => p.classList.toggle('active', p.dataset.pf === activeProgFilter));
+ renderShelf();
+ };
+ $('statTotalChapBtn').onclick = () => setProgFilter('all');
+ $('statTotalBooksBtn').onclick = () => setProgFilter('all');
+ $('statDoneBtn').onclick = () => setProgFilter('done');
+ $('statReadingBtn').onclick = () => setProgFilter('reading');
  $('clearOnlineHistoryBtn').onclick = () => {
  onlineHistory = [];
  saveJSON(LS.ONLINE_HISTORY, onlineHistory);
@@ -7736,7 +8956,8 @@ button, input, textarea, select { font-family: inherit; }
  location.replace(base + '?v=' + remoteVer.replace(/[^0-9a-z]/gi, ''));
  }, 450);
  } else {
- showToast(`✨ Đã có bản web mới ${remoteVer} — bấm nút ↻ để cập nhật ngay!`);
+ if ($('updatePingDot')) $('updatePingDot').classList.remove('hidden');
+ showToast(`✨ Đã có bản web mới ${remoteVer} — bấm biểu tượng chuông 🔔 để cập nhật ngay!`);
  }
  return true;
  }
@@ -7749,7 +8970,7 @@ button, input, textarea, select { font-family: inherit; }
  };
  $('importBtn').onclick = () => $('fileInput').click();
  $('settingsBtn').onclick = () => { renderManageModalContent(); openModal('settingsModal'); };
- $('shelfSearch').oninput = renderShelf;
+ $('shelfSearch').oninput = () => { activeTierGroup = null; renderShelf(); };
  $('shelfSortSelect').onchange = (e) => {
  const prevSort = shelfSort;
  shelfSort = e.target.value;
