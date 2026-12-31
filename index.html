@@ -282,6 +282,75 @@ button, input, textarea, select { font-family: inherit; }
 .tag-pill:hover { background: var(--surface-2); color: var(--text); }
 .tag-pill.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 
+/* Shelf Sort & Custom Reorder (v10.5) */
+.shelf-sort-row {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+ padding-top: 2px;
+}
+.shelf-sort-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.shelf-sort-label { font-size: 11.5px; color: var(--text-subtle); white-space: nowrap; }
+.shelf-sort-select {
+ flex: 0 1 195px; min-width: 132px; max-width: 100%;
+ padding: 6px 10px; border-radius: 10px;
+ border: 1px solid var(--border); background: var(--surface); color: var(--text);
+ font-size: 12.5px; font-weight: 500; outline: none; cursor: pointer;
+ transition: border-color 0.16s, box-shadow 0.16s;
+}
+.shelf-sort-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.reorder-banner {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+ background: var(--accent-soft); border: 1px solid rgba(207, 169, 122, 0.35);
+ border-radius: 13px; padding: 9px 12px; margin-bottom: 12px;
+ font-size: 12px; color: var(--text);
+ animation: fadeSlideIn 0.16s var(--ease);
+}
+.reorder-banner-text { color: var(--text); line-height: 1.4; flex: 1; min-width: 160px; }
+.reorder-banner-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+.book-grid.is-reordering { grid-template-columns: 1fr; gap: 8px; }
+.book-grid.is-reordering .book-card {
+ flex-direction: row; align-items: center; gap: 10px;
+ padding: 10px 12px; cursor: default; transform: none;
+ user-select: none; -webkit-user-select: none;
+}
+.book-grid.is-reordering .book-card:hover { transform: none; }
+.book-grid.is-reordering .book-card.is-dragging {
+ border-color: var(--accent); box-shadow: var(--shadow-lg);
+ background: var(--surface-2); z-index: 10; opacity: 0.96;
+}
+.reorder-handle {
+ width: 34px; height: 38px; border-radius: 10px; flex-shrink: 0;
+ background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+ display: inline-flex; align-items: center; justify-content: center;
+ font-size: 16px; cursor: grab; touch-action: none;
+ transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.reorder-handle:active { cursor: grabbing; background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.reorder-rank {
+ font-size: 11px; font-weight: 700; color: var(--accent);
+ min-width: 20px; text-align: center; flex-shrink: 0;
+}
+.reorder-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.reorder-title {
+ font-family: var(--font-reading); font-size: 14.5px; font-weight: 700; color: var(--text);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reorder-sub {
+ font-size: 11.5px; color: var(--text-muted);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+ display: flex; align-items: center; gap: 5px;
+}
+.reorder-ctrls { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.reorder-btn {
+ border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+ width: 31px; height: 31px; border-radius: 9px; font-size: 13px; font-weight: 700;
+ cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+ transition: background 0.14s, color 0.14s, border-color 0.14s, transform 0.1s;
+}
+.reorder-btn:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.reorder-btn:active:not(:disabled) { transform: scale(0.92); }
+.reorder-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+
 /* Online Recent History Strip */
 .history-section { margin-bottom: 18px; }
 .history-head {
@@ -1272,6 +1341,28 @@ button, input, textarea, select { font-family: inherit; }
  <button class="pf-pill" data-pf="online">🌐 Online đã lưu</button>
  </div>
  <div class="tag-strip" id="tagStrip"></div>
+ <div class="shelf-sort-row" id="shelfSortRow">
+ <div class="shelf-sort-left">
+ <span class="shelf-sort-label">Sắp xếp:</span>
+ <select class="shelf-sort-select" id="shelfSortSelect" aria-label="Sắp xếp truyện trong kệ">
+ <option value="newest">Mới thêm</option>
+ <option value="recent">Đọc gần đây</option>
+ <option value="custom">Tự xếp (thủ công)</option>
+ <option value="title_asc">Tên A → Z</option>
+ <option value="title_desc">Tên Z → A</option>
+ <option value="progress_desc">Tiến độ cao → thấp</option>
+ <option value="chapters_desc">Nhiều chương nhất</option>
+ </select>
+ </div>
+ <button class="btn btn-sm" id="shelfReorderBtn" title="Kéo thả hoặc bấm ↑ ↓ để tự xếp thứ tự truyện">↕ Tự xếp</button>
+ </div>
+ </div>
+ <div class="reorder-banner hidden" id="shelfReorderBanner">
+ <span class="reorder-banner-text">Kéo tay cầm <strong>☰</strong> hoặc bấm <strong>⤒ ↑ ↓</strong> để đổi vị trí truyện trên kệ.</span>
+ <div class="reorder-banner-btns">
+ <button class="btn btn-sm" id="shelfResetOrderBtn" title="Sắp lại theo mặc định mới nhất">Đặt lại</button>
+ <button class="btn btn-sm btn-primary" id="shelfReorderDoneBtn">✓ Xong</button>
+ </div>
  </div>
  <div class="book-grid" id="bookGrid"></div>
  </main>
@@ -1602,7 +1693,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v10.4)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v10.5)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -1827,7 +1918,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v10.4)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v10.5)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -1864,7 +1955,7 @@ button, input, textarea, select { font-family: inherit; }
 
 <script>
 (() => {
- const APP_VERSION = 'v10.4';
+ const APP_VERSION = 'v10.5';
  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2Hf4S1QdwdKz3QkTPbzaP162e50cWUuOGM2yHLjsSG7qHeDs0-r7UWgcxWjO5HkPMIg/exec";
  const DEFAULT_GENRES = [
  { slug: 'ngon-tinh', name: 'Ngôn Tình', icon: '💕' },
@@ -1938,7 +2029,9 @@ button, input, textarea, select { font-family: inherit; }
  ONLINE_BROWSE: 'tt_v8_online_browse',
  ONLINE_SEARCH_HIST: 'tt_v10_search_hist',
  ONLINE_VIEW_MODE: 'tt_v10_online_view',
- TASTE_PROFILE: 'tt_v10_taste'
+ TASTE_PROFILE: 'tt_v10_taste',
+ SHELF_SORT: 'tt_v10_shelf_sort',
+ SHELF_ORDER: 'tt_v10_shelf_order'
  };
  const DEFAULT_TASTE_PROFILE = {
  genres: ['ngon-tinh', 'do-thi', 'co-dai'],
@@ -2043,6 +2136,10 @@ button, input, textarea, select { font-family: inherit; }
 
  let activeTag = 'Tất cả';
  let activeProgFilter = 'all';
+ let shelfSort = localStorage.getItem(LS.SHELF_SORT) || 'newest';
+ let shelfOrder = loadJSON(LS.SHELF_ORDER, []);
+ if (!Array.isArray(shelfOrder)) shelfOrder = [];
+ let shelfReorderMode = false;
  let editingBookId = null;
  let editStatusVal = 'Hoàn thành';
  let editColorVal = '#c9a87c';
@@ -2981,6 +3078,7 @@ button, input, textarea, select { font-family: inherit; }
 
  function switchShelfMode(mode) {
  const isOnline = mode === 'online';
+ if (isOnline && shelfReorderMode) { shelfReorderMode = false; }
  $('modeShelfBtn').classList.toggle('active', !isOnline);
  $('modeOnlineBtn').classList.toggle('active', isOnline);
  $('myShelfPanel').classList.toggle('hidden', isOnline);
@@ -4259,8 +4357,221 @@ button, input, textarea, select { font-family: inherit; }
  };
  }
 
+ function getShelfItemKey(type, idOrUrl) {
+ return type === 'online' ? ('online:' + idOrUrl) : String(idOrUrl);
+ }
+
+ function buildAllShelfItems() {
+ const items = [];
+ books.forEach(b => {
+ const d = getBookDisplay(b);
+ const pr = getBookProgress(b);
+ const pRec = progressMap[b.id];
+ const key = getShelfItemKey('local', b.id);
+ items.push({
+ type: 'local',
+ key,
+ id: b.id,
+ data: b,
+ display: d,
+ progress: pr,
+ title: d.title || '',
+ coupleOrAuthor: d.couple || d.author || '',
+ tags: d.tags || [],
+ synopsis: d.synopsis || '',
+ pinned: pinnedSet.has(key),
+ addedTs: b.lastModified || 0,
+ readTs: (pRec && pRec.updatedAt) || 0,
+ pct: pr.pct || 0,
+ chaptersCount: (b.chapters && b.chapters.length) || 0,
+ started: pr.started,
+ done: pr.done
+ });
+ });
+ Object.values(onlineSavedMap).forEach(o => {
+ if (!o || !o.url) return;
+ const key = getShelfItemKey('online', o.url);
+ const op = onlineProgressMap[o.url];
+ const off = offlineStatsCache.byBook[o.url];
+ const readCount = (op && Array.isArray(op.readUrls)) ? op.readUrls.length : 0;
+ const totalCh = o.totalChapters || (off ? off.count : 0) || 0;
+ const pct = totalCh > 0 ? Math.min(100, Math.round((readCount / totalCh) * 100)) : ((op && op.scrollPct) ? op.scrollPct : 0);
+ items.push({
+ type: 'online',
+ key,
+ url: o.url,
+ data: o,
+ offline: off,
+ title: o.title || '',
+ coupleOrAuthor: o.author || '',
+ tags: o.genres || [],
+ synopsis: o.synopsis || '',
+ pinned: pinnedSet.has(key),
+ addedTs: o.updatedAt || 0,
+ readTs: Math.max((op && op.updatedAt) || 0, o.updatedAt || 0),
+ pct,
+ chaptersCount: totalCh,
+ started: readCount > 0 || !!(op && op.chapUrl),
+ done: totalCh > 0 && readCount >= totalCh
+ });
+ });
+ return items;
+ }
+
+ function sortShelfItems(items, mode) {
+ const orderIdx = new Map();
+ shelfOrder.forEach((k, i) => orderIdx.set(k, i));
+
+ return items.slice().sort((a, b) => {
+ if (mode === 'custom') {
+ const ai = orderIdx.has(a.key) ? orderIdx.get(a.key) : 1e9;
+ const bi = orderIdx.has(b.key) ? orderIdx.get(b.key) : 1e9;
+ if (ai !== bi) return ai - bi;
+ return (b.addedTs || 0) - (a.addedTs || 0);
+ }
+ const ap = a.pinned ? 1 : 0;
+ const bp = b.pinned ? 1 : 0;
+ if (ap !== bp) return bp - ap;
+
+ if (mode === 'recent') {
+ const ar = a.readTs || a.addedTs || 0;
+ const br = b.readTs || b.addedTs || 0;
+ if (ar !== br) return br - ar;
+ } else if (mode === 'title_asc') {
+ const cmp = a.title.localeCompare(b.title, 'vi', { sensitivity: 'base' });
+ if (cmp !== 0) return cmp;
+ } else if (mode === 'title_desc') {
+ const cmp = b.title.localeCompare(a.title, 'vi', { sensitivity: 'base' });
+ if (cmp !== 0) return cmp;
+ } else if (mode === 'progress_desc') {
+ if (b.pct !== a.pct) return b.pct - a.pct;
+ if ((b.started ? 1 : 0) !== (a.started ? 1 : 0)) return (b.started ? 1 : 0) - (a.started ? 1 : 0);
+ } else if (mode === 'chapters_desc') {
+ if (b.chaptersCount !== a.chaptersCount) return b.chaptersCount - a.chaptersCount;
+ }
+ return (b.addedTs || 0) - (a.addedTs || 0);
+ });
+ }
+
+ function syncShelfOrderWithCurrent(seedMode) {
+ const allItems = buildAllShelfItems();
+ const validSet = new Set(allItems.map(it => it.key));
+ shelfOrder = shelfOrder.filter(k => validSet.has(k));
+ const existingSet = new Set(shelfOrder);
+ const missing = allItems.filter(it => !existingSet.has(it.key));
+ if (missing.length) {
+ const sortedMissing = sortShelfItems(missing, seedMode || (shelfSort === 'custom' ? 'newest' : shelfSort));
+ sortedMissing.forEach(it => shelfOrder.push(it.key));
+ }
+ saveJSON(LS.SHELF_ORDER, shelfOrder);
+ }
+
+ function moveShelfItemInVisible(visibleKeys, fromIdx, toIdx) {
+ if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= visibleKeys.length || toIdx >= visibleKeys.length) return;
+ syncShelfOrderWithCurrent('newest');
+ const fromKey = visibleKeys[fromIdx];
+ const targetKey = visibleKeys[toIdx];
+ const fullFrom = shelfOrder.indexOf(fromKey);
+ const fullTarget = shelfOrder.indexOf(targetKey);
+ if (fullFrom === -1 || fullTarget === -1) return;
+ shelfOrder.splice(fullFrom, 1);
+ const newTarget = shelfOrder.indexOf(targetKey);
+ const insertPos = fromIdx < toIdx ? newTarget + 1 : newTarget;
+ shelfOrder.splice(insertPos, 0, fromKey);
+ shelfSort = 'custom';
+ localStorage.setItem(LS.SHELF_SORT, shelfSort);
+ saveJSON(LS.SHELF_ORDER, shelfOrder);
+ }
+
+ function bindShelfReorderDrag(grid, visibleKeys) {
+ let dragCard = null;
+ let dragKey = '';
+ let activePointerId = null;
+
+ const updateRanks = () => {
+ grid.querySelectorAll('.book-card[data-skey]').forEach((c, i) => {
+ const rk = c.querySelector('.reorder-rank');
+ if (rk) rk.textContent = String(i + 1);
+ });
+ };
+
+ const finishDrag = () => {
+ if (!dragCard) return;
+ dragCard.classList.remove('is-dragging');
+ const newVisibleOrder = Array.from(grid.querySelectorAll('.book-card[data-skey]')).map(c => c.dataset.skey);
+ syncShelfOrderWithCurrent('newest');
+ const visSet = new Set(newVisibleOrder);
+ let ptr = 0;
+ shelfOrder = shelfOrder.map(k => (visSet.has(k) ? newVisibleOrder[ptr++] : k));
+ shelfSort = 'custom';
+ localStorage.setItem(LS.SHELF_SORT, shelfSort);
+ saveJSON(LS.SHELF_ORDER, shelfOrder);
+ dragCard = null;
+ dragKey = '';
+ activePointerId = null;
+ renderShelf();
+ };
+
+ grid.querySelectorAll('.reorder-handle').forEach(handle => {
+ handle.addEventListener('pointerdown', (e) => {
+ const card = handle.closest('.book-card[data-skey]');
+ if (!card) return;
+ e.preventDefault();
+ dragCard = card;
+ dragKey = card.dataset.skey;
+ activePointerId = e.pointerId;
+ card.classList.add('is-dragging');
+ try { handle.setPointerCapture(e.pointerId); } catch {}
+ });
+
+ handle.addEventListener('pointermove', (e) => {
+ if (!dragCard || e.pointerId !== activePointerId) return;
+ e.preventDefault();
+ const y = e.clientY;
+ if (y < 90) window.scrollBy(0, -14);
+ else if (y > window.innerHeight - 90) window.scrollBy(0, 14);
+
+ const siblings = Array.from(grid.querySelectorAll('.book-card[data-skey]'));
+ for (const sib of siblings) {
+ if (sib === dragCard) continue;
+ const rect = sib.getBoundingClientRect();
+ const mid = rect.top + rect.height / 2;
+ if (y < mid && dragCard.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_PRECEDING) {
+ grid.insertBefore(dragCard, sib);
+ updateRanks();
+ break;
+ } else if (y > mid && dragCard.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING) {
+ grid.insertBefore(dragCard, sib.nextSibling);
+ updateRanks();
+ break;
+ }
+ }
+ });
+
+ handle.addEventListener('pointerup', (e) => {
+ if (e.pointerId === activePointerId) finishDrag();
+ });
+ handle.addEventListener('pointercancel', (e) => {
+ if (e.pointerId === activePointerId) finishDrag();
+ });
+ });
+ }
+
+ function syncShelfSortUI() {
+ const sel = $('shelfSortSelect');
+ if (sel) sel.value = shelfSort;
+ const btn = $('shelfReorderBtn');
+ if (btn) {
+ btn.textContent = shelfReorderMode ? '✓ Xong' : '↕ Tự xếp';
+ btn.classList.toggle('btn-primary', shelfReorderMode);
+ }
+ const banner = $('shelfReorderBanner');
+ if (banner) banner.classList.toggle('hidden', !shelfReorderMode);
+ }
+
  function renderShelf() {
  updateShelfStorageStrip();
+ syncShelfSortUI();
  const lastLocalId = localStorage.getItem(LS.LAST_BOOK);
  const lastOnline = loadJSON(LS.ONLINE_LAST, null);
  const lastLocalBook = books.find(b => b.id === lastLocalId);
@@ -4301,11 +4612,10 @@ button, input, textarea, select { font-family: inherit; }
  contSlot.innerHTML = '';
  }
 
- const savedOnlineList = Object.values(onlineSavedMap);
+ const allShelfItems = buildAllShelfItems();
 
  const tagCounts = new Map();
- books.forEach(b => getBookDisplay(b).tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
- savedOnlineList.forEach(o => (o.genres || []).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
+ allShelfItems.forEach(it => it.tags.forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
  const allTags = ['Tất cả', ...Array.from(tagCounts.keys())];
  $('tagStrip').innerHTML = allTags.map(t => `<button class="tag-pill ${t === activeTag ? 'active' : ''}" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('');
  $('tagStrip').querySelectorAll('.tag-pill').forEach(btn => {
@@ -4314,50 +4624,96 @@ button, input, textarea, select { font-family: inherit; }
 
  const q = $('shelfSearch').value.trim().toLowerCase();
 
- const filteredLocal = activeProgFilter === 'online' ? [] : books.filter(b => {
- const d = getBookDisplay(b);
- const pr = getBookProgress(b);
- if (activeProgFilter === 'reading' && (!pr.started || pr.done)) return false;
- if (activeProgFilter === 'unread' && pr.started) return false;
- if (activeProgFilter === 'done' && !pr.done) return false;
- if (activeTag !== 'Tất cả' && !d.tags.includes(activeTag)) return false;
+ const filtered = allShelfItems.filter(it => {
+ if (activeProgFilter === 'local' && it.type !== 'local') return false;
+ if (activeProgFilter === 'online' && it.type !== 'online') return false;
+ if (activeProgFilter === 'reading') {
+ if (it.type === 'local' && (!it.started || it.done)) return false;
+ }
+ if (activeProgFilter === 'unread') {
+ if (it.type === 'online' || it.started) return false;
+ }
+ if (activeProgFilter === 'done') {
+ if (it.type === 'online' || !it.done) return false;
+ }
+ if (activeTag !== 'Tất cả' && !it.tags.includes(activeTag)) return false;
  if (q) {
- const hay = `${d.title} ${d.couple} ${d.tags.join(' ')} ${d.synopsis}`.toLowerCase();
+ const hay = `${it.title} ${it.coupleOrAuthor} ${it.tags.join(' ')} ${it.synopsis}`.toLowerCase();
  if (!hay.includes(q)) return false;
  }
  return true;
- }).sort((a, b) => {
- const ap = pinnedSet.has(a.id) ? 1 : 0;
- const bp = pinnedSet.has(b.id) ? 1 : 0;
- if (ap !== bp) return bp - ap;
- return (b.lastModified || 0) - (a.lastModified || 0);
  });
 
- const filteredOnline = (activeProgFilter === 'local' || activeProgFilter === 'unread' || activeProgFilter === 'done') ? [] : savedOnlineList.filter(o => {
- if (activeTag !== 'Tất cả' && !(o.genres || []).includes(activeTag)) return false;
- if (q) {
- const hay = `${o.title} ${o.author} ${(o.genres || []).join(' ')} ${o.synopsis}`.toLowerCase();
- if (!hay.includes(q)) return false;
- }
- return true;
- }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-
+ const sortedItems = sortShelfItems(filtered, shelfSort);
  const grid = $('bookGrid');
- if (!filteredLocal.length && !filteredOnline.length) {
+ grid.classList.toggle('is-reordering', shelfReorderMode);
+
+ if (!sortedItems.length) {
  grid.innerHTML = '<div class="empty-state">Chưa có bộ truyện nào khớp bộ lọc.<br>Bạn có thể chuyển sang tab <strong>🌐 Kho truyện Online</strong> để tìm thêm truyện mới.</div>';
  return;
  }
 
- const localCards = filteredLocal.map(b => {
- const d = getBookDisplay(b);
- const pr = getBookProgress(b);
- const isPin = pinnedSet.has(b.id);
+ if (shelfReorderMode) {
+ const visKeys = sortedItems.map(it => it.key);
+ grid.innerHTML = sortedItems.map((it, idx) => {
+ const accent = it.type === 'local' ? it.display.accent : '#79bc90';
+ const subInfo = it.type === 'local'
+ ? `${escapeHtml(it.display.status)} · ${it.chaptersCount} chương`
+ : `${it.data.fullDownloaded && it.offline && it.offline.count ? 'Đã tải' : 'Online'}${it.chaptersCount ? ` · ${it.chaptersCount} chương` : ''}`;
  return `
- <article class="book-card ${isPin ? 'is-pinned' : ''}" style="--card-accent:${escapeHtml(d.accent)}" data-book-id="${escapeHtml(b.id)}">
+ <article class="book-card" style="--card-accent:${escapeHtml(accent)}" data-skey="${escapeHtml(it.key)}">
+ <button class="reorder-handle" type="button" title="Giữ và kéo để đổi vị trí">☰</button>
+ <span class="reorder-rank">${idx + 1}</span>
+ <div class="reorder-main">
+ <div class="reorder-title">${escapeHtml(it.title)}</div>
+ <div class="reorder-sub">
+ <span class="accent-dot"></span>
+ <span>${subInfo}</span>
+ </div>
+ </div>
+ <div class="reorder-ctrls">
+ <button class="reorder-btn" data-mv-top="${idx}" ${idx === 0 ? 'disabled' : ''} title="Đưa lên đầu">⤒</button>
+ <button class="reorder-btn" data-mv-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Lên trên">↑</button>
+ <button class="reorder-btn" data-mv-dn="${idx}" ${idx === sortedItems.length - 1 ? 'disabled' : ''} title="Xuống dưới">↓</button>
+ </div>
+ </article>`;
+ }).join('');
+
+ grid.querySelectorAll('[data-mv-top]').forEach(btn => {
+ btn.onclick = () => {
+ moveShelfItemInVisible(visKeys, Number(btn.dataset.mvTop), 0);
+ renderShelf();
+ };
+ });
+ grid.querySelectorAll('[data-mv-up]').forEach(btn => {
+ btn.onclick = () => {
+ const i = Number(btn.dataset.mvUp);
+ moveShelfItemInVisible(visKeys, i, i - 1);
+ renderShelf();
+ };
+ });
+ grid.querySelectorAll('[data-mv-dn]').forEach(btn => {
+ btn.onclick = () => {
+ const i = Number(btn.dataset.mvDn);
+ moveShelfItemInVisible(visKeys, i, i + 1);
+ renderShelf();
+ };
+ });
+ bindShelfReorderDrag(grid, visKeys);
+ return;
+ }
+
+ grid.innerHTML = sortedItems.map(it => {
+ if (it.type === 'local') {
+ const b = it.data;
+ const d = it.display;
+ const pr = it.progress;
+ return `
+ <article class="book-card ${it.pinned ? 'is-pinned' : ''}" style="--card-accent:${escapeHtml(d.accent)}" data-book-id="${escapeHtml(b.id)}">
  <div class="book-head">
  <div class="book-title">${escapeHtml(d.title)}</div>
  <div class="book-head-right">
- <button class="card-icon-btn ${isPin ? 'pinned' : ''}" data-pin="${escapeHtml(b.id)}" title="Ghim lên đầu">📌</button>
+ <button class="card-icon-btn ${it.pinned ? 'pinned' : ''}" data-pin="${escapeHtml(it.key)}" title="Ghim lên đầu">📌</button>
  <button class="card-icon-btn" data-edit="${escapeHtml(b.id)}" title="Sửa thông tin">✎</button>
  </div>
  </div>
@@ -4376,18 +4732,18 @@ button, input, textarea, select { font-family: inherit; }
  <div class="prog-track"><div class="prog-fill" style="width:${pr.pct}%"></div></div>
  </div>
  </article>`;
- }).join('');
-
- const onlineCards = filteredOnline.map(o => {
- const off = offlineStatsCache.byBook[o.url];
+ } else {
+ const o = it.data;
+ const off = it.offline;
  const offBadge = (off && off.count)
  ? `<span class="status-badge offline-pill">📥 ${o.fullDownloaded ? 'Trọn bộ · ' : ''}${off.count}C</span>`
  : '';
  return `
- <article class="book-card" style="--card-accent:#79bc90" data-online-url="${escapeHtml(o.url)}">
+ <article class="book-card ${it.pinned ? 'is-pinned' : ''}" style="--card-accent:#79bc90" data-online-url="${escapeHtml(o.url)}">
  <div class="book-head">
  <div class="book-title">${escapeHtml(o.title)}</div>
  <div class="book-head-right">
+ <button class="card-icon-btn ${it.pinned ? 'pinned' : ''}" data-pin="${escapeHtml(it.key)}" title="Ghim lên đầu">📌</button>
  <button class="card-icon-btn" data-unsave-online="${escapeHtml(o.url)}" title="Bỏ lưu khỏi kệ">✕</button>
  </div>
  </div>
@@ -4406,9 +4762,8 @@ button, input, textarea, select { font-family: inherit; }
  </div>
  </div>
  </article>`;
+ }
  }).join('');
-
- grid.innerHTML = localCards + onlineCards;
 
  grid.querySelectorAll('[data-book-id]').forEach(card => {
  card.onclick = (e) => {
@@ -4422,8 +4777,8 @@ button, input, textarea, select { font-family: inherit; }
  grid.querySelectorAll('[data-pin]').forEach(btn => {
  btn.onclick = (e) => {
  e.stopPropagation();
- const id = btn.dataset.pin;
- if (pinnedSet.has(id)) pinnedSet.delete(id); else pinnedSet.add(id);
+ const key = btn.dataset.pin;
+ if (pinnedSet.has(key)) pinnedSet.delete(key); else pinnedSet.add(key);
  saveJSON(LS.PINNED, Array.from(pinnedSet));
  renderShelf();
  };
@@ -4433,7 +4788,7 @@ button, input, textarea, select { font-family: inherit; }
  });
  grid.querySelectorAll('[data-online-url]').forEach(card => {
  card.onclick = (e) => {
- if (e.target.closest('[data-unsave-online]')) return;
+ if (e.target.closest('[data-pin]') || e.target.closest('[data-unsave-online]')) return;
  const u = card.dataset.onlineUrl;
  const o = onlineSavedMap[u];
  if (!o) return;
@@ -4446,6 +4801,8 @@ button, input, textarea, select { font-family: inherit; }
  e.stopPropagation();
  const u = btn.dataset.unsaveOnline;
  delete onlineSavedMap[u];
+ pinnedSet.delete(getShelfItemKey('online', u));
+ saveJSON(LS.PINNED, Array.from(pinnedSet));
  saveJSON(LS.ONLINE_SAVED, onlineSavedMap);
  renderShelf();
  showToast('Đã xóa truyện Online khỏi kệ');
@@ -7393,6 +7750,43 @@ button, input, textarea, select { font-family: inherit; }
  $('importBtn').onclick = () => $('fileInput').click();
  $('settingsBtn').onclick = () => { renderManageModalContent(); openModal('settingsModal'); };
  $('shelfSearch').oninput = renderShelf;
+ $('shelfSortSelect').onchange = (e) => {
+ const prevSort = shelfSort;
+ shelfSort = e.target.value;
+ localStorage.setItem(LS.SHELF_SORT, shelfSort);
+ if (shelfSort === 'custom') {
+ syncShelfOrderWithCurrent(prevSort);
+ } else {
+ shelfReorderMode = false;
+ }
+ renderShelf();
+ };
+ const toggleShelfReorder = () => {
+ if (!shelfReorderMode) {
+ syncShelfOrderWithCurrent(shelfSort === 'custom' ? 'newest' : shelfSort);
+ shelfSort = 'custom';
+ localStorage.setItem(LS.SHELF_SORT, shelfSort);
+ shelfReorderMode = true;
+ showToast('Kéo ☰ hoặc bấm ⤒ ↑ ↓ để sắp xếp kệ');
+ } else {
+ shelfReorderMode = false;
+ showToast('✓ Đã lưu thứ tự kệ truyện');
+ }
+ renderShelf();
+ };
+ $('shelfReorderBtn').onclick = toggleShelfReorder;
+ $('shelfReorderDoneBtn').onclick = () => {
+ shelfReorderMode = false;
+ renderShelf();
+ showToast('✓ Đã lưu thứ tự kệ truyện');
+ };
+ $('shelfResetOrderBtn').onclick = () => {
+ shelfOrder = [];
+ saveJSON(LS.SHELF_ORDER, shelfOrder);
+ syncShelfOrderWithCurrent('newest');
+ renderShelf();
+ showToast('Đã đặt lại thứ tự mặc định');
+ };
  $('progFilterRow').querySelectorAll('.pf-pill').forEach(btn => {
  btn.onclick = () => {
  activeProgFilter = btn.dataset.pf;
@@ -7432,7 +7826,9 @@ button, input, textarea, select { font-family: inherit; }
  metaOverrides,
  pinned: Array.from(pinnedSet),
  onlineSavedMap,
- tasteProfile
+ tasteProfile,
+ shelfSort,
+ shelfOrder
  }, 'tu-truyen-backup.json');
  showToast('Đã tải tệp sao lưu');
  };
@@ -7452,6 +7848,8 @@ button, input, textarea, select { font-family: inherit; }
  if (d.pinned) { pinnedSet = new Set(d.pinned); saveJSON(LS.PINNED, d.pinned); }
  if (d.onlineSavedMap) { onlineSavedMap = d.onlineSavedMap; saveJSON(LS.ONLINE_SAVED, onlineSavedMap); }
  if (d.tasteProfile) { tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, d.tasteProfile); saveJSON(LS.TASTE_PROFILE, tasteProfile); }
+ if (d.shelfSort) { shelfSort = d.shelfSort; localStorage.setItem(LS.SHELF_SORT, shelfSort); }
+ if (Array.isArray(d.shelfOrder)) { shelfOrder = d.shelfOrder; saveJSON(LS.SHELF_ORDER, shelfOrder); }
  renderOnlineHistory();
  renderShelf();
  showToast('Đã khôi phục sao lưu thành công');
