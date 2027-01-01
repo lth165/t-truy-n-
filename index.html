@@ -938,6 +938,39 @@ button, input, textarea, select { font-family: inherit; }
  border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; line-height: 1.45;
 }
 
+
+/* ==================== v11.2 LOCAL BOOK INTRO SHEET ==================== */
+.detail-hero-spine-cover {
+ position: relative; width: 92px; aspect-ratio: 2 / 3; border-radius: 10px 10px 6px 6px;
+ overflow: hidden; flex-shrink: 0;
+ display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+ text-align: center; border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-md), inset 3px 0 6px rgba(255, 255, 255, 0.42), inset -3px 0 6px rgba(46, 22, 6, 0.24);
+}
+.detail-hero-spine-cover .wood-spine-title-wrap { padding: 13px 6px 4px; }
+.detail-hero-spine-cover .wood-spine-title { font-size: 12px; -webkit-line-clamp: 5; line-height: 1.24; }
+.detail-hero-spine-cover .wood-spine-badge { font-size: 10px; min-width: 44px; margin-bottom: 8px; padding: 2px 6px; }
+.detail-prog-card {
+ background: var(--surface-2); border: 1px solid var(--border);
+ border-radius: 14px; padding: 11px 13px;
+ display: flex; flex-direction: column; gap: 7px;
+}
+.detail-prog-head {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ font-size: 12px; color: var(--text-muted);
+}
+.detail-prog-head strong { color: var(--accent); font-weight: 700; }
+.detail-toc-filter {
+ flex: 1; min-width: 110px; padding: 5px 9px; border-radius: 8px;
+ border: 1px solid var(--border); background: var(--bg); color: var(--text);
+ font-size: 12px; outline: none;
+}
+.detail-toc-filter:focus { border-color: var(--accent); }
+.online-toc-btn.is-current {
+ background: var(--accent-soft); color: var(--accent); font-weight: 600;
+ border-color: rgba(207, 169, 122, 0.32);
+}
+
 /* Online Recent History Strip */
 .history-section { margin-bottom: 18px; }
 .history-head {
@@ -1932,7 +1965,7 @@ button, input, textarea, select { font-family: inherit; }
  </svg>
  </span>
  <h1>Tủ Truyện</h1>
- <span class="ver-pill" id="headerVerPill">v11.1</span>
+ <span class="ver-pill" id="headerVerPill">v11.2</span>
  </div>
  <div class="sync-status"><span class="sync-dot" id="syncDot"></span><span id="syncText">Đang đồng bộ...</span><button class="cloud-sync-chip" id="headerCloudSyncBtn" title="Đồng bộ tiến độ đọc & kệ sách qua Cloud">☁ Đồng bộ</button></div>
  </div>
@@ -2421,7 +2454,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="appearanceModal">
- <h3><span>Hiển thị & Phông chữ (v11.1)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
+ <h3><span>Hiển thị & Phông chữ (v11.2)</span><button class="mini-close" id="closeAppXBtn">✕</button></h3>
 
  <div class="modal-section">
  <div class="modal-row-between">
@@ -2646,7 +2679,7 @@ button, input, textarea, select { font-family: inherit; }
 </div>
 
 <div class="modal hidden" id="settingsModal">
- <h3><span>Quản lý Tủ Truyện (v11.1)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
+ <h3><span>Quản lý Tủ Truyện (v11.2)</span><button class="mini-close" id="closeSetXBtn">✕</button></h3>
  <div class="modal-section">
  <div class="modal-row-between">
  <div>
@@ -2781,7 +2814,7 @@ button, input, textarea, select { font-family: inherit; }
 
 <script>
 (() => {
- const APP_VERSION = 'v11.1';
+ const APP_VERSION = 'v11.2';
  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbz2Hf4S1QdwdKz3QkTPbzaP162e50cWUuOGM2yHLjsSG7qHeDs0-r7UWgcxWjO5HkPMIg/exec";
  const DEFAULT_GENRES = [
  { slug: 'ngon-tinh', name: 'Ngôn Tình', icon: '💕' },
@@ -2948,6 +2981,8 @@ button, input, textarea, select { font-family: inherit; }
  let onlineGenrePickerOpen = true;
  let onlineObserver = null;
  let detailTocReversed = false;
+ let localDetailBookId = '';
+ let localDetailTocReversed = false;
  let tocReversed = false;
  let swRegRef = null;
  let tasteProfile = Object.assign({}, DEFAULT_TASTE_PROFILE, loadJSON(LS.TASTE_PROFILE, DEFAULT_TASTE_PROFILE));
@@ -3794,7 +3829,7 @@ button, input, textarea, select { font-family: inherit; }
  card.onclick = (e) => {
  if (e.target.closest('[data-rm-hist]')) return;
  const h = onlineHistory[Number(card.dataset.hidx)];
- if (h) resumeSavedOnlineBook(h.bookUrl, h.chapUrl, h.bookTitle);
+ if (h) openOnlineBookDetail(h.bookUrl, 1);
  };
  });
  strip.querySelectorAll('[data-rm-hist]').forEach(btn => {
@@ -4956,6 +4991,7 @@ button, input, textarea, select { font-family: inherit; }
  }
 
  async function openOnlineBookDetail(bookUrl, tocPage = 1, opts = {}) {
+ localDetailBookId = '';
  $('detailModalTitle').textContent = 'Đang tải thông tin...';
  $('detailModalBody').innerHTML = '<div class="bm-empty">Đang kéo thông tin & mục lục truyện...</div>';
  openModal('onlineDetailModal');
@@ -4964,8 +5000,41 @@ button, input, textarea, select { font-family: inherit; }
  detailTocReversed = false;
  }
 
+ let data = null;
+ let isOfflineFallback = false;
  try {
- const data = await callNovelApi({ action: 'book', url: bookUrl, page: tocPage });
+ data = await callNovelApi({ action: 'book', url: bookUrl, page: tocPage });
+ } catch (netErr) {
+ const savedFb = onlineSavedMap[bookUrl];
+ const histFb = onlineHistory.find(h => h.bookUrl === bookUrl);
+ const offChaps = await idbOfflineGetByBook(bookUrl);
+ if (savedFb || histFb || offChaps.length) {
+ isOfflineFallback = true;
+ const PAGE_SIZE = 50;
+ const totalP = Math.max(1, Math.ceil(offChaps.length / PAGE_SIZE));
+ const safeP = Math.max(1, Math.min(tocPage, totalP));
+ const slice = offChaps.slice((safeP - 1) * PAGE_SIZE, safeP * PAGE_SIZE);
+ data = {
+ url: (savedFb && savedFb.url) || bookUrl,
+ title: (savedFb && savedFb.title) || (histFb && histFb.bookTitle) || (offChaps[0] && offChaps[0].bookTitle) || 'Truyện Online',
+ author: (savedFb && savedFb.author) || (histFb && histFb.author) || '',
+ status: (savedFb && savedFb.status) || (histFb && histFb.status) || 'Offline',
+ genres: (savedFb && savedFb.genres) || [],
+ cover: (savedFb && savedFb.cover) || (histFb && histFb.cover) || '',
+ synopsis: (savedFb && savedFb.synopsis) || '',
+ page: safeP,
+ totalPages: totalP,
+ chapters: slice.map(c => ({ title: c.title, url: c.url }))
+ };
+ } else {
+ $('detailModalTitle').textContent = 'Lỗi tải truyện';
+ $('detailModalBody').innerHTML = `<div class="bm-empty">${escapeHtml(netErr.message)}<br><br><button class="btn btn-sm btn-primary" id="retryDetailBtn">Thử lại</button></div>`;
+ if ($('retryDetailBtn')) $('retryDetailBtn').onclick = () => openOnlineBookDetail(bookUrl, tocPage, opts);
+ return;
+ }
+ }
+
+ try {
  const savedRec = onlineSavedMap[data.url];
  const offStat = offlineStatsCache.byBook[data.url];
  const offUrls = offStat ? offStat.urls : new Set();
@@ -5013,6 +5082,7 @@ button, input, textarea, select { font-family: inherit; }
  ${data.author ? `<button class="detail-author-btn" id="detailAuthorBtn" title="Xem các truyện cùng tác giả">✍ ${escapeHtml(data.author)} ›</button>` : ''}
  <div class="detail-meta-row">
  <span class="status-badge ${/hoàn|full/i.test(data.status || '') ? 'online' : ''}">${escapeHtml(data.status || 'Online')}</span>
+ ${isOfflineFallback ? '<span class="status-badge offline-pill">📥 Đang xem Offline</span>' : ''}
  ${data.rating ? `<span>⭐ ${escapeHtml(data.rating)}</span>` : ''}
  </div>
  <div class="book-tags">${genresHtml}</div>
@@ -5027,6 +5097,7 @@ button, input, textarea, select { font-family: inherit; }
  : (firstChap ? `<button class="btn btn-primary" id="detailReadFirstBtn">📖 Đọc từ Chương 1</button>` : '')
  }
  <button class="btn" id="detailToggleSaveBtn">${savedRec ? '★ Đã lưu' : '☆ Lưu kệ'}</button>
+ ${savedRec ? `<button class="btn" id="detailOnlineSpineBtn" title="Chỉnh tầng kệ & gáy sách">🎨</button>` : ''}
  <button class="btn ${isBookDismissed(data.url) ? 'btn-danger' : ''}" id="detailDismissBtn" title="Ẩn truyện này khỏi Đề xuất theo gu">👎</button>
  </div>
 
@@ -5036,7 +5107,7 @@ button, input, textarea, select { font-family: inherit; }
  ${offStat && offStat.count ? '<button class="btn btn-sm btn-danger" id="detailClearOffBtn">🗑 Xóa</button>' : ''}
  </div>
  <div class="modal-row ${isThisDl ? 'hidden' : ''}" id="detailDlBtns">
- <button class="btn btn-sm btn-primary" id="detailDlFullBtn" style="width:100%" ${!firstChap ? 'disabled' : ''}>${isFull ? '↻ Kiểm tra & Tải chương mới' : (offStat && offStat.count ? '↓ Tải tiếp cả bộ về Kệ' : '↓ Tải cả bộ truyện về Kệ')}</button>
+ <button class="btn btn-sm btn-primary" id="detailDlFullBtn" style="width:100%" ${(!firstChap && !isOfflineFallback) ? 'disabled' : ''}>${isFull ? '↻ Kiểm tra & Tải chương mới' : (offStat && offStat.count ? '↓ Tải tiếp cả bộ về Kệ' : '↓ Tải cả bộ truyện về Kệ')}</button>
  </div>
  <div class="${isThisDl ? '' : 'hidden'}" id="detailDlProgWrap" data-book-url="${escapeHtml(data.url)}">
  <div class="modal-row-between" style="margin-bottom:4px;">
@@ -5071,9 +5142,10 @@ button, input, textarea, select { font-family: inherit; }
  <div class="detail-toc-list" id="detailTocList">
  ${shownChaps.map((c, i) => {
  const isRead = readSet.has(c.url) || Array.from(readSet).some(u => sameChapUrl(u, c.url));
+ const isCurrent = hasResume && sameChapUrl(c.url, resumeInfo.chapUrl);
  const isOff = offUrls.has(c.url);
- const isHighlight = opts.highlightChapNum && extractChapNumber(c.title, c.url) === opts.highlightChapNum;
- return `<button class="online-toc-btn" data-dcurl="${escapeHtml(c.url)}" ${isHighlight ? 'style="background:var(--accent-soft);color:var(--accent);font-weight:600;"' : ''}><span>${escapeHtml(c.title)}</span><span class="read-check">${isRead ? '✓' : ''}${isOff ? ' 📥' : ''}</span></button>`;
+ const isHighlight = (opts.highlightChapNum && extractChapNumber(c.title, c.url) === opts.highlightChapNum) || isCurrent;
+ return `<button class="online-toc-btn ${isHighlight ? 'is-current' : ''}" data-dcurl="${escapeHtml(c.url)}"><span>${escapeHtml(c.title)}</span><span class="read-check">${isCurrent ? 'Đang đọc ' : (isRead ? '✓' : '')}${isOff ? ' 📥' : ''}</span></button>`;
  }).join('') || '<div class="bm-empty">Chưa có danh sách chương.</div>'}
  </div>
  </div>
@@ -5084,6 +5156,7 @@ button, input, textarea, select { font-family: inherit; }
  if ($('detailResumeBtn')) $('detailResumeBtn').onclick = () => startReading(resumeInfo.chapUrl);
  if ($('detailReadFirstBtn')) $('detailReadFirstBtn').onclick = () => startReading(firstChap.url);
  if ($('detailAuthorBtn')) $('detailAuthorBtn').onclick = () => openAuthorBooks(data.author, data.authorUrl || '');
+ if ($('detailOnlineSpineBtn')) $('detailOnlineSpineBtn').onclick = () => openSpineQuickMenu(getShelfItemKey('online', data.url));
  $('detailModalBody').querySelectorAll('[data-dgslug]').forEach(btn => {
  btn.onclick = () => {
  closeAllModals();
@@ -5127,7 +5200,7 @@ button, input, textarea, select { font-family: inherit; }
  };
  $('detailReverseTocBtn').onclick = () => {
  detailTocReversed = !detailTocReversed;
- const targetP = (detailTocReversed && data.page === 1 && totalP > 1) ? totalP : ( !detailTocReversed && data.page === totalP && totalP > 1 ? 1 : data.page );
+ const targetP = (detailTocReversed && data.page === 1 && totalP > 1) ? totalP : (!detailTocReversed && data.page === totalP && totalP > 1 ? 1 : data.page);
  openOnlineBookDetail(data.url, targetP, { keepReverse: true });
  };
  $('detailPrevToc').onclick = () => { if (data.page > 1) openOnlineBookDetail(data.url, data.page - 1, { keepReverse: true }); };
@@ -5153,14 +5226,215 @@ button, input, textarea, select { font-family: inherit; }
  btn.onclick = () => startReading(btn.dataset.dcurl);
  });
  if (opts.highlightChapNum) {
- const hiBtn = $('detailTocList').querySelector('[style*="accent-soft"]');
+ const hiBtn = $('detailTocList').querySelector('.is-current');
  if (hiBtn) hiBtn.scrollIntoView({ block: 'center', behavior: 'smooth' });
  }
  } catch (err) {
- $('detailModalTitle').textContent = 'Lỗi tải truyện';
+ $('detailModalTitle').textContent = 'Lỗi hiển thị truyện';
  $('detailModalBody').innerHTML = `<div class="bm-empty">${escapeHtml(err.message)}<br><br><button class="btn btn-sm btn-primary" id="retryDetailBtn">Thử lại</button></div>`;
  if ($('retryDetailBtn')) $('retryDetailBtn').onclick = () => openOnlineBookDetail(bookUrl, tocPage, opts);
  }
+ }
+
+ // ==================== LOCAL BOOK INTRO / DETAIL PAGE (v11.2) ====================
+ function openLocalBookDetail(bookId, opts = {}) {
+ const b = books.find(x => x.id === bookId);
+ if (!b) return;
+ localDetailBookId = b.id;
+ if (!opts.keepReverse) localDetailTocReversed = false;
+
+ const d = getBookDisplay(b);
+ const pr = getBookProgress(b);
+ const key = getShelfItemKey('local', b.id);
+ const isPinned = pinnedSet.has(key);
+ const totalChaps = b.chapters.length;
+ const totalWords = b.chapters.reduce((s, c) => s + (c.words || 0), 0);
+ const estMins = Math.max(1, Math.round(totalWords / 260));
+ const estTimeStr = estMins >= 60
+ ? `~${Math.floor(estMins / 60)}g ${estMins % 60 > 0 ? (estMins % 60) + 'p' : ''}`.trim()
+ : `~${estMins} phút`;
+ const bmList = bookmarksMap[b.id] || [];
+
+ const itemObj = { key, title: d.title, tags: d.tags || [], synopsis: d.synopsis || '', type: 'local' };
+ const tierKey = classifyBookTier(itemObj);
+ const defaultStyle = tierKey === 'ancient' ? 'ancient' : (tierKey === 'rebirth' ? 'nature' : 'city');
+ const vis = getSpineVisualConfig(itemObj, defaultStyle, 0);
+ const badgeText = totalChaps > 0 ? `1–${totalChaps}` : '0C';
+
+ const cleanedSyn = d.synopsis ? cleanNovelText(d.synopsis) : '';
+ const isLongSyn = cleanedSyn.length > 220;
+ const tagsHtml = (d.tags || []).slice(0, 10).map(t =>
+ `<button class="detail-genre-chip" data-ldtag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+ ).join('');
+
+ const curChap = b.chapters[pr.chapIdx];
+ const resumeLabel = curChap
+ ? `${shortChapterLabel(curChap.tab || curChap.title, pr.chapIdx)}${pr.paraIdx > 0 ? ` · Đ.${pr.paraIdx + 1}` : ''}`
+ : `Chương ${pr.chapIdx + 1}`;
+ const assignedTierId = bookTierMap[key];
+ const assignedTier = assignedTierId ? customTiers.find(t => t.id === assignedTierId) : null;
+
+ $('detailModalTitle').textContent = d.title;
+ $('detailModalBody').innerHTML = `
+ <div class="detail-hero">
+ <div class="detail-hero-bg" style="background:linear-gradient(135deg, ${vis.pal.mid} 0%, ${vis.pal.bot} 100%); opacity:0.32;"></div>
+ <div class="detail-hero-scrim"></div>
+ <div class="detail-hero-content">
+ <div class="detail-hero-spine-cover">
+ ${buildSpineArtSvg(vis.style, vis.pal, vis.seed + 77)}
+ <div class="wood-spine-title-wrap"><span class="wood-spine-title">${escapeHtml(d.title)}</span></div>
+ <span class="wood-spine-badge">${escapeHtml(badgeText)}</span>
+ </div>
+ <div class="detail-hero-info">
+ <div class="detail-hero-title">${escapeHtml(d.title)}</div>
+ ${d.couple ? `<div class="detail-author-btn" style="cursor:default;">✍ ${escapeHtml(d.couple)}</div>` : ''}
+ <div class="detail-meta-row">
+ <span class="status-badge ${d.status === 'Hoàn thành' ? 'online' : ''}">${escapeHtml(d.status || 'Đang ra')}</span>
+ <span>📖 ${totalChaps} chương</span>
+ ${totalWords > 0 ? `<span>· ${totalWords.toLocaleString('vi-VN')} chữ (${estTimeStr})</span>` : ''}
+ </div>
+ ${assignedTier ? `<div class="detail-meta-row"><span>🪵 Tầng kệ: <strong style="color:var(--accent)">${escapeHtml(assignedTier.title)}</strong></span></div>` : ''}
+ ${tagsHtml ? `<div class="book-tags">${tagsHtml}</div>` : ''}
+ </div>
+ </div>
+ </div>
+
+ <div class="detail-body-pad">
+ <div class="detail-cta-row">
+ ${pr.started
+ ? `<button class="btn btn-primary" id="ldResumeBtn">📖 Đọc tiếp (${escapeHtml(resumeLabel)})</button>`
+ : `<button class="btn btn-primary" id="ldStartBtn" ${!totalChaps ? 'disabled' : ''}>📖 Đọc từ Chương 1</button>`
+ }
+ <button class="btn ${isPinned ? 'btn-primary' : ''}" id="ldPinBtn" title="${isPinned ? 'Bỏ ghim' : 'Ghim lên đầu'}">${isPinned ? '📌 Đã ghim' : '📌 Ghim'}</button>
+ <button class="btn" id="ldEditBtn" title="Sửa tên, văn án, nhãn...">✎</button>
+ <button class="btn" id="ldSpineBtn" title="Chỉnh họa tiết gáy & tầng kệ">🎨</button>
+ </div>
+
+ ${pr.started ? `
+ <div class="detail-prog-card">
+ <div class="detail-prog-head">
+ <span>Tiến độ: <strong>${pr.readSet.size}/${totalChaps} chương (${pr.pct}%)</strong>${bmList.length ? ` · ★ ${bmList.length} trích dẫn` : ''}</span>
+ <button class="storage-link" id="ldFromStartBtn">Đọc lại từ đầu ›</button>
+ </div>
+ <div class="prog-track"><div class="prog-fill" style="width:${pr.pct}%; background:${escapeHtml(d.accent || 'var(--accent)')}"></div></div>
+ </div>` : (bmList.length ? `
+ <div class="detail-prog-card">
+ <div class="detail-prog-head"><span>★ Đã lưu <strong>${bmList.length}</strong> trích dẫn trong bộ này</span></div>
+ </div>` : '')}
+
+ <div class="detail-syn-box">
+ <div class="modal-row-between">
+ <h4>Giới thiệu truyện</h4>
+ ${cleanedSyn
+ ? (isLongSyn ? '<button class="storage-link" id="ldToggleSynBtn">Xem thêm ▾</button>' : '')
+ : '<button class="storage-link" id="ldAddSynBtn">✎ Thêm giới thiệu</button>'
+ }
+ </div>
+ <div class="detail-syn-text ${isLongSyn ? 'clamped' : ''}" id="ldSynText">${cleanedSyn ? escapeHtml(cleanedSyn) : 'Chưa có mô tả giới thiệu cho truyện này.'}</div>
+ </div>
+
+ <div class="modal-section">
+ <div class="modal-row-between" style="flex-wrap:wrap;">
+ <h4>Mục lục (${totalChaps} chương)</h4>
+ <button class="btn btn-sm" id="ldReverseTocBtn" title="Đảo thứ tự danh sách chương">${localDetailTocReversed ? '↕ Mới → Cũ' : '↕ Cũ → Mới'}</button>
+ </div>
+ <div class="detail-toc-tools">
+ <input type="search" class="detail-toc-filter" id="ldTocSearchInput" placeholder="Lọc tên chương...">
+ <input type="number" min="1" max="${Math.max(1, totalChaps)}" class="detail-jump-input" id="ldJumpChapInput" placeholder="Số C.">
+ <button class="btn btn-sm btn-primary" id="ldJumpChapBtn">Đi</button>
+ </div>
+ <div class="detail-toc-list" id="ldTocList"></div>
+ </div>
+ </div>
+ `;
+
+ openModal('onlineDetailModal');
+
+ const renderLocalDetailToc = () => {
+ const q = ($('ldTocSearchInput') ? $('ldTocSearchInput').value.trim().toLowerCase() : '');
+ const listBox = $('ldTocList');
+ if (!listBox) return;
+ const arr = b.chapters.map((c, idx) => ({ c, idx }));
+ if (localDetailTocReversed) arr.reverse();
+ const rows = arr.filter(({ c }) => !q || (c.title || '').toLowerCase().includes(q) || (c.tab || '').toLowerCase().includes(q));
+ listBox.innerHTML = rows.map(({ c, idx }) => {
+ const isCur = pr.started && idx === pr.chapIdx;
+ const isRead = pr.readSet.has(idx);
+ const label = (c.title && c.title !== c.tab) ? `${c.tab}: ${c.title}` : (c.title || c.tab || `Chương ${idx + 1}`);
+ return `<button class="online-toc-btn ${isCur ? 'is-current' : ''}" data-ld-cidx="${idx}"><span>${escapeHtml(label)}</span><span class="read-check">${isCur ? 'Đang đọc' : (isRead ? '✓' : '')}</span></button>`;
+ }).join('') || '<div class="bm-empty">Không tìm thấy chương phù hợp.</div>';
+
+ listBox.querySelectorAll('[data-ld-cidx]').forEach(btn => {
+ btn.onclick = () => {
+ const cIdx = Number(btn.dataset.ldCidx);
+ closeAllModals(true);
+ openBook(b.id, cIdx, cIdx === pr.chapIdx ? pr.scrollPct : 0);
+ };
+ });
+ };
+ renderLocalDetailToc();
+
+ if ($('ldResumeBtn')) {
+ $('ldResumeBtn').onclick = () => {
+ closeAllModals(true);
+ openBook(b.id, pr.chapIdx, pr.scrollPct);
+ };
+ }
+ if ($('ldStartBtn')) {
+ $('ldStartBtn').onclick = () => {
+ closeAllModals(true);
+ openBook(b.id, 0, 0);
+ };
+ }
+ if ($('ldFromStartBtn')) {
+ $('ldFromStartBtn').onclick = () => {
+ closeAllModals(true);
+ openBook(b.id, 0, 0);
+ };
+ }
+ $('ldPinBtn').onclick = () => {
+ if (pinnedSet.has(key)) pinnedSet.delete(key); else pinnedSet.add(key);
+ saveJSON(LS.PINNED, Array.from(pinnedSet));
+ markLocalDataDirty();
+ renderShelf();
+ if (currentShelfTab === 'reading') renderReadingList();
+ showToast(pinnedSet.has(key) ? '📌 Đã ghim lên đầu' : 'Đã bỏ ghim');
+ openLocalBookDetail(b.id, { keepReverse: true });
+ };
+ $('ldEditBtn').onclick = () => openEditModal(b.id);
+ $('ldSpineBtn').onclick = () => openSpineQuickMenu(key, defaultStyle, 0);
+ if ($('ldAddSynBtn')) $('ldAddSynBtn').onclick = () => openEditModal(b.id);
+ if ($('ldToggleSynBtn')) {
+ $('ldToggleSynBtn').onclick = () => {
+ const txt = $('ldSynText');
+ const isClamped = txt.classList.toggle('clamped');
+ $('ldToggleSynBtn').textContent = isClamped ? 'Xem thêm ▾' : 'Thu gọn ▴';
+ };
+ }
+ $('detailModalBody').querySelectorAll('[data-ldtag]').forEach(btn => {
+ btn.onclick = () => {
+ closeAllModals();
+ switchShelfMode('shelf');
+ activeTag = btn.dataset.ldtag;
+ activeTierGroup = null;
+ renderShelf();
+ };
+ });
+ $('ldReverseTocBtn').onclick = () => {
+ localDetailTocReversed = !localDetailTocReversed;
+ $('ldReverseTocBtn').textContent = localDetailTocReversed ? '↕ Mới → Cũ' : '↕ Cũ → Mới';
+ renderLocalDetailToc();
+ };
+ $('ldTocSearchInput').oninput = renderLocalDetailToc;
+ const doJumpLocalChap = () => {
+ const num = parseInt($('ldJumpChapInput').value, 10);
+ if (!num || num < 1) { showToast('Nhập số chương muốn nhảy tới'); return; }
+ const idx = Math.max(0, Math.min(num - 1, totalChaps - 1));
+ closeAllModals(true);
+ openBook(b.id, idx, 0);
+ };
+ $('ldJumpChapBtn').onclick = doJumpLocalChap;
+ $('ldJumpChapInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') doJumpLocalChap(); });
  }
 
  function toggleSaveOnlineBook(meta, silent = false) {
@@ -5765,7 +6039,7 @@ button, input, textarea, select { font-family: inherit; }
  <div class="wood-cabinet-inner">${tiersHtml}</div>
  </div>
  <div class="wood-shelf-foot">
- <span>💡 Chạm gáy sách để đọc · <strong>Chạm giữ</strong> để mở menu nhanh &amp; chuyển tầng</span>
+ <span>💡 Chạm gáy sách xem giới thiệu · <strong>Chạm giữ</strong> mở menu nhanh &amp; chuyển tầng</span>
  <button class="storage-link" id="woodManageTiersFootBtn">🪵 Tầng kệ (${customTiers.length})</button>
  </div>`;
 
@@ -5812,12 +6086,10 @@ button, input, textarea, select { font-family: inherit; }
  const it = itemByKey.get(btn.dataset.woodKey);
  if (!it) return;
  if (it.type === 'local') {
- const pr = getBookProgress(it.data);
- openBook(it.data.id, pr.chapIdx, pr.scrollPct);
+ openLocalBookDetail(it.data.id);
  } else {
  const o = it.data;
- if (o.lastChapUrl) resumeSavedOnlineBook(o.url, o.lastChapUrl, o.title);
- else openOnlineBookDetail(o.url, o.lastTocPage || 1);
+ openOnlineBookDetail(o.url, o.lastTocPage || 1);
  }
  };
  });
@@ -6453,8 +6725,7 @@ button, input, textarea, select { font-family: inherit; }
  if (e.target.closest('[data-pin]') || e.target.closest('[data-edit]')) return;
  const b = books.find(x => x.id === card.dataset.bookId);
  if (!b) return;
- const pr = getBookProgress(b);
- openBook(b.id, pr.chapIdx, pr.scrollPct);
+ openLocalBookDetail(b.id);
  };
  });
  container.querySelectorAll('[data-pin]').forEach(btn => {
@@ -6477,8 +6748,7 @@ button, input, textarea, select { font-family: inherit; }
  const u = card.dataset.onlineUrl;
  const o = onlineSavedMap[u];
  if (!o) return;
- if (o.lastChapUrl) resumeSavedOnlineBook(o.url, o.lastChapUrl, o.title);
- else openOnlineBookDetail(o.url, o.lastTocPage || 1);
+ openOnlineBookDetail(o.url, o.lastTocPage || 1);
  };
  });
  container.querySelectorAll('[data-unsave-online]').forEach(btn => {
@@ -9398,6 +9668,7 @@ button, input, textarea, select { font-family: inherit; }
  }
  function closeAllModals(skipHistory) {
  const hadOpen = anyModalOpen() || $('sidebar').classList.contains('open');
+ localDetailBookId = '';
  MODAL_IDS.forEach(m => $(m).classList.add('hidden'));
  $('sidebar').classList.remove('open');
  $('overlay').classList.remove('show');
@@ -9940,8 +10211,11 @@ button, input, textarea, select { font-family: inherit; }
  };
  saveJSON(LS.META_OVERRIDES, metaOverrides);
  markLocalDataDirty();
+ const reopenId = (localDetailBookId && localDetailBookId === editingBookId) ? editingBookId : '';
  closeAllModals(); renderShelf();
+ if (currentShelfTab === 'reading') renderReadingList();
  if (!isOnlineReader && currentBook && currentBook.id === editingBookId) renderReaderHeaderAndLists();
+ if (reopenId) openLocalBookDetail(reopenId, { keepReverse: true });
  showToast('Đã lưu thay đổi');
  };
 
